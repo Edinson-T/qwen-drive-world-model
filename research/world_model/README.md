@@ -1,24 +1,44 @@
-# 世界模型实验索引
+# 对象 latent 世界模型 / Object-latent World Model
 
-项目入口按预测任务分组。占用 IoU 只有在输入、网格、测试集和阈值一致时才能作严格对比。
+当前仅保留一条接入主线：**QD 共享 BEV 特征 → 对象查询 adapter → Motion 预训练对象表示 → Transformer WM → 未来 latent 与框**。不先筛选检测框，不运行手工历史关联，不用未来图像作为输入。
 
-| 要找的结果 | 指标与范围 | 报告 / 文件 |
-|---|---|---|
-| **显式对象运动 V8，1 秒** | 独立集 128 场景，框占用 IoU **0.8902**（两种子均值），同集 GT 速度匀速基线 0.8492 | [中文实验报告](INSTANCE_MOTION_V8.md) · [独立集原始指标](../../outputs/world_model/instance_motion_v8_20261119/official_evaluation/metrics.json) · [选定权重](../../outputs/world_model/instance_motion_v8_20261119/forecast_dense/seed43/best.pt) |
-| **共享递推 V9，0.5、1、2、3、5 秒** | 同一独立集上框占用 IoU **0.9325 / 0.8742 / 0.7110 / 0.5627 / 0.4009**（两种子均值） | [原始指标](../../outputs/world_model/instance_rollout_v9_20261119/official_evaluation/metrics.json) · [选定模型](../../outputs/world_model/instance_rollout_v9_20261119/selected_model.json) · [五时刻图](../../outputs/world_model/instance_rollout_v9_20261119/official_horizon_comparison.png) |
-| **经典 latent V4，1 秒** | 固定开发集 0.5253，独立验证子集 0.5352 | [训练与验证](LATENT_MOTION_V4.md) · [权重](../../outputs/world_model/motion_latent_v4/velocity_aux/best.pt) |
-| **V7 运动传播，1 秒** | 同批场景上纯传播原生 0.5598，经 latent 再解码 0.5484，V4 为 0.5288 | [同场景对照](MOTION_TRANSPORT_V7.md) |
-| **早期 Motion GT 语义监督** | 同时监督地图、框占用和框。1 秒固定阈值测试 IoU，优化共享版 0.354，独立模型 0.362 | [占用优化](../../outputs/world_model/motion_gt_v1/OCCUPANCY_OPTIMIZATION.md) · [框优化](../../outputs/world_model/motion_gt_v1/BOX_OPTIMIZATION.md) · [基础测试指标](../../outputs/world_model/motion_gt_v1/VALIDATION_METRICS.md) |
-| **QD 检测框 → V9 → 轨迹排序** | 同批 200 条记录，当前 BEV 8.6848 RFS，加入预测未来 8.6776，原规划基线 8.6782。该实验未观察到选轨收益 | [RM 指标](../../outputs/selector_instance_v9_20261119/reward_model/metrics.json) · [配对差值及区间](../../outputs/selector_instance_v9_20261119/reward_model/paired_comparisons.json) |
+The active integration route is **shared QD BEV features → object-query adapter → Motion-pretrained object representation → Transformer WM → future latents and boxes**. No detector score filtering or manual tracking precedes the WM, and no future image is an input.
 
-V8/V9 的高分来自 **Waymo Motion 精确历史标注框输入、未来对象状态监督、二维框占用评测**。这项指标衡量物体足迹，地图和三维占用属于另外的预测任务。QD 轨迹排序使用的是感知头预测框，结果在表中单列。
+| 阶段 / Stage | 代码 / Code | 数据及权重 / Data and weights |
+| --- | --- | --- |
+| Motion 预训练 / Motion pretraining | `train_transformer_latent.py`, `transformer_latent_motion.py` | `outputs/world_model/motion_pretrain_data/`, `outputs/world_model/transformer_latent_multi_horizon/best.pt` |
+| BEV 对象查询适配 / Visual object-query adaptation | `bev_object_adapter/` | `outputs/world_model/bev_object_adapter/` |
+| 公共工具 / Shared utilities | `waymo/`, `object_windows.py`, `object_metrics.py`, `bev_plot.py` | Motion labels, box-footprint evaluation and figures |
+| 后续 RFS 工具 / Downstream RFS utilities | `reward/` | Existing candidate/RFS datasets are retained; no old WM is required |
 
-## 旧实验与复现依赖
+[Motion Transformer 说明 / Motion Transformer](TRANSFORMER_LATENT.md) · [新适配训练说明 / Adapter training](BEV_OBJECT_ADAPTER.md)
 
-- [旧版运行手册](LEGACY_RUNBOOK.md)收录早期原型、语义监督、QD 训练与评测命令。[V2](LATENT_MOTION_V2.md)、[V3](LATENT_MOTION_V3.md)、[V5](LATENT_MOTION_V5.md)、[V6](ABLATION_V6.md)保留各自的实验记录。
-- `outputs/world_model/motion_latent_v2/dataset/` 定义 V8/V9 共同使用的固定开发集。训练脚本通过场景与锚点读取它。
-- `outputs/world_model/motion_latent_v3/dataset2048/` 提供 V8/V9 的窗口、候选和训练划分。`motion_latent_v3/expanded2048/best.pt` 另用于 V3 对照与部分旧图的复现。
-- `motion_gt_v1` 属于独立的语义监督实验。它的命名与 latent 迭代版本不是同一条序列，部分早期适配实验还引用其权重。
-- `outputs/` 由 Git 忽略。表中的本地指标、权重和图不随源码仓库分发。
+## 保留与清理 / Retention and cleanup
 
-训练与评测源码在 [src/qwen_drive_world_model](src/qwen_drive_world_model)，检查在 [tests](tests)。
+保留 Motion 的 MLP AE 和四时域 Transformer；其真值框输入的 1 秒 IoU 约 0.8607。该数字不代表 QD 图像输入下已经达到同等精度。
+
+Retain the Motion MLP autoencoder and four-horizon Transformer. Its one-second GT-box-input IoU is about .8607, not established image-input accuracy.
+
+已删除旧空间栅格 latent WM、旧 QD teacher 适配、显式框/递推 WM、旧 MLP WM、VAE/Transformer AE 对照，以及对应不用的权重、图和缓存。复用的原始相机/真实标签转移至新路线 `source/`；Motion 预训练输入改为语义明确的目录名。清理清单与预训练权重 SHA256 见 `outputs/world_model/bev_object_adapter/cleanup_manifest.json`。
+
+Removed abandoned spatial-raster WM, QD-teacher adaptation, direct/recurrent box WM, old MLP WM and alternative-AE experiments with unused outputs. Shared camera/GT inputs moved into the active route's source folder. Motion inputs received neutral names. The cleanup manifest records removed/moved paths and the unchanged pretrained-checkpoint SHA256.
+
+Motion 缓存中仍有计算 IoU 的目标框占用栅格，这是评测数据，不是旧的栅格输入 WM。原始 Waymo 数据、QD 源码、论文和 RFS 候选标签未删除。
+
+Retained footprint rasters are evaluation targets, not a raster-input WM. Raw Waymo data, QD source, papers and RFS candidate labels are untouched.
+
+## 常用入口 / Main commands
+
+```bash
+# New route: prepare true labels and four historical camera timestamps.
+# 新路线：准备真实监督和四个历史相机时刻。
+research/perception/run.sh qwen_drive_world_model.bev_object_adapter.prepare
+CUDA_VISIBLE_DEVICES=0 research/perception/run.sh qwen_drive_world_model.bev_object_adapter.export --worker 0 --workers 2
+CUDA_VISIBLE_DEVICES=1 research/perception/run.sh qwen_drive_world_model.bev_object_adapter.export --worker 1 --workers 2
+# Wait for both export jobs / 两个导出任务都完成后：
+CUDA_VISIBLE_DEVICES=0 research/perception/run.sh qwen_drive_world_model.bev_object_adapter.train --proposal-init --seed 43 --run-name reproduction_seed43 --warm-steps 1000 --joint-steps 2000
+```
+
+训练拒绝覆盖同名 run；独立复现实验请修改 `--run-name`。所有训练输出被 Git 忽略，没有上传操作。
+
+Training refuses an existing run directory; choose a new run name for independent reproduction. Outputs are Git-ignored; no upload is performed.

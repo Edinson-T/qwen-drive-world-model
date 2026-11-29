@@ -169,7 +169,7 @@ class BEVFormerModelV2(nn.Module):
             uvtr_bev_feat = uvtr_bev_feat.mean(dim=0, keepdim=True)
         return uvtr_bev_feat.squeeze(0).permute(1, 2, 0).reshape(-1, uvtr_bev_feat.shape[1]).contiguous()
 
-    def forward(self, img_vit_feats: torch.Tensor, img_llm_feats: torch.Tensor, img_metas: list[dict]):
+    def forward(self, img_vit_feats: torch.Tensor, img_llm_feats: torch.Tensor, img_metas: list[dict], *, latent_only: bool = False):
         """Run the perception stack on the two VLM feature taps.
 
         ``img_vit_feats``: ``[N_cam, H, W, vit_dim]`` pre-merge patch grid.
@@ -223,6 +223,7 @@ class BEVFormerModelV2(nn.Module):
             vit_bev_feat=None,
             uvtr_bev_feat=uvtr_bev_space,
             uvtr_occ_feat=uvtr_occ_space,
+            latent_only=latent_only,
         )
 
 
@@ -280,12 +281,16 @@ class QwenDrivePerception(PreTrainedModel):
         return_latent: bool = False,
         latent_size: tuple[int, int] | None = (16, 32),
         latent_channels: int | None = 128,
+        latent_only: bool = False,
     ) -> dict:
         """One perception forward: 3D boxes, occupancy and map segmentation.
 
         ``inputs`` is the processor output (``input_ids``, ``pixel_values``,
         ``image_grid_thw``); ``img_metas`` carries ``lidar2img``, ``lidar2ego``,
         ``img_shape``, ``dataset_type`` and ``cam_order``.
+
+        ``latent_only=True`` skips detection, map and occupancy output decoders
+        and returns the shared BEV features; default inference is unchanged.
 
         With ``return_latent=True`` the decoded outputs are augmented with a
         spatially compressed BEV embedding. The default compression is
@@ -343,18 +348,22 @@ class QwenDrivePerception(PreTrainedModel):
             img_vit_feats=img_vit_feats.to(dtype),
             img_llm_feats=img_llm_feats.to(dtype),
             img_metas=[img_metas],
+            latent_only=latent_only,
         )
-
-        det = self.bev_modeling.head.get_bboxes(outs, [img_metas])[0]
-        occ = self.bev_modeling.head.get_occ(outs, [img_metas])
-        seg = self.bev_modeling.head.get_map_seg(outs, [img_metas])
-        result = {
-            "boxes": det["boxes"],
-            "scores": det["scores"],
-            "labels": det["labels"],
-            "occ": occ[0].byte().cpu().numpy(),
-            "map": seg[0].byte().cpu().numpy(),
-        }
+        result = {}
+        if latent_only:
+            return_latent = True
+        else:
+            det = self.bev_modeling.head.get_bboxes(outs, [img_metas])[0]
+            occ = self.bev_modeling.head.get_occ(outs, [img_metas])
+            seg = self.bev_modeling.head.get_map_seg(outs, [img_metas])
+            result = {
+                "boxes": det["boxes"],
+                "scores": det["scores"],
+                "labels": det["labels"],
+                "occ": occ[0].byte().cpu().numpy(),
+                "map": seg[0].byte().cpu().numpy(),
+            }
         if return_latent:
             bev_h = self.bev_modeling.head.bev_h
             bev_w = self.bev_modeling.head.bev_w

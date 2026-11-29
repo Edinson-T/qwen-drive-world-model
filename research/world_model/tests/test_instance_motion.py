@@ -2,8 +2,8 @@ import unittest
 import numpy as np
 import torch
 
-from qwen_drive_world_model.build_instance_motion import associate, associate_dense, track_dense_boxes
-from qwen_drive_world_model.instance_motion_model import history_features,InstanceMotionPredictor,decoded_boxes
+from qwen_drive_world_model.waymo.build_instance_motion import associate, associate_dense, track_dense_boxes
+from qwen_drive_world_model.instance_motion_model import history_features,decoded_boxes
 
 
 class InstanceMotionTest(unittest.TestCase):
@@ -13,14 +13,12 @@ class InstanceMotionTest(unittest.TestCase):
         features,bases,omega,current=history_features(h,mask,category)
         self.assertEqual(features.shape,(1,43))
         self.assertTrue(torch.allclose(bases,torch.tensor([[[3.,0.]]]).expand_as(bases),atol=1e-5))
-        model=InstanceMotionPredictor()
-        prediction=model(features,bases,omega)
-        box=decoded_boxes(current,*prediction[:3])
+        box=decoded_boxes(current,bases[:,0],torch.zeros(1),torch.zeros(1,2))
         self.assertAlmostEqual(float(box[0,0].detach()),3.,places=4)
         rotated=h.clone();rotated[:,:,0]=-h[:,:,1];rotated[:,:,1]=h[:,:,0];rotated[:,:,4]+=torch.pi/2
         f2,b2,o2,c2=history_features(rotated,mask,category)
         self.assertTrue(torch.allclose(features,f2,atol=1e-5))
-        box2=decoded_boxes(c2,*model(f2,b2,o2)[:3])
+        box2=decoded_boxes(c2,b2[:,0],torch.zeros(1),torch.zeros(1,2))
         self.assertAlmostEqual(float(box2[0,1].detach()),3.,places=4)
 
     def test_missing_history_does_not_create_nonfinite_features(self):

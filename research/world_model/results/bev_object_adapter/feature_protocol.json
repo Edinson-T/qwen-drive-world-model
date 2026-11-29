@@ -1,0 +1,17 @@
+{
+  "source": "QD bev_ego_feat_2d before detection/map output decoding",
+  "shape": [
+    256,
+    100,
+    100
+  ],
+  "bounds": [
+    -51.2,
+    51.2,
+    -51.2,
+    51.2
+  ],
+  "axes": "rows=y, columns=x",
+  "input": "Four actual historical five-camera image sets; no detected boxes or future images",
+  "frozen": "Released QD VLM and shared BEV backbone; detection-only adapter does not change shared BEV"
+}

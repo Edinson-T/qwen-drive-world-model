@@ -4,8 +4,8 @@ import unittest
 
 import torch
 
-from qwen_drive_world_model.train_reward_model import RewardModel, _loss
-from qwen_drive_world_model.train_geometry_reward_model import GeometryRewardModel, _delta_loss
+from qwen_drive_world_model.reward.train_reward_model import RewardModel, _loss
+from qwen_drive_world_model.reward.train_geometry_reward_model import GeometryRewardModel, _delta_loss
 
 
 class RewardModelTests(unittest.TestCase):

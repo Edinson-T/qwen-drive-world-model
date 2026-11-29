@@ -4,12 +4,12 @@ import unittest
 
 import numpy as np
 
-from qwen_drive_world_model.evaluate_selector_cv import (
+from qwen_drive_world_model.reward.evaluate_selector_cv import (
     _policy_selection,
     _scene_folds,
 )
-from qwen_drive_world_model.train_pairwise_linear import fit_pairwise_linear
-from qwen_drive_world_model.train_selector import _mode_features
+from qwen_drive_world_model.reward.train_pairwise_linear import fit_pairwise_linear
+from qwen_drive_world_model.reward.train_selector import _mode_features
 
 
 class SelectorTests(unittest.TestCase):

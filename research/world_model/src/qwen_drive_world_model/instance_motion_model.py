@@ -42,22 +42,6 @@ def history_features(history,mask,category):
     return features,bases,omega,current
 
 
-class InstanceMotionPredictor(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.network=nn.Sequential(nn.Linear(43,128),nn.GELU(),nn.Linear(128,128),nn.GELU(),nn.Linear(128,11))
-        nn.init.zeros_(self.network[-1].weight);nn.init.zeros_(self.network[-1].bias)
-        with torch.no_grad():self.network[-1].bias[0]=2.;self.network[-1].bias[10]=4.6
-
-    def forward(self,features,bases,omega):
-        value=self.network(features)
-        mix=value[:,:5].softmax(1)
-        displacement=(mix[:,:,None]*bases).sum(1)+value[:,5:7]
-        yaw=(mix[:,3]+mix[:,4])*omega+.8*value[:,7].tanh()
-        log_size=.25*value[:,8:10].tanh()
-        return displacement,yaw,log_size,value[:,10]
-
-
 def decoded_boxes(current,displacement,yaw,log_size):
     c,s=current[:,4].cos(),current[:,4].sin()
     xy=current[:,:2]+torch.stack((c*displacement[:,0]-s*displacement[:,1],

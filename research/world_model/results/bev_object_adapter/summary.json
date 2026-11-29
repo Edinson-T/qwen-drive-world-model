@@ -1,0 +1,18 @@
+{
+  "selected": "active_seed44",
+  "results": {
+    "active_seed43": {
+      "step": 1200,
+      "development": 0.18817377647010877,
+      "holdout_mean_iou": 0.13128311036492255,
+      "same_query_cv": 0.08429596802602989
+    },
+    "active_seed44": {
+      "step": 2800,
+      "development": 0.19000157796973702,
+      "holdout_mean_iou": 0.14103261685806556,
+      "same_query_cv": 0.10425432423652214
+    }
+  },
+  "note": "Pipeline trained, but high predictive accuracy and RFS gain not established. Historical box-route reference used different training data/budget."
+}

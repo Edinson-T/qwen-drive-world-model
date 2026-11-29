@@ -98,3 +98,10 @@ Thumbs.db
 
 # Intentionally retain src/, scripts/, tools/, lidar_supervision/, research source,
 # requirements/configuration files, LICENSE, documentation and curated assets/.
+
+# Share research documentation and curated small result summaries with GitHub.
+# Never blanket-ignore *.md or *.json. Keep publishable summaries in research/*/results/.
+!*.md
+!*.json
+# The rules above do not traverse ignored outputs/data directories.
+# Curated research results live outside outputs; weights, caches and raw manifests stay local.

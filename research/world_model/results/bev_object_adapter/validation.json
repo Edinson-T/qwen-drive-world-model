@@ -1,0 +1,7 @@
+{
+  "unit_tests": 21,
+  "passed": true,
+  "motion_pretrain_sha256": "8823b7eede6714cc29b2be1e18d0111a46b7687bbea58314c174fe664d1ea514",
+  "feature_api": "Five and eight camera shared features exactly match full inference",
+  "default_qd_deployment": false
+}

@@ -1,0 +1,35 @@
+{
+  "args": {
+    "root": "outputs/world_model/bev_object_adapter",
+    "checkpoint": "outputs/world_model/transformer_latent_multi_horizon/best.pt",
+    "device": "cuda:0",
+    "seed": 44,
+    "warm_steps": 1000,
+    "joint_steps": 2000,
+    "class_loss": "ce",
+    "proposal_init": true,
+    "run_name": "active_seed44",
+    "eval_every": 100,
+    "batch_size": 2
+  },
+  "source": "Shared QD BEV before output decoding, four historical feature maps",
+  "alignment_reference": "Detached predicted current query geometry, shared by teacher and decoder",
+  "history_mask": "Past GT states supervised only when camera-visible; future GT physical labels",
+  "unknown_labels": "Current dynamic boxes with zero LiDAR points or invisible metadata ignored, not background",
+  "forward_inputs": "BEV features only; no GT queries, detected boxes, object IDs or future features",
+  "adapter": "900 unfiltered object queries; historical cross-attention and fine current-BEV sampling",
+  "pretrained": "Frozen Motion MLP AE; Motion Transformer frozen in alignment, then fine-tuned at 1e-5",
+  "supervision": "Visible current true boxes, true-ID past/future states, teacher Motion-AE latents",
+  "selection": "Development full-population footprint IoU; predeclared score thresholds .15/.3/.5",
+  "windows": {
+    "train": 64,
+    "development": 4,
+    "holdout": 8
+  },
+  "camera_timestamps": {
+    "train": 256,
+    "development": 16,
+    "holdout": 32
+  },
+  "scope": "Pilot. Adapter learns its own geometry; not guaranteed perception-free prediction."
+}

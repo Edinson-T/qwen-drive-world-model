@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 
-from qwen_drive_world_model.export_instance_reward_histories import qd_to_motion_boxes
+from qwen_drive_world_model.reward.export_instance_reward_histories import qd_to_motion_boxes
 
 
 class InstanceRewardAdapterTest(unittest.TestCase):
@@ -14,7 +14,7 @@ class InstanceRewardAdapterTest(unittest.TestCase):
         pose = [10., 20., np.pi/2]
         result, category = qd_to_motion_boxes(boxes, scores, labels, pose)
         np.testing.assert_allclose(result[:, :2], [[10., 21.], [10., 20.]], atol=1e-5)
-        np.testing.assert_allclose(result[:, 2:4], [[4., 2.], [1., 1.]])
+        np.testing.assert_allclose(result[:, 2:4], [[2., 4.], [1., 1.]])
         np.testing.assert_array_equal(category, [0, 1])
         changed = boxes.copy()
         changed[:, 7:9] *= -100

@@ -235,6 +235,7 @@ class BEVFormerHead(nn.Module):
         vit_bev_feat=None,
         uvtr_bev_feat=None,
         uvtr_occ_feat=None,
+        latent_only=False,
     ):
         bs, num_cam, _, _, _ = mlvl_feats[0].shape
         dtype = mlvl_feats[0].dtype
@@ -249,6 +250,18 @@ class BEVFormerHead(nn.Module):
         bev_mask = torch.zeros((bs, self.bev_h, self.bev_w), device=bev_queries.device).to(dtype)
         bev_pos = self.positional_encoding(bev_mask).to(dtype)
 
+        if latent_only:
+            # Same encoder and metric grid; output decoders and detector
+            # thresholding are unnecessary for a world-model feature tap.
+            bev_embed = self.transformer.get_bev_features(
+                mlvl_feats, bev_queries, self.bev_h, self.bev_w,
+                grid_length=(self.real_h / self.bev_h, self.real_w / self.bev_w),
+                bev_pos=bev_pos, img_metas=img_metas,
+            )
+            return {
+                "bev_embed": bev_embed,
+                "bev_ego_feat_2d": bev_embed.reshape(bs, self.bev_h, self.bev_w, -1).permute(0, 3, 1, 2).contiguous(),
+            }
         outputs = self.transformer(
             mlvl_feats,
             bev_queries,

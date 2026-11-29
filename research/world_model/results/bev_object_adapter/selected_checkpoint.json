@@ -1,0 +1,9 @@
+{
+  "checkpoint": "outputs/world_model/bev_object_adapter/runs/active_seed44/best.pt",
+  "run": "active_seed44",
+  "step": 2800,
+  "threshold": 0.5,
+  "selection": "Training development metric only",
+  "data_contract": "Camera-visible past; unknown current labels ignored; teacher/decoder share predicted query reference",
+  "status": "Experimental. No demonstrated advantage over prior decoded-box route; not deployed to default QD."
+}
