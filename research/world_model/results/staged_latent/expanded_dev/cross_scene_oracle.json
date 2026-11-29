@@ -1,0 +1,2408 @@
+{
+  "pooled": {
+    "wm": {
+      "1": {
+        "pairs": 125,
+        "counts": [
+          994,
+          1671,
+          1757
+        ],
+        "iou": 0.22478516508367255
+      },
+      "2": {
+        "pairs": 110,
+        "counts": [
+          849,
+          1517,
+          1571
+        ],
+        "iou": 0.2156464312928626
+      },
+      "3": {
+        "pairs": 99,
+        "counts": [
+          751,
+          1302,
+          1303
+        ],
+        "iou": 0.2237783075089392
+      },
+      "5": {
+        "pairs": 69,
+        "counts": [
+          477,
+          1032,
+          982
+        ],
+        "iou": 0.19148936170212766
+      }
+    },
+    "persistence": {
+      "1": {
+        "pairs": 125,
+        "counts": [
+          1645,
+          949,
+          1106
+        ],
+        "iou": 0.4445945945945946
+      },
+      "2": {
+        "pairs": 110,
+        "counts": [
+          1366,
+          925,
+          1054
+        ],
+        "iou": 0.40837070254110613
+      },
+      "3": {
+        "pairs": 99,
+        "counts": [
+          1177,
+          802,
+          877
+        ],
+        "iou": 0.41211484593837533
+      },
+      "5": {
+        "pairs": 69,
+        "counts": [
+          797,
+          599,
+          662
+        ],
+        "iou": 0.3872691933916424
+      }
+    },
+    "teacher_readout": {
+      "1": {
+        "pairs": 125,
+        "counts": [
+          1941,
+          712,
+          810
+        ],
+        "iou": 0.5604966791799019
+      },
+      "2": {
+        "pairs": 110,
+        "counts": [
+          1683,
+          688,
+          737
+        ],
+        "iou": 0.5415057915057915
+      },
+      "3": {
+        "pairs": 99,
+        "counts": [
+          1351,
+          708,
+          703
+        ],
+        "iou": 0.4891383055756698
+      },
+      "5": {
+        "pairs": 69,
+        "counts": [
+          954,
+          456,
+          505
+        ],
+        "iou": 0.49817232375979115
+      }
+    }
+  },
+  "scope": "Scene-disjoint Oracle. GT IDs select visual tokens; paired-object evaluation only.",
+  "training_windows": [
+    "10017090168044687777_6380_000_6400_000-a00",
+    "10023947602400723454_1120_000_1140_000-a00",
+    "1005081002024129653_5313_150_5333_150-a00",
+    "10061305430875486848_1080_000_1100_000-a00",
+    "10072140764565668044_4060_000_4080_000-a00",
+    "10075870402459732738_1060_000_1080_000-a00",
+    "10082223140073588526_6140_000_6160_000-a00",
+    "10094743350625019937_3420_000_3440_000-a00",
+    "10096619443888687526_2820_000_2840_000-a00",
+    "10107710434105775874_760_000_780_000-a00",
+    "10206293520369375008_2796_800_2816_800-a00",
+    "10212406498497081993_5300_000_5320_000-a00",
+    "1022527355599519580_4866_960_4886_960-a00",
+    "10226164909075980558_180_000_200_000-a00",
+    "10327752107000040525_1120_000_1140_000-a00",
+    "10391312872392849784_4099_400_4119_400-a00",
+    "10444454289801298640_4360_000_4380_000-a00",
+    "10455472356147194054_1560_000_1580_000-a00",
+    "10485926982439064520_4980_000_5000_000-a00",
+    "10498013744573185290_1240_000_1260_000-a00",
+    "10500357041547037089_1474_800_1494_800-a00"
+  ],
+  "evaluated_windows": 17,
+  "total_development_windows": 24,
+  "steps": 800,
+  "windows": [
+    {
+      "window": "10868756386479184868_3000_000_3020_000-a00",
+      "steps": 800,
+      "history_objects": 13,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 13,
+            "footprint_counts": [
+              63,
+              177,
+              185
+            ],
+            "iou": 0.14823529411764705,
+            "latent_rms": 1.186829924583435
+          },
+          "2": {
+            "pairs": 10,
+            "footprint_counts": [
+              76,
+              136,
+              103
+            ],
+            "iou": 0.24126984126984127,
+            "latent_rms": 1.1767274141311646
+          },
+          "3": {
+            "pairs": 10,
+            "footprint_counts": [
+              49,
+              148,
+              91
+            ],
+            "iou": 0.1701388888888889,
+            "latent_rms": 1.3023314476013184
+          },
+          "5": {
+            "pairs": 8,
+            "footprint_counts": [
+              28,
+              139,
+              108
+            ],
+            "iou": 0.10181818181818182,
+            "latent_rms": 1.290966272354126
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 13,
+            "footprint_counts": [
+              167,
+              117,
+              81
+            ],
+            "iou": 0.4575342465753425,
+            "latent_rms": 1.1739623546600342
+          },
+          "2": {
+            "pairs": 10,
+            "footprint_counts": [
+              120,
+              128,
+              59
+            ],
+            "iou": 0.39087947882736157,
+            "latent_rms": 1.2101399898529053
+          },
+          "3": {
+            "pairs": 10,
+            "footprint_counts": [
+              75,
+              137,
+              65
+            ],
+            "iou": 0.27075812274368233,
+            "latent_rms": 1.3715037107467651
+          },
+          "5": {
+            "pairs": 8,
+            "footprint_counts": [
+              67,
+              95,
+              69
+            ],
+            "iou": 0.29004329004329005,
+            "latent_rms": 1.385880470275879
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 13,
+            "footprint_counts": [
+              168,
+              105,
+              80
+            ],
+            "iou": 0.47592067988668557,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 10,
+            "footprint_counts": [
+              138,
+              72,
+              41
+            ],
+            "iou": 0.549800796812749,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 10,
+            "footprint_counts": [
+              106,
+              58,
+              34
+            ],
+            "iou": 0.5353535353535354,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 8,
+            "footprint_counts": [
+              99,
+              61,
+              37
+            ],
+            "iou": 0.5025380710659898,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "window": "11037651371539287009_77_670_97_670-a00",
+      "steps": 800,
+      "history_objects": 7,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 6,
+            "footprint_counts": [
+              21,
+              83,
+              132
+            ],
+            "iou": 0.08898305084745763,
+            "latent_rms": 1.0638090372085571
+          },
+          "2": {
+            "pairs": 6,
+            "footprint_counts": [
+              17,
+              89,
+              134
+            ],
+            "iou": 0.07083333333333333,
+            "latent_rms": 1.244130253791809
+          },
+          "3": {
+            "pairs": 6,
+            "footprint_counts": [
+              27,
+              100,
+              152
+            ],
+            "iou": 0.0967741935483871,
+            "latent_rms": 1.1828809976577759
+          },
+          "5": {
+            "pairs": 4,
+            "footprint_counts": [
+              42,
+              43,
+              102
+            ],
+            "iou": 0.22459893048128343,
+            "latent_rms": 1.3908321857452393
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 6,
+            "footprint_counts": [
+              83,
+              28,
+              70
+            ],
+            "iou": 0.4585635359116022,
+            "latent_rms": 1.0559396743774414
+          },
+          "2": {
+            "pairs": 6,
+            "footprint_counts": [
+              67,
+              26,
+              84
+            ],
+            "iou": 0.3785310734463277,
+            "latent_rms": 1.3332417011260986
+          },
+          "3": {
+            "pairs": 6,
+            "footprint_counts": [
+              84,
+              18,
+              95
+            ],
+            "iou": 0.4263959390862944,
+            "latent_rms": 1.2072646617889404
+          },
+          "5": {
+            "pairs": 4,
+            "footprint_counts": [
+              72,
+              13,
+              72
+            ],
+            "iou": 0.4585987261146497,
+            "latent_rms": 1.406245470046997
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 6,
+            "footprint_counts": [
+              89,
+              19,
+              64
+            ],
+            "iou": 0.5174418604651163,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 6,
+            "footprint_counts": [
+              103,
+              21,
+              48
+            ],
+            "iou": 0.5988372093023255,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 6,
+            "footprint_counts": [
+              88,
+              22,
+              91
+            ],
+            "iou": 0.43781094527363185,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 4,
+            "footprint_counts": [
+              78,
+              14,
+              66
+            ],
+            "iou": 0.4936708860759494,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "window": "1105338229944737854_1280_000_1300_000-a00",
+      "steps": 800,
+      "history_objects": 20,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 19,
+            "footprint_counts": [
+              76,
+              126,
+              114
+            ],
+            "iou": 0.24050632911392406,
+            "latent_rms": 1.0888152122497559
+          },
+          "2": {
+            "pairs": 19,
+            "footprint_counts": [
+              96,
+              119,
+              111
+            ],
+            "iou": 0.294478527607362,
+            "latent_rms": 1.1347551345825195
+          },
+          "3": {
+            "pairs": 18,
+            "footprint_counts": [
+              86,
+              126,
+              122
+            ],
+            "iou": 0.25748502994011974,
+            "latent_rms": 1.2571572065353394
+          },
+          "5": {
+            "pairs": 18,
+            "footprint_counts": [
+              72,
+              156,
+              126
+            ],
+            "iou": 0.2033898305084746,
+            "latent_rms": 1.2609220743179321
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 19,
+            "footprint_counts": [
+              150,
+              53,
+              40
+            ],
+            "iou": 0.6172839506172839,
+            "latent_rms": 0.9700511693954468
+          },
+          "2": {
+            "pairs": 19,
+            "footprint_counts": [
+              119,
+              88,
+              88
+            ],
+            "iou": 0.4033898305084746,
+            "latent_rms": 1.0863416194915771
+          },
+          "3": {
+            "pairs": 18,
+            "footprint_counts": [
+              105,
+              106,
+              103
+            ],
+            "iou": 0.3343949044585987,
+            "latent_rms": 1.2132303714752197
+          },
+          "5": {
+            "pairs": 18,
+            "footprint_counts": [
+              123,
+              94,
+              75
+            ],
+            "iou": 0.4212328767123288,
+            "latent_rms": 1.2133845090866089
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 19,
+            "footprint_counts": [
+              126,
+              57,
+              64
+            ],
+            "iou": 0.5101214574898786,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 19,
+            "footprint_counts": [
+              156,
+              53,
+              51
+            ],
+            "iou": 0.6,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 18,
+            "footprint_counts": [
+              137,
+              64,
+              71
+            ],
+            "iou": 0.5036764705882353,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 18,
+            "footprint_counts": [
+              125,
+              78,
+              73
+            ],
+            "iou": 0.4528985507246377,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "window": "11356601648124485814_409_000_429_000-a00",
+      "steps": 800,
+      "history_objects": 8,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 8,
+            "footprint_counts": [
+              64,
+              172,
+              98
+            ],
+            "iou": 0.19161676646706588,
+            "latent_rms": 1.106866717338562
+          },
+          "2": {
+            "pairs": 8,
+            "footprint_counts": [
+              33,
+              210,
+              126
+            ],
+            "iou": 0.08943089430894309,
+            "latent_rms": 1.2040108442306519
+          },
+          "3": {
+            "pairs": 7,
+            "footprint_counts": [
+              33,
+              154,
+              36
+            ],
+            "iou": 0.14798206278026907,
+            "latent_rms": 1.3536591529846191
+          },
+          "5": {
+            "pairs": 7,
+            "footprint_counts": [
+              33,
+              152,
+              33
+            ],
+            "iou": 0.15137614678899083,
+            "latent_rms": 1.373144268989563
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 8,
+            "footprint_counts": [
+              45,
+              95,
+              117
+            ],
+            "iou": 0.17509727626459143,
+            "latent_rms": 1.167094111442566
+          },
+          "2": {
+            "pairs": 8,
+            "footprint_counts": [
+              36,
+              104,
+              123
+            ],
+            "iou": 0.13688212927756654,
+            "latent_rms": 1.1281991004943848
+          },
+          "3": {
+            "pairs": 7,
+            "footprint_counts": [
+              36,
+              58,
+              33
+            ],
+            "iou": 0.28346456692913385,
+            "latent_rms": 1.342422366142273
+          },
+          "5": {
+            "pairs": 7,
+            "footprint_counts": [
+              36,
+              58,
+              30
+            ],
+            "iou": 0.2903225806451613,
+            "latent_rms": 1.4209336042404175
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 8,
+            "footprint_counts": [
+              107,
+              42,
+              55
+            ],
+            "iou": 0.5245098039215687,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 8,
+            "footprint_counts": [
+              87,
+              27,
+              72
+            ],
+            "iou": 0.46774193548387094,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 7,
+            "footprint_counts": [
+              43,
+              38,
+              26
+            ],
+            "iou": 0.40186915887850466,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 7,
+            "footprint_counts": [
+              37,
+              27,
+              29
+            ],
+            "iou": 0.3978494623655914,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "window": "11387395026864348975_3820_000_3840_000-a00",
+      "steps": 800,
+      "history_objects": 12,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 10,
+            "footprint_counts": [
+              186,
+              179,
+              209
+            ],
+            "iou": 0.3240418118466899,
+            "latent_rms": 1.3673127889633179
+          },
+          "2": {
+            "pairs": 5,
+            "footprint_counts": [
+              87,
+              81,
+              130
+            ],
+            "iou": 0.29194630872483224,
+            "latent_rms": 1.4178295135498047
+          },
+          "3": {
+            "pairs": 5,
+            "footprint_counts": [
+              86,
+              82,
+              128
+            ],
+            "iou": 0.2905405405405405,
+            "latent_rms": 1.5408997535705566
+          },
+          "5": {
+            "pairs": 2,
+            "footprint_counts": [
+              36,
+              35,
+              64
+            ],
+            "iou": 0.26666666666666666,
+            "latent_rms": 1.5475913286209106
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 10,
+            "footprint_counts": [
+              287,
+              65,
+              108
+            ],
+            "iou": 0.6239130434782608,
+            "latent_rms": 1.5478622913360596
+          },
+          "2": {
+            "pairs": 5,
+            "footprint_counts": [
+              141,
+              23,
+              76
+            ],
+            "iou": 0.5875,
+            "latent_rms": 1.661507487297058
+          },
+          "3": {
+            "pairs": 5,
+            "footprint_counts": [
+              153,
+              22,
+              61
+            ],
+            "iou": 0.6483050847457628,
+            "latent_rms": 1.8299493789672852
+          },
+          "5": {
+            "pairs": 2,
+            "footprint_counts": [
+              61,
+              17,
+              39
+            ],
+            "iou": 0.5213675213675214,
+            "latent_rms": 1.7741689682006836
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 10,
+            "footprint_counts": [
+              302,
+              51,
+              93
+            ],
+            "iou": 0.6771300448430493,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 5,
+            "footprint_counts": [
+              152,
+              34,
+              65
+            ],
+            "iou": 0.6055776892430279,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 5,
+            "footprint_counts": [
+              129,
+              58,
+              85
+            ],
+            "iou": 0.4742647058823529,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 2,
+            "footprint_counts": [
+              56,
+              10,
+              44
+            ],
+            "iou": 0.509090909090909,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "window": "11450298750351730790_1431_750_1451_750-a00",
+      "steps": 800,
+      "history_objects": 1,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 1,
+            "footprint_counts": [
+              4,
+              1,
+              26
+            ],
+            "iou": 0.12903225806451613,
+            "latent_rms": 1.340240478515625
+          },
+          "2": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "3": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 1,
+            "footprint_counts": [
+              0,
+              56,
+              30
+            ],
+            "iou": 0.0,
+            "latent_rms": 1.4631932973861694
+          },
+          "2": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "3": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 1,
+            "footprint_counts": [
+              30,
+              15,
+              0
+            ],
+            "iou": 0.6666666666666666,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "3": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        }
+      }
+    },
+    {
+      "window": "11660186733224028707_420_000_440_000-a00",
+      "steps": 800,
+      "history_objects": 12,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 9,
+            "footprint_counts": [
+              54,
+              82,
+              47
+            ],
+            "iou": 0.29508196721311475,
+            "latent_rms": 1.5617976188659668
+          },
+          "2": {
+            "pairs": 7,
+            "footprint_counts": [
+              56,
+              29,
+              12
+            ],
+            "iou": 0.5773195876288659,
+            "latent_rms": 1.478015661239624
+          },
+          "3": {
+            "pairs": 6,
+            "footprint_counts": [
+              56,
+              29,
+              8
+            ],
+            "iou": 0.6021505376344086,
+            "latent_rms": 1.5277838706970215
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 9,
+            "footprint_counts": [
+              54,
+              71,
+              47
+            ],
+            "iou": 0.313953488372093,
+            "latent_rms": 1.6680794954299927
+          },
+          "2": {
+            "pairs": 7,
+            "footprint_counts": [
+              46,
+              24,
+              22
+            ],
+            "iou": 0.5,
+            "latent_rms": 1.5748134851455688
+          },
+          "3": {
+            "pairs": 6,
+            "footprint_counts": [
+              49,
+              26,
+              15
+            ],
+            "iou": 0.5444444444444444,
+            "latent_rms": 1.7169902324676514
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 9,
+            "footprint_counts": [
+              77,
+              46,
+              24
+            ],
+            "iou": 0.5238095238095238,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 7,
+            "footprint_counts": [
+              58,
+              4,
+              10
+            ],
+            "iou": 0.8055555555555556,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 6,
+            "footprint_counts": [
+              50,
+              19,
+              14
+            ],
+            "iou": 0.6024096385542169,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        }
+      }
+    },
+    {
+      "window": "11901761444769610243_556_000_576_000-a00",
+      "steps": 800,
+      "history_objects": 3,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 3,
+            "footprint_counts": [
+              29,
+              51,
+              55
+            ],
+            "iou": 0.21481481481481482,
+            "latent_rms": 1.154427409172058
+          },
+          "2": {
+            "pairs": 3,
+            "footprint_counts": [
+              29,
+              53,
+              59
+            ],
+            "iou": 0.20567375886524822,
+            "latent_rms": 1.3382402658462524
+          },
+          "3": {
+            "pairs": 1,
+            "footprint_counts": [
+              5,
+              31,
+              35
+            ],
+            "iou": 0.07042253521126761,
+            "latent_rms": 1.3390196561813354
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 3,
+            "footprint_counts": [
+              59,
+              17,
+              25
+            ],
+            "iou": 0.5841584158415841,
+            "latent_rms": 1.1576112508773804
+          },
+          "2": {
+            "pairs": 3,
+            "footprint_counts": [
+              55,
+              19,
+              33
+            ],
+            "iou": 0.514018691588785,
+            "latent_rms": 1.438083529472351
+          },
+          "3": {
+            "pairs": 1,
+            "footprint_counts": [
+              25,
+              9,
+              15
+            ],
+            "iou": 0.5102040816326531,
+            "latent_rms": 1.6057547330856323
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 3,
+            "footprint_counts": [
+              43,
+              24,
+              41
+            ],
+            "iou": 0.39814814814814814,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 3,
+            "footprint_counts": [
+              44,
+              30,
+              44
+            ],
+            "iou": 0.3728813559322034,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 1,
+            "footprint_counts": [
+              17,
+              18,
+              23
+            ],
+            "iou": 0.29310344827586204,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        }
+      }
+    },
+    {
+      "window": "12102100359426069856_3931_470_3951_470-a00",
+      "steps": 800,
+      "history_objects": 3,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 3,
+            "footprint_counts": [
+              40,
+              60,
+              96
+            ],
+            "iou": 0.20408163265306123,
+            "latent_rms": 1.3955799341201782
+          },
+          "2": {
+            "pairs": 2,
+            "footprint_counts": [
+              16,
+              52,
+              63
+            ],
+            "iou": 0.12213740458015267,
+            "latent_rms": 1.4749016761779785
+          },
+          "3": {
+            "pairs": 1,
+            "footprint_counts": [
+              16,
+              12,
+              12
+            ],
+            "iou": 0.4,
+            "latent_rms": 1.627644658088684
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 3,
+            "footprint_counts": [
+              76,
+              30,
+              60
+            ],
+            "iou": 0.4578313253012048,
+            "latent_rms": 1.4616235494613647
+          },
+          "2": {
+            "pairs": 2,
+            "footprint_counts": [
+              50,
+              26,
+              29
+            ],
+            "iou": 0.47619047619047616,
+            "latent_rms": 1.6360681056976318
+          },
+          "3": {
+            "pairs": 1,
+            "footprint_counts": [
+              16,
+              8,
+              12
+            ],
+            "iou": 0.4444444444444444,
+            "latent_rms": 1.619461178779602
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 3,
+            "footprint_counts": [
+              64,
+              39,
+              72
+            ],
+            "iou": 0.3657142857142857,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 2,
+            "footprint_counts": [
+              29,
+              43,
+              50
+            ],
+            "iou": 0.23770491803278687,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 1,
+            "footprint_counts": [
+              12,
+              14,
+              16
+            ],
+            "iou": 0.2857142857142857,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        }
+      }
+    },
+    {
+      "window": "12134738431513647889_3118_000_3138_000-a00",
+      "steps": 800,
+      "history_objects": 2,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 2,
+            "footprint_counts": [
+              8,
+              7,
+              30
+            ],
+            "iou": 0.17777777777777778,
+            "latent_rms": 1.219522476196289
+          },
+          "2": {
+            "pairs": 2,
+            "footprint_counts": [
+              36,
+              34,
+              41
+            ],
+            "iou": 0.32432432432432434,
+            "latent_rms": 1.3659032583236694
+          },
+          "3": {
+            "pairs": 2,
+            "footprint_counts": [
+              36,
+              52,
+              33
+            ],
+            "iou": 0.2975206611570248,
+            "latent_rms": 1.4149787425994873
+          },
+          "5": {
+            "pairs": 2,
+            "footprint_counts": [
+              36,
+              52,
+              33
+            ],
+            "iou": 0.2975206611570248,
+            "latent_rms": 1.5533474683761597
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 2,
+            "footprint_counts": [
+              33,
+              13,
+              5
+            ],
+            "iou": 0.6470588235294118,
+            "latent_rms": 1.1358058452606201
+          },
+          "2": {
+            "pairs": 2,
+            "footprint_counts": [
+              71,
+              19,
+              6
+            ],
+            "iou": 0.7395833333333334,
+            "latent_rms": 1.5520739555358887
+          },
+          "3": {
+            "pairs": 2,
+            "footprint_counts": [
+              68,
+              25,
+              1
+            ],
+            "iou": 0.723404255319149,
+            "latent_rms": 1.4990739822387695
+          },
+          "5": {
+            "pairs": 2,
+            "footprint_counts": [
+              68,
+              24,
+              1
+            ],
+            "iou": 0.7311827956989247,
+            "latent_rms": 1.6562349796295166
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 2,
+            "footprint_counts": [
+              30,
+              12,
+              8
+            ],
+            "iou": 0.6,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 2,
+            "footprint_counts": [
+              63,
+              19,
+              14
+            ],
+            "iou": 0.65625,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 2,
+            "footprint_counts": [
+              64,
+              27,
+              5
+            ],
+            "iou": 0.6666666666666666,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 2,
+            "footprint_counts": [
+              56,
+              30,
+              13
+            ],
+            "iou": 0.5656565656565656,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "window": "12306251798468767010_560_000_580_000-a00",
+      "steps": 800,
+      "history_objects": 5,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 5,
+            "footprint_counts": [
+              30,
+              131,
+              123
+            ],
+            "iou": 0.1056338028169014,
+            "latent_rms": 1.2724636793136597
+          },
+          "2": {
+            "pairs": 5,
+            "footprint_counts": [
+              31,
+              125,
+              132
+            ],
+            "iou": 0.1076388888888889,
+            "latent_rms": 1.2593655586242676
+          },
+          "3": {
+            "pairs": 5,
+            "footprint_counts": [
+              38,
+              113,
+              143
+            ],
+            "iou": 0.1292517006802721,
+            "latent_rms": 1.2893017530441284
+          },
+          "5": {
+            "pairs": 4,
+            "footprint_counts": [
+              37,
+              88,
+              110
+            ],
+            "iou": 0.1574468085106383,
+            "latent_rms": 1.4026042222976685
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 5,
+            "footprint_counts": [
+              109,
+              28,
+              44
+            ],
+            "iou": 0.6022099447513812,
+            "latent_rms": 1.362130880355835
+          },
+          "2": {
+            "pairs": 5,
+            "footprint_counts": [
+              106,
+              30,
+              57
+            ],
+            "iou": 0.5492227979274611,
+            "latent_rms": 1.3840043544769287
+          },
+          "3": {
+            "pairs": 5,
+            "footprint_counts": [
+              123,
+              39,
+              58
+            ],
+            "iou": 0.5590909090909091,
+            "latent_rms": 1.5062167644500732
+          },
+          "5": {
+            "pairs": 4,
+            "footprint_counts": [
+              95,
+              31,
+              52
+            ],
+            "iou": 0.5337078651685393,
+            "latent_rms": 1.5873900651931763
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 5,
+            "footprint_counts": [
+              110,
+              31,
+              43
+            ],
+            "iou": 0.5978260869565217,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 5,
+            "footprint_counts": [
+              117,
+              37,
+              46
+            ],
+            "iou": 0.585,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 5,
+            "footprint_counts": [
+              110,
+              64,
+              71
+            ],
+            "iou": 0.4489795918367347,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 4,
+            "footprint_counts": [
+              83,
+              66,
+              64
+            ],
+            "iou": 0.38967136150234744,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "window": "12374656037744638388_1412_711_1432_711-a00",
+      "steps": 800,
+      "history_objects": 1,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 1,
+            "footprint_counts": [
+              24,
+              16,
+              31
+            ],
+            "iou": 0.3380281690140845,
+            "latent_rms": 1.374031662940979
+          },
+          "2": {
+            "pairs": 1,
+            "footprint_counts": [
+              0,
+              45,
+              49
+            ],
+            "iou": 0.0,
+            "latent_rms": 1.3546242713928223
+          },
+          "3": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 1,
+            "footprint_counts": [
+              0,
+              44,
+              55
+            ],
+            "iou": 0.0,
+            "latent_rms": 1.6547932624816895
+          },
+          "2": {
+            "pairs": 1,
+            "footprint_counts": [
+              0,
+              47,
+              49
+            ],
+            "iou": 0.0,
+            "latent_rms": 1.624093770980835
+          },
+          "3": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 1,
+            "footprint_counts": [
+              37,
+              9,
+              18
+            ],
+            "iou": 0.578125,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 1,
+            "footprint_counts": [
+              44,
+              6,
+              5
+            ],
+            "iou": 0.8,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        }
+      }
+    },
+    {
+      "window": "12496433400137459534_120_000_140_000-a00",
+      "steps": 800,
+      "history_objects": 20,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 18,
+            "footprint_counts": [
+              40,
+              96,
+              58
+            ],
+            "iou": 0.20618556701030927,
+            "latent_rms": 1.3746614456176758
+          },
+          "2": {
+            "pairs": 17,
+            "footprint_counts": [
+              21,
+              148,
+              99
+            ],
+            "iou": 0.07835820895522388,
+            "latent_rms": 1.4681055545806885
+          },
+          "3": {
+            "pairs": 18,
+            "footprint_counts": [
+              42,
+              128,
+              122
+            ],
+            "iou": 0.14383561643835616,
+            "latent_rms": 1.5614523887634277
+          },
+          "5": {
+            "pairs": 13,
+            "footprint_counts": [
+              25,
+              193,
+              177
+            ],
+            "iou": 0.06329113924050633,
+            "latent_rms": 1.7252088785171509
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 18,
+            "footprint_counts": [
+              42,
+              81,
+              56
+            ],
+            "iou": 0.2346368715083799,
+            "latent_rms": 1.4035241603851318
+          },
+          "2": {
+            "pairs": 17,
+            "footprint_counts": [
+              22,
+              129,
+              98
+            ],
+            "iou": 0.08835341365461848,
+            "latent_rms": 1.4937503337860107
+          },
+          "3": {
+            "pairs": 18,
+            "footprint_counts": [
+              42,
+              156,
+              122
+            ],
+            "iou": 0.13125,
+            "latent_rms": 1.6345531940460205
+          },
+          "5": {
+            "pairs": 13,
+            "footprint_counts": [
+              77,
+              140,
+              125
+            ],
+            "iou": 0.22514619883040934,
+            "latent_rms": 1.8068934679031372
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 18,
+            "footprint_counts": [
+              82,
+              70,
+              16
+            ],
+            "iou": 0.4880952380952381,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 17,
+            "footprint_counts": [
+              108,
+              77,
+              12
+            ],
+            "iou": 0.5482233502538071,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 18,
+            "footprint_counts": [
+              124,
+              112,
+              40
+            ],
+            "iou": 0.4492753623188406,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 13,
+            "footprint_counts": [
+              134,
+              78,
+              68
+            ],
+            "iou": 0.4785714285714286,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "window": "12657584952502228282_3940_000_3960_000-a00",
+      "steps": 800,
+      "history_objects": 11,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 8,
+            "footprint_counts": [
+              190,
+              107,
+              142
+            ],
+            "iou": 0.4328018223234624,
+            "latent_rms": 1.1167056560516357
+          },
+          "2": {
+            "pairs": 8,
+            "footprint_counts": [
+              186,
+              99,
+              139
+            ],
+            "iou": 0.4386792452830189,
+            "latent_rms": 1.2086944580078125
+          },
+          "3": {
+            "pairs": 6,
+            "footprint_counts": [
+              136,
+              86,
+              100
+            ],
+            "iou": 0.422360248447205,
+            "latent_rms": 1.2724939584732056
+          },
+          "5": {
+            "pairs": 2,
+            "footprint_counts": [
+              43,
+              35,
+              36
+            ],
+            "iou": 0.37719298245614036,
+            "latent_rms": 1.41359543800354
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 8,
+            "footprint_counts": [
+              233,
+              37,
+              99
+            ],
+            "iou": 0.6314363143631436,
+            "latent_rms": 1.240592360496521
+          },
+          "2": {
+            "pairs": 8,
+            "footprint_counts": [
+              236,
+              36,
+              89
+            ],
+            "iou": 0.6537396121883656,
+            "latent_rms": 1.4453362226486206
+          },
+          "3": {
+            "pairs": 6,
+            "footprint_counts": [
+              157,
+              21,
+              79
+            ],
+            "iou": 0.6108949416342413,
+            "latent_rms": 1.5009759664535522
+          },
+          "5": {
+            "pairs": 2,
+            "footprint_counts": [
+              47,
+              17,
+              32
+            ],
+            "iou": 0.4895833333333333,
+            "latent_rms": 1.616489291191101
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 8,
+            "footprint_counts": [
+              268,
+              30,
+              64
+            ],
+            "iou": 0.7403314917127072,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 8,
+            "footprint_counts": [
+              252,
+              57,
+              73
+            ],
+            "iou": 0.6596858638743456,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 6,
+            "footprint_counts": [
+              190,
+              51,
+              46
+            ],
+            "iou": 0.662020905923345,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 2,
+            "footprint_counts": [
+              73,
+              20,
+              6
+            ],
+            "iou": 0.7373737373737373,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "window": "12820461091157089924_5202_916_5222_916-a00",
+      "steps": 800,
+      "history_objects": 1,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 1,
+            "footprint_counts": [
+              11,
+              26,
+              21
+            ],
+            "iou": 0.1896551724137931,
+            "latent_rms": 0.8586503267288208
+          },
+          "2": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "3": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 1,
+            "footprint_counts": [
+              0,
+              36,
+              32
+            ],
+            "iou": 0.0,
+            "latent_rms": 0.813780665397644
+          },
+          "2": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "3": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 1,
+            "footprint_counts": [
+              22,
+              9,
+              10
+            ],
+            "iou": 0.5365853658536586,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "3": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          },
+          "5": {
+            "pairs": 0,
+            "footprint_counts": [
+              0,
+              0,
+              0
+            ],
+            "iou": null,
+            "latent_rms": null
+          }
+        }
+      }
+    },
+    {
+      "window": "12831741023324393102_2673_230_2693_230-a00",
+      "steps": 800,
+      "history_objects": 5,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 5,
+            "footprint_counts": [
+              39,
+              61,
+              127
+            ],
+            "iou": 0.17180616740088106,
+            "latent_rms": 1.3164210319519043
+          },
+          "2": {
+            "pairs": 4,
+            "footprint_counts": [
+              13,
+              34,
+              88
+            ],
+            "iou": 0.0962962962962963,
+            "latent_rms": 1.4212886095046997
+          },
+          "3": {
+            "pairs": 4,
+            "footprint_counts": [
+              29,
+              34,
+              106
+            ],
+            "iou": 0.17159763313609466,
+            "latent_rms": 1.3895666599273682
+          },
+          "5": {
+            "pairs": 3,
+            "footprint_counts": [
+              25,
+              32,
+              83
+            ],
+            "iou": 0.17857142857142858,
+            "latent_rms": 1.5873210430145264
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 5,
+            "footprint_counts": [
+              89,
+              28,
+              77
+            ],
+            "iou": 0.4587628865979381,
+            "latent_rms": 1.426758885383606
+          },
+          "2": {
+            "pairs": 4,
+            "footprint_counts": [
+              50,
+              16,
+              51
+            ],
+            "iou": 0.42735042735042733,
+            "latent_rms": 1.5949310064315796
+          },
+          "3": {
+            "pairs": 4,
+            "footprint_counts": [
+              69,
+              14,
+              66
+            ],
+            "iou": 0.46308724832214765,
+            "latent_rms": 1.5471197366714478
+          },
+          "5": {
+            "pairs": 3,
+            "footprint_counts": [
+              56,
+              8,
+              52
+            ],
+            "iou": 0.4827586206896552,
+            "latent_rms": 1.6947262287139893
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 5,
+            "footprint_counts": [
+              94,
+              32,
+              72
+            ],
+            "iou": 0.47474747474747475,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 4,
+            "footprint_counts": [
+              53,
+              52,
+              48
+            ],
+            "iou": 0.3464052287581699,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 4,
+            "footprint_counts": [
+              69,
+              49,
+              66
+            ],
+            "iou": 0.375,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 3,
+            "footprint_counts": [
+              67,
+              19,
+              41
+            ],
+            "iou": 0.5275590551181102,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "window": "12866817684252793621_480_000_500_000-a00",
+      "steps": 800,
+      "history_objects": 18,
+      "metrics": {
+        "wm": {
+          "1": {
+            "pairs": 13,
+            "footprint_counts": [
+              115,
+              296,
+              263
+            ],
+            "iou": 0.17062314540059348,
+            "latent_rms": 1.2397502660751343
+          },
+          "2": {
+            "pairs": 13,
+            "footprint_counts": [
+              152,
+              263,
+              285
+            ],
+            "iou": 0.21714285714285714,
+            "latent_rms": 1.3179312944412231
+          },
+          "3": {
+            "pairs": 10,
+            "footprint_counts": [
+              112,
+              207,
+              215
+            ],
+            "iou": 0.20973782771535582,
+            "latent_rms": 1.4621785879135132
+          },
+          "5": {
+            "pairs": 6,
+            "footprint_counts": [
+              100,
+              107,
+              110
+            ],
+            "iou": 0.31545741324921134,
+            "latent_rms": 1.4661823511123657
+          }
+        },
+        "persistence": {
+          "1": {
+            "pairs": 13,
+            "footprint_counts": [
+              218,
+              150,
+              160
+            ],
+            "iou": 0.4128787878787879,
+            "latent_rms": 1.3675092458724976
+          },
+          "2": {
+            "pairs": 13,
+            "footprint_counts": [
+              247,
+              210,
+              190
+            ],
+            "iou": 0.38176197836166925,
+            "latent_rms": 1.4852099418640137
+          },
+          "3": {
+            "pairs": 10,
+            "footprint_counts": [
+              175,
+              163,
+              152
+            ],
+            "iou": 0.35714285714285715,
+            "latent_rms": 1.6319875717163086
+          },
+          "5": {
+            "pairs": 6,
+            "footprint_counts": [
+              95,
+              102,
+              115
+            ],
+            "iou": 0.30448717948717946,
+            "latent_rms": 1.684207558631897
+          }
+        },
+        "teacher_readout": {
+          "1": {
+            "pairs": 13,
+            "footprint_counts": [
+              292,
+              121,
+              86
+            ],
+            "iou": 0.5851703406813628,
+            "latent_rms": 0.0
+          },
+          "2": {
+            "pairs": 13,
+            "footprint_counts": [
+              279,
+              156,
+              158
+            ],
+            "iou": 0.47048903878583476,
+            "latent_rms": 0.0
+          },
+          "3": {
+            "pairs": 10,
+            "footprint_counts": [
+              212,
+              114,
+              115
+            ],
+            "iou": 0.48072562358276644,
+            "latent_rms": 0.0
+          },
+          "5": {
+            "pairs": 6,
+            "footprint_counts": [
+              146,
+              53,
+              64
+            ],
+            "iou": 0.5551330798479087,
+            "latent_rms": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

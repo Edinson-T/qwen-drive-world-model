@@ -21,11 +21,13 @@ def require_geometry():
     return path
 
 
-def window_rows(split=None):
-    entries=json.loads((SOURCE/'manifest.json').read_text())['entries']
+def window_rows(split=None,source=SOURCE,limit=None):
+    entries=json.loads((source/'manifest.json').read_text())['entries']
     entries=[e for e in entries if split is None or e['split']==split]
+    if limit is not None:
+        entries=list({e["scene"]: e for e in reversed(entries)}.values())[::-1][:limit]
     keys={r['key'] for e in entries for r in e['history']+e['future']}
-    frames={r['window']:r for r in frame_rows(keys,with_calibration=False)};rows=[]
+    frames={r['window']:r for r in frame_rows(keys,with_calibration=False,source=source)};rows=[]
     for entry in entries:
         if split is not None and entry['split']!=split:continue
         parts=[frames[r['key']] for r in entry['history']+entry['future']];pose=parts[3]['pose'];inv=np.linalg.inv(pose);targets=[]

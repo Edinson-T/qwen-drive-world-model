@@ -1,0 +1,124 @@
+{
+  "entries": [
+    {
+      "scene": "1071392229495085036_1844_790_1864_790",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-1071392229495085036_1844_790_1864_790_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "10837554759555844344_6525_000_6545_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-10837554759555844344_6525_000_6545_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "10868756386479184868_3000_000_3020_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-10868756386479184868_3000_000_3020_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "11037651371539287009_77_670_97_670",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-11037651371539287009_77_670_97_670_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "11048712972908676520_545_000_565_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-11048712972908676520_545_000_565_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "1105338229944737854_1280_000_1300_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-1105338229944737854_1280_000_1300_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "11356601648124485814_409_000_429_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-11356601648124485814_409_000_429_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "11387395026864348975_3820_000_3840_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-11387395026864348975_3820_000_3840_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "11406166561185637285_1753_750_1773_750",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-11406166561185637285_1753_750_1773_750_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "11434627589960744626_4829_660_4849_660",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-11434627589960744626_4829_660_4849_660_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "11450298750351730790_1431_750_1451_750",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-11450298750351730790_1431_750_1451_750_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "11616035176233595745_3548_820_3568_820",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-11616035176233595745_3548_820_3568_820_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "11660186733224028707_420_000_440_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-11660186733224028707_420_000_440_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "11901761444769610243_556_000_576_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-11901761444769610243_556_000_576_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "12102100359426069856_3931_470_3951_470",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-12102100359426069856_3931_470_3951_470_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "12134738431513647889_3118_000_3138_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-12134738431513647889_3118_000_3138_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "12306251798468767010_560_000_580_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-12306251798468767010_560_000_580_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "12358364923781697038_2232_990_2252_990",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-12358364923781697038_2232_990_2252_990_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "12374656037744638388_1412_711_1432_711",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-12374656037744638388_1412_711_1432_711_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "12496433400137459534_120_000_140_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-12496433400137459534_120_000_140_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "12657584952502228282_3940_000_3960_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-12657584952502228282_3940_000_3960_000_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "12820461091157089924_5202_916_5222_916",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-12820461091157089924_5202_916_5222_916_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "12831741023324393102_2673_230_2693_230",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-12831741023324393102_2673_230_2693_230_with_camera_labels.tfrecord"
+    },
+    {
+      "scene": "12866817684252793621_480_000_500_000",
+      "split": "development",
+      "source": ".waymo_readonly/waymo_perception_v1_4_2/validation/validation/segment-12866817684252793621_480_000_500_000_with_camera_labels.tfrecord"
+    }
+  ]
+}

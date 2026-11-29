@@ -29,8 +29,8 @@ class HistoryAttention(nn.Module):
 
 
 class PastData:
-    def __init__(self,split,codec,probe,device):
-        self.rows=window_rows(split);self.codec=codec;self.probe=probe;self.device=device
+    def __init__(self,split,codec,probe,device,rows=None):
+        self.rows=window_rows(split) if rows is None else rows;self.codec=codec;self.probe=probe;self.device=device
         self.pairs=[]
         for row in self.rows:
             tokens=[bank(row,h,codec,device) for h in range(4)]

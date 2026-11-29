@@ -12,9 +12,9 @@ from ..bev_object_adapter.proposals import PretrainedQueries
 from ..object_metrics import atomic_json
 
 
-def frame_rows(keys=None,with_calibration=True):
+def frame_rows(keys=None,with_calibration=True,source=SOURCE):
     rows=[]
-    for record in json.loads((SOURCE/'manifest.json').read_text())['frames']:
+    for record in json.loads((source/'manifest.json').read_text())['frames']:
         if keys is not None and record['key'] not in keys:continue
         with np.load(record['labels']) as z:labels={k:z[k] for k in z.files}
         boxes=to_anchor(labels['boxes'],np.eye(4))

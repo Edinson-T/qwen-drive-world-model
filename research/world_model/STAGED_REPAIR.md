@@ -212,3 +212,41 @@ Oracle 表明模型可以拟合这一窗口的时序变化，独立场景泛化�
 research/perception/run.sh qwen_drive_world_model.visual_latent.stages_followup \
   --output outputs/world_model/staged_latent/followup_repro
 ```
+
+## 独立场景复核 / Independent scene replication
+
+新增 24 个 Waymo Perception 验证场景，每场景一个窗口，与原 WM 三个划分及现有感知微调清单无重叠。固定原空间规则。524 个当前已配对且有历史标注的对象时刻中，495 个有历史视觉配对，其中动态 114、静态 359、中间速度 22。
+
+The replication uses one window from each of 24 new Waymo Perception validation scenes. They are disjoint from the original WM splits and the available perception fine-tuning manifests. The spatial rules are fixed. Of 524 current-matched object times with historical labels, 495 also have a historical visual match, including 114 dynamic, 359 static and 22 intermediate samples.
+
+| Method | Overall identity | Dynamic | Static | Top-4 coverage | Center error (m) |
+|---|---:|---:|---:|---:|---:|
+| Spatial direct | 64.4% | 48.2% | 70.8% | 85.3% | 2.15 |
+| Spatial adjacent-frame | 69.1% | 49.1% | 76.3% | 87.7% | 1.95 |
+| Trained shortlist scorer | 46.3% | 33.3% | 49.9% | 85.9% | 1.91 (accepted only) |
+
+逐帧方法的错误包括 92 个已覆盖但排错的对象时刻、61 个候选未覆盖的时刻。动态子集正好相反，25 个已覆盖但排错、33 个未覆盖。因此只改排序无法覆盖动态对象的主要缺口。用原训练场景训练 400 步的轻量打分头允许多个正候选和拒绝匹配。整体拒绝率 22.8%，动态拒绝率 41.2%。拒绝计为未对应，中心误差只在接受项计算。保留固定空间基线。
+
+Adjacent-frame errors include 92 covered cases ranked incorrectly and 61 cases missing from the shortlist. The dynamic split has 25 covered ranking errors and 33 shortlist misses. A 400-step scorer trained on original training scenes supports multiple positives and a no-match option. Rejection reaches 22.8% overall and 41.2% for dynamic objects. Rejections count as identity failures. Center error is conditional on acceptance for this model. The fixed spatial baseline remains preferred.
+
+跨场景 Oracle 使用原训练场景中的 24 个预选窗口，其中 21 个具备监督，训练 800 步。新开发集有 17/24 个窗口具备完整历史配对和至少一个未来配对。GT ID 仅选取冻结图像特征生成的 token。IoU 汇总配对子集的栅格交集与并集。
+
+The cross-scene Oracle trains for 800 steps on 21 usable windows from 24 preselected original training scenes. Evaluation includes 17 of the 24 new windows with complete historical pairing and at least one future pair. GT IDs select frozen image tokens. Reported IoU pools intersections and unions on paired objects.
+
+| Future | Pairs | WM | Persistence | Future image token readout |
+|---|---:|---:|---:|---:|
+| 1 s | 125 | .225 | .445 | .560 |
+| 2 s | 110 | .216 | .408 | .542 |
+| 3 s | 99 | .224 | .412 | .489 |
+| 5 s | 69 | .191 | .387 | .498 |
+
+同窗口拟合的改善未能迁移到新场景。独立场景的 teacher 直接读出仍超过 Persistence，说明视觉目标保留了可读出的未来几何。当前训练下，时间变化的泛化仍待解决。未通过正式 Stage 2 门槛。
+
+The same-window fit did not transfer to the new scenes. Future-token readout still exceeds Persistence, showing that the targets retain decodable future geometry. Learning temporal changes that generalize remains unresolved under this budget. The formal Stage 2 gate remains closed.
+
+```bash
+root=outputs/world_model/staged_latent/expanded_dev_repro
+research/perception/run.sh qwen_drive_world_model.visual_latent.prepare --root "$root" --reference research/world_model/results/staged_latent/expanded_dev/reference.json --windows 1
+research/perception/run.sh qwen_drive_world_model.visual_latent.export --root "$root" --workers 1
+research/perception/run.sh qwen_drive_world_model.visual_latent.stages_expanded --root "$root"
+```

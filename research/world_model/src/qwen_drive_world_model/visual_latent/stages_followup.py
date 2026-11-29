@@ -95,15 +95,7 @@ def association(data, probe, device):
 def oracle(data, codec, probe, device, steps):
     torch.manual_seed(43)
     row = data.rows[0]
-    with torch.no_grad():
-        tokens = [bank(row, h, codec, device) for h in range(8)]
-        maps = [gt_assignment(probe, z, t) for z, t in zip(tokens, row['targets'])]
-        ids = sorted(set.intersection(*(set(m) for m in maps[:4])))
-        if not ids:
-            raise RuntimeError('First window has no fully paired historical objects')
-        history = torch.stack([z[:, [m[v] for v in ids]] for z, m in zip(tokens[:4], maps[:4])], 2)
-        mask = torch.tensor([[v in m for m in maps[4:]] for v in ids], device=device)
-        teacher = torch.stack([z[:, [m.get(v, 0) for v in ids]] for z, m in zip(tokens[4:], maps[4:])], 2)
+    history, teacher, mask, ids = oracle_tokens(row, codec, probe, device)
     model = PureLatentPredictor().to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=3e-4)
     for _ in range(steps):
@@ -111,6 +103,23 @@ def oracle(data, codec, probe, device, steps):
         loss = F.smooth_l1_loss(model(history)[0, mask], teacher[0, mask])
         loss.backward()
         opt.step()
+    return oracle_metrics(model, probe, row, history, teacher, mask, ids, steps)
+
+
+def oracle_tokens(row, codec, probe, device):
+    with torch.no_grad():
+        tokens = [bank(row, h, codec, device) for h in range(8)]
+        maps = [gt_assignment(probe, z, t) for z, t in zip(tokens, row['targets'])]
+        ids = sorted(set.intersection(*(set(m) for m in maps[:4])))
+        if not ids:
+            raise RuntimeError('Window has no fully paired historical objects')
+        history = torch.stack([z[:, [m[v] for v in ids]] for z, m in zip(tokens[:4], maps[:4])], 2)
+        mask = torch.tensor([[v in m for m in maps[4:]] for v in ids], device=device)
+        teacher = torch.stack([z[:, [m.get(v, 0) for v in ids]] for z, m in zip(tokens[4:], maps[4:])], 2)
+    return history, teacher, mask, ids
+
+
+def oracle_metrics(model, probe, row, history, teacher, mask, ids, steps):
     model.eval()
     with torch.no_grad():
         predictions = {'wm': model(history), 'persistence': history[:, :, -1:].expand_as(teacher), 'teacher_readout': teacher}
@@ -126,7 +135,7 @@ def oracle(data, codec, probe, device, steps):
                 pose = np.array([*transform[:2, 3], np.arctan2(transform[1, 0], transform[0, 0])])
                 counts = footprint(boxes[0].cpu().numpy(), logits[0, :, :3].argmax(-1).cpu().numpy(),
                                    target['current'][indices].numpy(), target['category'][indices].numpy(), pose)
-                metrics[str(seconds)] = dict(pairs=len(indices), iou=float(counts[0]/counts.sum()) if counts.sum() else None,
+                metrics[str(seconds)] = dict(pairs=len(indices), footprint_counts=counts.tolist(), iou=float(counts[0]/counts.sum()) if counts.sum() else None,
                                              latent_rms=float((predicted[0, keep, h] - teacher[0, keep, h]).square().mean().sqrt()) if indices else None)
             result[label] = metrics
     return dict(window=row['window'], steps=steps, history_objects=len(ids), metrics=result,
