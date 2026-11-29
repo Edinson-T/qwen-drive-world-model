@@ -1,0 +1,74 @@
+{
+  "window": "10231929575853664160_1160_000_1180_000-a00",
+  "steps": 400,
+  "history_objects": 11,
+  "metrics": {
+    "wm": {
+      "1": {
+        "pairs": 8,
+        "iou": 0.6540697674418605,
+        "latent_rms": 0.3342573344707489
+      },
+      "2": {
+        "pairs": 8,
+        "iou": 0.6694915254237288,
+        "latent_rms": 0.3505442142486572
+      },
+      "3": {
+        "pairs": 5,
+        "iou": 0.5343915343915344,
+        "latent_rms": 0.14050187170505524
+      },
+      "5": {
+        "pairs": 1,
+        "iou": 0.35294117647058826,
+        "latent_rms": 0.13513398170471191
+      }
+    },
+    "persistence": {
+      "1": {
+        "pairs": 8,
+        "iou": 0.33251231527093594,
+        "latent_rms": 1.2903337478637695
+      },
+      "2": {
+        "pairs": 8,
+        "iou": 0.25943396226415094,
+        "latent_rms": 1.3183132410049438
+      },
+      "3": {
+        "pairs": 5,
+        "iou": 0.4583333333333333,
+        "latent_rms": 1.4435391426086426
+      },
+      "5": {
+        "pairs": 1,
+        "iou": 0.0,
+        "latent_rms": 1.471315622329712
+      }
+    },
+    "teacher_readout": {
+      "1": {
+        "pairs": 8,
+        "iou": 0.7245508982035929,
+        "latent_rms": 0.0
+      },
+      "2": {
+        "pairs": 8,
+        "iou": 0.6302521008403361,
+        "latent_rms": 0.0
+      },
+      "3": {
+        "pairs": 5,
+        "iou": 0.5,
+        "latent_rms": 0.0
+      },
+      "5": {
+        "pairs": 1,
+        "iou": 0.35294117647058826,
+        "latent_rms": 0.0
+      }
+    }
+  },
+  "scope": "Same development window fit and evaluation, GT-ID-associated visual tokens, paired-only footprint IoU. No production checkpoint."
+}

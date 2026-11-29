@@ -175,3 +175,40 @@ CUDA_VISIBLE_DEVICES=1 research/perception/run.sh qwen_drive_world_model.visual_
 原始QD、Motion预训练和旧A/B/C权重均未覆盖；没有Git推送、Critic、RFS或Action Conditioning。本轮的28项测试包括门禁拒绝、当前分支等价/不调用WM，以及重复query不等于身份错配的回归检查。
 
 Original QD, Motion and A/B/C weights were not overwritten. No Git push, Critic, RFS or action conditioning.28 tests include gate rejection, current-branch equivalence/no WM call and duplicate-query identity regression.
+
+## Stage 2 补充诊断 / Stage 2 follow-up
+
+复用四个开发窗口和原 Attention 权重。116 个时刻有配对视觉 token，其中动态 25、静态 85、中间速度 6。以当前已配对且历史仍有 GT 的 126 个对象时刻为分母，原始候选配对覆盖为 116/126。下表候选覆盖以 116 为分母，允许同一 GT 的重复 query。空间方法的覆盖指四个最高分候选中存在正确对象，最终只选择首个。误差为全部配对的平均中心误差。
+
+The frozen comparison uses four development windows and 116 paired object times, including 25 dynamic, 85 static and six intermediate samples. Native pairing covers 116 of 126 object times with a current match and an available past GT. Table coverage is conditional on the 116 pairs and accepts duplicate queries for the same object. Spatial coverage checks the top four candidates, with only the highest-scoring token selected. Center error is averaged over all pairs.
+
+| Method | Overall identity | Dynamic | Static | Candidate coverage | Center error (m) | Paired latent RMS |
+|---|---:|---:|---:|---:|---:|---:|
+| Original soft | 53.4% | 64.0% | 50.6% | 100.0% | 2.372 | .901 |
+| Raw top-1 | 63.8% | 60.0% | 64.7% | 63.8% | 2.118 | .802 |
+| Per-head top-1 | 25.0% | 24.0% | 25.9% | 80.2% | 3.871 | 1.061 |
+| Per-head top-4 | 36.2% | 48.0% | 32.9% | 94.0% | 2.948 | .915 |
+| Spatial direct | 69.8% | 64.0% | 71.8% | 90.5% | 1.975 | .768 |
+| Spatial adjacent-frame | 73.3% | 80.0% | 69.4% | 92.2% | 1.653 | .742 |
+
+空间关联使用 126D 余弦相似度与按时间缩放的软距离惩罚，在全候选池搜索。逐帧传播保留原始视觉 token。逐头稀疏仍会把各头选中的不同对象混在一起。Latent RMS 对比单个 GT 配对 query，可能受同对象重复 query 影响。整体未过 80%，本轮不启动空间关联训练。四个开发窗口上的结果应先在更多独立开发场景复核。
+
+Spatial association combines 126D cosine similarity with a time-scaled soft spatial penalty over the full candidate bank. Adjacent-frame propagation preserves the selected raw visual token. Per-head sparsity can still mix different objects across heads. Latent RMS uses one GT-paired query as the reference and can penalize other valid queries for the same object. Overall association remains below 80%. We deferred spatial training pending confirmation on more development scenes.
+
+Oracle 在固定的首个开发窗口训练、评估同一窗口，共 400 步。只用标注 ID 选取真实图像产生的历史和未来视觉 token。保持 Geometry Head 冻结，原 Transformer 只用 latent Smooth L1 训练。Persistence 复制当前 token。下表为配对子集 IoU，5 秒仅一个对象。
+
+The Oracle fits and evaluates the first development window for 400 steps. Annotation IDs select historical and future tokens from real image features. The existing Transformer uses latent Smooth L1 and the frozen geometry readout is used for evaluation. Persistence repeats the current token. IoU is restricted to the paired subset, with one object at five seconds.
+
+| Future | Paired objects | Persistence | Oracle WM | Future teacher readout |
+|---|---:|---:|---:|---:|
+| 1 s | 8 | .333 | .654 | .725 |
+| 2 s | 8 | .259 | .669 | .630 |
+| 3 s | 5 | .458 | .534 | .500 |
+| 5 s | 1 | .000 | .353 | .353 |
+
+Oracle 表明模型可以拟合这一窗口的时序变化，独立场景泛化仍待验证。正式 WM 门槛维持原状。/ The Oracle demonstrates that the model can fit temporal changes on this window. Generalization remains unmeasured, and the production training gate remains unchanged.
+
+```bash
+research/perception/run.sh qwen_drive_world_model.visual_latent.stages_followup \
+  --output outputs/world_model/staged_latent/followup_repro
+```

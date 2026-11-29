@@ -1,0 +1,210 @@
+{
+  "groups": {
+    "soft": {
+      "overall": {
+        "count": 116,
+        "identity_within2m": 0.5344827771186829,
+        "center_error_m": 2.3724849224090576,
+        "candidate_coverage": 1.0,
+        "correct_weight_mass": 0.2549320459365845,
+        "paired_token_rms": 0.9012494683265686
+      },
+      "dynamic": {
+        "count": 25,
+        "identity_within2m": 0.6399999856948853,
+        "center_error_m": 2.6044864654541016,
+        "candidate_coverage": 1.0,
+        "correct_weight_mass": 0.30305591225624084,
+        "paired_token_rms": 0.8687109351158142
+      },
+      "static": {
+        "count": 85,
+        "identity_within2m": 0.5058823823928833,
+        "center_error_m": 2.319814682006836,
+        "candidate_coverage": 1.0,
+        "correct_weight_mass": 0.24190524220466614,
+        "paired_token_rms": 0.9066408276557922
+      },
+      "intermediate": {
+        "count": 6,
+        "identity_within2m": 0.5,
+        "center_error_m": 2.1519672870635986,
+        "candidate_coverage": 1.0,
+        "correct_weight_mass": 0.23896127939224243,
+        "paired_token_rms": 0.9604458808898926
+      }
+    },
+    "top1_raw": {
+      "overall": {
+        "count": 116,
+        "identity_within2m": 0.6379310488700867,
+        "center_error_m": 2.1176705360412598,
+        "candidate_coverage": 0.6379310488700867,
+        "correct_weight_mass": 0.6379310488700867,
+        "paired_token_rms": 0.8023334741592407
+      },
+      "dynamic": {
+        "count": 25,
+        "identity_within2m": 0.6000000238418579,
+        "center_error_m": 2.944033622741699,
+        "candidate_coverage": 0.6000000238418579,
+        "correct_weight_mass": 0.6000000238418579,
+        "paired_token_rms": 0.697005033493042
+      },
+      "static": {
+        "count": 85,
+        "identity_within2m": 0.6470588445663452,
+        "center_error_m": 1.9051445722579956,
+        "candidate_coverage": 0.6470588445663452,
+        "correct_weight_mass": 0.6470588445663452,
+        "paired_token_rms": 0.8145964741706848
+      },
+      "intermediate": {
+        "count": 6,
+        "identity_within2m": 0.6666666865348816,
+        "center_error_m": 1.6852798461914062,
+        "candidate_coverage": 0.6666666865348816,
+        "correct_weight_mass": 0.6666666865348816,
+        "paired_token_rms": 1.067477822303772
+      }
+    },
+    "top1_per_head": {
+      "overall": {
+        "count": 116,
+        "identity_within2m": 0.25,
+        "center_error_m": 3.8713746070861816,
+        "candidate_coverage": 0.8017241358757019,
+        "correct_weight_mass": 0.5646551847457886,
+        "paired_token_rms": 1.0609753131866455
+      },
+      "dynamic": {
+        "count": 25,
+        "identity_within2m": 0.23999999463558197,
+        "center_error_m": 4.636203289031982,
+        "candidate_coverage": 0.8399999737739563,
+        "correct_weight_mass": 0.5799999833106995,
+        "paired_token_rms": 0.9641420245170593
+      },
+      "static": {
+        "count": 85,
+        "identity_within2m": 0.25882354378700256,
+        "center_error_m": 3.6833560466766357,
+        "candidate_coverage": 0.7882353067398071,
+        "correct_weight_mass": 0.5529412031173706,
+        "paired_token_rms": 1.0871297121047974
+      },
+      "intermediate": {
+        "count": 6,
+        "identity_within2m": 0.1666666716337204,
+        "center_error_m": 3.348177671432495,
+        "candidate_coverage": 0.8333333134651184,
+        "correct_weight_mass": 0.6666666865348816,
+        "paired_token_rms": 1.093924641609192
+      }
+    },
+    "top4_per_head": {
+      "overall": {
+        "count": 116,
+        "identity_within2m": 0.36206895112991333,
+        "center_error_m": 2.9480702877044678,
+        "candidate_coverage": 0.9396551847457886,
+        "correct_weight_mass": 0.4387090802192688,
+        "paired_token_rms": 0.9149309396743774
+      },
+      "dynamic": {
+        "count": 25,
+        "identity_within2m": 0.47999998927116394,
+        "center_error_m": 3.3536486625671387,
+        "candidate_coverage": 1.0,
+        "correct_weight_mass": 0.4573463201522827,
+        "paired_token_rms": 0.8584244251251221
+      },
+      "static": {
+        "count": 85,
+        "identity_within2m": 0.3294117748737335,
+        "center_error_m": 2.853296995162964,
+        "candidate_coverage": 0.9176470637321472,
+        "correct_weight_mass": 0.4297906756401062,
+        "paired_token_rms": 0.9259006381034851
+      },
+      "intermediate": {
+        "count": 6,
+        "identity_within2m": 0.3333333432674408,
+        "center_error_m": 2.6007864475250244,
+        "candidate_coverage": 1.0,
+        "correct_weight_mass": 0.48739731311798096,
+        "paired_token_rms": 0.9949707388877869
+      }
+    },
+    "spatial_direct": {
+      "overall": {
+        "count": 116,
+        "identity_within2m": 0.6982758641242981,
+        "center_error_m": 1.9752830266952515,
+        "candidate_coverage": 0.9051724076271057,
+        "correct_weight_mass": 0.6982758641242981,
+        "paired_token_rms": 0.7683807015419006
+      },
+      "dynamic": {
+        "count": 25,
+        "identity_within2m": 0.6399999856948853,
+        "center_error_m": 3.283834457397461,
+        "candidate_coverage": 0.9200000166893005,
+        "correct_weight_mass": 0.6399999856948853,
+        "paired_token_rms": 0.7421051859855652
+      },
+      "static": {
+        "count": 85,
+        "identity_within2m": 0.7176470756530762,
+        "center_error_m": 1.6108862161636353,
+        "candidate_coverage": 0.8941176533699036,
+        "correct_weight_mass": 0.7176470756530762,
+        "paired_token_rms": 0.7549961805343628
+      },
+      "intermediate": {
+        "count": 6,
+        "identity_within2m": 0.6666666865348816,
+        "center_error_m": 1.6852798461914062,
+        "candidate_coverage": 1.0,
+        "correct_weight_mass": 0.6666666865348816,
+        "paired_token_rms": 1.067477822303772
+      }
+    },
+    "spatial_step": {
+      "overall": {
+        "count": 116,
+        "identity_within2m": 0.732758641242981,
+        "center_error_m": 1.6533782482147217,
+        "candidate_coverage": 0.9224137663841248,
+        "correct_weight_mass": 0.732758641242981,
+        "paired_token_rms": 0.741955578327179
+      },
+      "dynamic": {
+        "count": 25,
+        "identity_within2m": 0.800000011920929,
+        "center_error_m": 1.7908973693847656,
+        "candidate_coverage": 0.9200000166893005,
+        "correct_weight_mass": 0.800000011920929,
+        "paired_token_rms": 0.692212700843811
+      },
+      "static": {
+        "count": 85,
+        "identity_within2m": 0.6941176652908325,
+        "center_error_m": 1.6538249254226685,
+        "candidate_coverage": 0.9176470637321472,
+        "correct_weight_mass": 0.6941176652908325,
+        "paired_token_rms": 0.7504079937934875
+      },
+      "intermediate": {
+        "count": 6,
+        "identity_within2m": 1.0,
+        "center_error_m": 1.07404625415802,
+        "candidate_coverage": 1.0,
+        "correct_weight_mass": 1.0,
+        "paired_token_rms": 0.8294806480407715
+      }
+    }
+  },
+  "visible_current_pairs": 126,
+  "matched_pairs": 116
+}
