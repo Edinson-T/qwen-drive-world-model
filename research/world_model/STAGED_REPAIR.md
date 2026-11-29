@@ -250,3 +250,183 @@ research/perception/run.sh qwen_drive_world_model.visual_latent.prepare --root "
 research/perception/run.sh qwen_drive_world_model.visual_latent.export --root "$root" --workers 1
 research/perception/run.sh qwen_drive_world_model.visual_latent.stages_expanded --root "$root"
 ```
+
+## Oracle 损失对照 / Oracle objective comparison
+
+在 24 个固定验证场景的 17 个可配对窗口上，逐元素验证零初始化 Transformer 的输出等于 Persistence。用原 21 窗口、800 步协议复现历史 Oracle。1 秒时，WM 的视觉 RMS 为 1.262，低于 Persistence 的 1.314，但内部参考点误差升至 3.04 m（Persistence 1.84 m），解码中心误差升至 2.83 m（Persistence 1.48 m）。静态组中心误差从 0.75 m 增至 2.69 m，动态组从 3.79 m 降至 3.33 m。真实未来 teacher 同时作为 latent 误差参考和解码对照，1 秒解码中心仍有 0.86 m 误差。各时刻、动静分组的尺寸和朝向误差见诊断 JSON。
+
+Zero-initialized Transformer outputs were exactly equal to Persistence on all 17 usable windows from the fixed 24 validation scenes. The original 21-window, 800-step Oracle was reproduced. At one second, vision RMS improved from 1.314 to 1.262, but reference-point error increased from 1.84 to 3.04 m and decoded center error from 1.48 to 2.83 m. Static center error rose from 0.75 to 2.69 m while dynamic center error fell from 3.79 to 3.33 m. The real future teacher serves as the latent reference and a readout baseline. Its one-second decoded center error is 0.86 m. The diagnostic JSON includes size and heading errors by horizon and motion group.
+
+同帧内用同类、距标注中心不足 2 m、最近标注相同来识别重复 query，以被选中的 query 作参考。956 个未来重复对的视觉 RMS 为 1.345，内部参考点平均相差 1.80 m，解码中心平均相差 1.58 m。这个离线估计表明同一 GT ID 内仍有明显的目标波动。
+
+Within each frame, duplicate candidates share class and nearest GT and fall within two meters of its center. Relative to the selected query, the 956 future duplicate pairs have visual RMS 1.345, a mean internal reference difference of 1.80 m and mean decoded center difference of 1.58 m. The selected target can vary substantially within a GT identity.
+
+从 640 个旧训练窗口获得 506 个有效窗口和 16,592 个对象未来配对。A/B 共用 seed 43、随机打乱的窗口顺序、相同初始 Transformer、AdamW 学习率 0.0003 和 1,600 步。Motion 权重采用 16D 框 latent 及显式运动输入，本轮两组均使用随机初始化。B 使用 126D 视觉平均 Smooth L1、独立位置 Smooth L1（以 2 m 为单位）、冻结 Geometry Head 上的 GT 框损失，权重为 1/1/0.25。几何损失只更新 WM。最佳 checkpoint 按四时刻平均验证 IoU 选取。Persistence 为零步参考。
+
+The 640 original training windows yield 506 usable windows and 16,592 future object pairs. Both arms share seed 43, shuffled window order, Transformer initialization, AdamW at 0.0003 and 1,600 steps. The Motion checkpoint uses 16D box latents and explicit motion inputs. Both arms start from random visual Transformer weights. B uses separately averaged Smooth L1 on the 126 visual channels and the references in units of 2 m, plus GT box geometry loss through the frozen readout. The weights are 1/1/0.25. Only the WM is updated. Checkpoints are selected by mean validation IoU over four horizons, with Persistence as step zero.
+
+| Method | 1 s | 2 s | 3 s | 5 s | Mean |
+|---|---:|---:|---:|---:|---:|
+| Persistence | .445 | .408 | .412 | .387 | .413 |
+| A, best at step 1 | .415 | .386 | .380 | .360 | .385 |
+| B, best at step 1 | .425 | .394 | .396 | .373 | .397 |
+| Future teacher readout | .560 | .542 | .489 | .498 | .522 |
+
+B 在每个验证点都领先 A，1,600 步时为 .271 对 .166。两组均未超过 Persistence。第 800 步 B 的视觉、位置、几何原始梯度范数约为 .325、31.65、13.48（单个共享训练样本）。加权几何范数约 3.37，位置项仍明显较强。单样本梯度快照不能代表全训练平均。结果支持目标拆分有帮助，但当前目标与预算仍未学到可泛化的预测残差。
+
+B leads A at every logged evaluation, including .271 versus .166 at step 1,600. Both trail Persistence. In the shared sample at step 800, B's unweighted visual, reference and geometry gradient norms are approximately .325, 31.65 and 13.48. The weighted geometry norm is about 3.37 and the reference term remains dominant. These are single-sample snapshots. Splitting the loss improves this comparison, while generalization remains below the baseline.
+
+```bash
+module=qwen_drive_world_model.visual_latent.stages_oracle_loss
+research/perception/run.sh "$module" cache
+research/perception/run.sh "$module" diagnose
+research/perception/run.sh "$module" A
+research/perception/run.sh "$module" B
+```
+
+## Motion 权重迁移 / Transfer of Motion weights
+
+新入口严格加载原 Motion Transformer 的 79 项状态和 Geometry AE 的 8 项状态，校验源权重 SHA-256，训练前后核对冻结模块的状态。576/640 个原训练窗口有有效视觉与未来配对。只训练小 Adapter，共 2,400 步。训练用 GT ID 建立视觉历史配对，未来 GT 框用于几何损失。评估使用相同 checkpoint，分别运行 GT ID 和固定逐帧空间关联。实际关联直接从 900 个原生候选传播，现有 Top-1 规则始终返回候选，因此实际路径的四帧 mask 全为有效，错误匹配仍会进入 Adapter。八个原 holdout 场景保留为独立测试集。
+
+The new entry point strictly loads all 79 Motion Transformer states and all eight Geometry AE states, records the source SHA-256, and checks frozen module state before and after training. Of 640 training windows, 576 have usable visual and future pairs. Only the small adapter was trained, for 2,400 steps. GT IDs pair training histories and GT future boxes supervise geometry. Both association evaluations use the same checkpoint. Spatial propagation uses 900 native candidates and the existing Top-1 rule always returns a candidate, so the actual path uses a fully valid four-frame mask and can still pass association errors downstream. The eight original holdout scenes remain reserved.
+
+运动输入监督使用 Motion 的原始历史时间、车体坐标、15D 条件、AE neutral state 和 1/2/3/5 秒编码先验。每组输入的 Smooth L1 以训练集通道标准差校准，标准差下限为 0.1。未来 GT 几何损失通过冻结的 Motion WM 和 AE 解码器更新 Adapter。原始随机初始化 A/B 仍为损失诊断对照。此次没有解冻 WM。
+
+Motion supervision follows the original history times, body coordinates, 15D condition, AE neutral state and encoded priors at 1/2/3/5 seconds. The input Smooth L1 terms use training channel standard deviations with a floor of 0.1. Future GT geometry backpropagates through the frozen Motion WM and AE decoder to the adapter. The earlier random-initialization A/B remains a loss diagnostic. The WM stayed frozen in this run.
+
+| Method | Matched 1 s | 2 s | 3 s | 5 s | Matched mean | Full mean |
+|---|---:|---:|---:|---:|---:|---:|
+| GT to frozen Motion WM | .877 | .806 | .711 | .586 | .745 | .490 |
+| Adapter, GT ID | .426 | .384 | .380 | .337 | .382 | .147 |
+| Adapter, spatial | .428 | .387 | .392 | .364 | .393 | .194 |
+| Original A | .402 | .358 | .344 | .308 | .353 | .200 |
+| Visual Persistence | .431 | .387 | .393 | .379 | .398 | .194 |
+| CV, GT history | .900 | .773 | .719 | .650 | .761 | .500 |
+
+配对指标在 169 个双方当前匹配对象上计算，忽略置信度筛选，要求同一时刻 GT 有标注。全场景指标以缓存中具有正 LiDAR 点数的全部未来车辆、行人和骑行者为目标，在未来自车坐标系 60×30 m 区域计算，保留各方法的固定阈值及漏检影响。GT ID 版本只输出当前可配对对象，故全场景低于实际空间路径并不表示其关联更差。最佳 checkpoint 为第 1 步，随机初始化的 Adapter 输出仍接近 neutral。后续各检查点实际关联 IoU 均低于它，第 2,400 步为 .349。配对 IoU 高于原 A，仍未超过视觉 Persistence。Geometry 梯度始终到达 Adapter，快照范围约 1.37–8.35。
+
+Matched metrics use 169 common current detections and ignore confidence filtering, requiring GT at each evaluated horizon. Full metrics score all cached future vehicle, pedestrian and cyclist annotations with positive LiDAR returns in a 60×30 m logged future ego ROI. Fixed method thresholds and missed detections affect this metric. GT ID evaluates only currently pairable predictions, so lower full IoU does not diagnose poorer association. The selected step-one adapter remains close to the neutral initialization. All later measured checkpoints were lower and step 2,400 scored .349. The adapter beats A on the matched subset but trails visual Persistence. Sampled geometry gradient norms were about 1.37–8.35.
+
+```bash
+module=qwen_drive_world_model.visual_latent.motion_transfer
+run=outputs/world_model/staged_latent/motion_transfer_repro
+research/perception/run.sh "$module" --output "$run"
+research/perception/run.sh "$module" --output "$run" --image-benchmark-only
+```
+
+逐项使用 GT 替换历史、运动和先验，平均配对 IoU 分别为 .356、.367 和 .227，全部替换为 .209。替换使用相同视觉当前框和同一 GT 配对历史掩码。额外检查显示，用真实当前参考和相同历史掩码，冻结 WM 达 .735。保持三组输入不变，单独换成视觉框读出降至 .444，动态 ADE 由 2.58 m 升至 14.40 m。仅以 GT 选择视觉朝向的 π 分支，动态 ADE 恢复至 5.69 m。Geometry Head 的半角解码只给出框的轴向，原 Motion WM 则使用有方向的车体坐标。这个差异会将运动位移旋转近 π。全部替换到视觉坐标约定时，视觉当前框还参与生成目标运动条件，可能放大历史和当前参考之间的不一致。首要问题是恢复有向参考并验证三组目标的坐标一致性。
+
+Replacing predicted history, motion, and prior individually with GT gives matched mean IoU of .356, .367 and .227. Replacing all gives .209. These comparisons use the same visual current box and paired history mask. With the true current reference and the same mask, the frozen WM reaches .735. Keeping all inputs fixed and changing only the readout box to the visual reference reduces IoU to .444 and increases dynamic ADE from 2.58 m to 14.40 m. Using GT solely to choose the π branch of the visual heading restores dynamic ADE to 5.69 m. The probe decodes an undirected box axis, while Motion uses a directed body frame. This can rotate a displacement by nearly π. In visual-reference target construction, the current visual box also affects the target motion conditions and can introduce inconsistency with earlier GT frames. The reference contract should be resolved before adapting the WM.
+
+实际空间路径的输入 RMSE 为 history .399、motion .328、prior 1.104（原输入单位）。当前中心误差 .829 m，配对历史解码中心误差 1.642 m，动态 ADE/FDE 12.92/22.36 m，静态 .89/1.04 m。四帧五相机已预处理图像到预测耗时中位数 1.94 s、峰值约 15.2 GiB；预计算 native BEV 到预测约 17 ms，已关联 token 到预测约 1.4 ms。整段训练的显存峰值未从首轮日志恢复，显存数字来自推理基准。
+
+For the spatial path, input RMSE is .399, .328 and 1.104 in native history, motion and prior units. Current center error is .829 m and the decoded past center error is 1.642 m. Dynamic ADE/FDE is 12.92/22.36 m and static ADE/FDE is .89/1.04 m. Starting from four preprocessed five-camera frames, inference took a median 1.94 s and peaked at about 15.2 GiB. Native BEV to forecast took about 17 ms and preassociated tokens to forecast about 1.4 ms. The initial run did not persist peak training VRAM. These memory figures are from inference.
+
+## 有向朝向修复 / Directed heading repair
+
+现有 128D→6D 几何头保留。新 checkpoint 标记单角度编码，以 Perception 真实 heading 的 sin/cos 做回归，读出使用完整 atan2。旧 checkpoint 按原双角度约定读取。使用 18,848 个训练匹配对。只更新朝向输出时，动态 ADE 改善但当前框 IoU 下降。加入框轴约束后仍未过门槛，因此在同一几何 MLP 上联合微调，用原输出约束中心和尺寸。按当前指标和固定 GT 运动输入约束选出第 14 轮。门槛要求当前 IoU 降幅至多 .002，中心和尺寸误差增幅至多 .02 m，同时改善有向朝向误差、固定 GT 输入的未来 IoU 和动态 ADE。
+
+The existing 128D-to-6D geometry head regresses Perception GT sin/cos and decodes with full atan2. Legacy checkpoints retain their double-angle interpretation. Training uses 18,848 matched samples. Updating only the heading outputs improves dynamic ADE but harms current footprint IoU. The axis regularizer alone still misses the gate. Joint fine-tuning of the existing geometry MLP uses the original center and size outputs as constraints. Epoch 14 passes the gate. It requires current IoU within .002, center and size errors within .02 m, and improvements in directed heading error, frozen GT-input future IoU and dynamic ADE.
+
+| Metric | Legacy | Accepted directed |
+|---|---:|---:|
+| Directed heading MAE | 88.70° | 48.98° |
+| Opposite direction rate (>90°) | 50.25% | 23.88% |
+| Current IoU | .3732 | .3751 |
+| Current center MAE | .865 m | .854 m |
+| Size MAE | .581 m | .579 m |
+| Fixed GT Motion inputs, visual readout IoU | .4296 | .4345 |
+| Fixed GT Motion inputs, visual readout dynamic ADE | 17.92 m | 8.19 m |
+
+真实当前参考的同协议 IoU/ADE 为 .7429/2.61 m。车辆朝向误差从 86.37° 降至 39.09°，行人从 101.15° 到 103.21°。GT 连续性检查按类别使用 175/46/2 个车辆/行人/骑行者配对，均未发现超过 90° 的翻转。骑行者样本只有两个，且无当前检测配对，无法判断模型对该类的有向预测。行人方向也未改善。
+
+The same-input true current reference scores .7429 IoU and 2.61 m dynamic ADE. Vehicle heading error improves from 86.37° to 39.09°, while pedestrian heading error changes from 101.15° to 103.21°. The GT consistency audit finds no step above 90° in 175 vehicle, 46 pedestrian and two cyclist pairs. The cyclist sample and absence of current cyclist matches preclude a model-level conclusion. Pedestrian heading remains weak.
+
+定向参考下重新生成三组输入监督。以视觉当前框为原点对齐整段 GT 历史，保留自车坐标下的历史位移和相对尺寸、朝向变化，避免只替换末帧制造虚假运动。未来几何目标继续使用真实标注，训练和推理解码均用新的视觉当前框。复用相同顺序的 576 个窗口，2,400 步，纳入零步选择。
+
+Adapter supervision rebases the entire GT history to the directed visual current box. It preserves ego-frame historical displacements and relative size/heading changes, avoiding artificial motion from replacing only the final observation. Future geometry uses the real annotation. Both training and inference decode with the directed visual current box. The same 576 windows were reused in the same order for 2,400 steps, with step zero eligible.
+
+| Method, same 166 actors | 1 s | 2 s | 3 s | 5 s | Mean |
+|---|---:|---:|---:|---:|---:|
+| GT to frozen WM | .877 | .806 | .711 | .587 | .745 |
+| GT history CV | .900 | .772 | .718 | .651 | .760 |
+| Original A | .404 | .360 | .345 | .310 | .355 |
+| Legacy spatial adapter | .429 | .387 | .392 | .366 | .393 |
+| Directed spatial adapter | .411 | .379 | .378 | .360 | .382 |
+| Directed GT ID adapter | .409 | .376 | .363 | .333 | .370 |
+| Directed visual Persistence | .425 | .386 | .381 | .382 | .394 |
+
+最佳 Adapter 仍为第 1 步。用于选型的 native 配对 IoU 在第 0/1/2400 步是 .3679/.3815/.3631。统一有向视觉参考和历史掩码的替换诊断中，GT ID Adapter 的配对 IoU .369，替换 history/motion/prior 时为 .380/.379/.426，全部替换为 .439。Prior 替换将动态 ADE 从 12.91 m 降至 5.71 m。冻结 WM 在 GT 输入下保留较强表现，当前视觉条件到先验的转换仍是主要瓶颈。原独立测试集保留。
+
+The adapter still selects step one. On the native matched selection population, IoU is .3679/.3815/.3631 at steps 0/1/2400. Using the same directed visual reference and history mask, the GT ID adapter scores .369. Replacing history/motion/prior scores .380/.379/.426. Replacing all scores .439. Prior substitution reduces dynamic ADE from 12.91 m to 5.71 m. The frozen WM retains strong GT-input performance, and visual conversion to the prior remains a major bottleneck. The independent test split remains reserved.
+
+```bash
+root=outputs/world_model/staged_latent
+head=qwen_drive_world_model.visual_latent.motion_heading
+transfer=qwen_drive_world_model.visual_latent.motion_transfer
+research/perception/run.sh "$head" --output "$root/heading_only_repro"
+research/perception/run.sh "$head" --output "$root/heading_axis_repro" --axis-preserving "$root/heading_only_repro/best.pt"
+research/perception/run.sh "$head" --output "$root/heading_gated_repro" --axis-preserving "$root/heading_axis_repro/best.pt" --joint-box-head
+research/perception/run.sh "$transfer" --output "$root/transfer_directed_repro" --heading-checkpoint "$root/heading_gated_repro/best.pt" --training-protocol "$root/motion_transfer_frozen/protocol.json"
+```
+
+## 仅用历史 latent 的 Motion 预训练 / History-only Motion pretraining
+
+新版读取 Motion 缓存中通过标注 ID 匹配的 `oracle_history` 与 `oracle_mask`。逐窗口核对了旧缓存和新版的当前对象框及类别，排序后完全一致。旧 `wide_objects` 的历史来自采用速度外推的几何关联，新版只从该文件读取每窗口的对象数量来检查范围。未来标签按原缓存中的 1/2/3/5 秒索引读取。训练、开发和独立测试分别为 6492/428/512 个窗口，场景互斥。
+
+The new model reads GT-ID-aligned `oracle_history` and `oracle_mask` from the Motion cache. Current boxes and categories match the legacy cohort exactly after sorting within each window. The legacy `wide_objects` histories were generated by a tracker with velocity extrapolation. The new loader reads only its per-window counts. The original future annotations are indexed at 1/2/3/5 seconds. The scene-disjoint training, development and holdout splits contain 6492/428/512 windows.
+
+输入状态为当前自车坐标下的 x/y、朝向 sin/cos 和对数尺寸。XY 固定按 10 m 缩放，朝向不旋转位移。相同结构的 16D AE 用训练集拟合 2000 步后冻结。Transformer 继承原 encoder、decoder 和时间投影的 66 项状态，在 Motion 上优化 3000 步。它只接收四帧 16D latent 和 mask。未来 query 由预测时刻和已有的 future-role 向量构造，输出预测 latent 相对当前 latent 的残差。训练同时使用 latent Smooth L1、冻结解码器上的未来框辅助损失和原有存在性输出。评估中的 CV 单独使用 GT 速度，Persistence 复制当前 GT 框。实测被 mask 的 token 改值不影响输出，改变对象朝向不改变输入 XY。
+
+The state uses x/y in the current ego frame, sin/cos heading and log dimensions. XY is scaled by 10 m and does not rotate with object heading. The same 16D AE architecture was fit for 2000 steps and frozen. The Transformer inherits 66 encoder, decoder and time-projection states before 3000 Motion updates. It accepts four 16D latents and a validity mask. Future queries use forecast times and the existing future-role vector. The model predicts latent residuals relative to the current observation. Training uses latent Smooth L1, auxiliary box geometry through the frozen decoder, and the existing presence output. Evaluation-only CV uses GT velocities, and Persistence copies current GT boxes. Runtime checks verified that changing a masked token leaves predictions unchanged and that actor yaw leaves encoded XY unchanged.
+
+| Holdout metric | 1 s | 2 s | 3 s | 5 s | Mean |
+|---|---:|---:|---:|---:|---:|
+| History-only WM | .690 | .529 | .435 | .345 | .500 |
+| Persistence | .500 | .452 | .430 | .385 | .442 |
+| GT-velocity CV | .844 | .628 | .495 | .386 | .588 |
+| Legacy Motion WM, reported run | .861 | .715 | .568 | .402 | .636 |
+
+IoU 使用未来自车坐标 60×30 m 区域内的完整标注对象。新版以开发集 IoU 选第 1200 步，独立测试动态 ADE/FDE 为 4.42/8.83 m，静态为 .46/.69 m。新版在 1–3 秒超过 Persistence，5 秒仍低于它。旧 WM 同时使用不同历史关联、不同状态编码和显式运动条件，表格不能隔离单项改动的影响。
+
+IoU covers the full annotated object population in the logged future ego frame within a 60×30 m region. Development IoU selected step 1200. Holdout dynamic ADE/FDE is 4.42/8.83 m and static ADE/FDE is .46/.69 m. The new model beats Persistence at 1–3 seconds and trails it at five seconds. The legacy model also differs in association, representation and explicit motion conditioning, so the table does not isolate individual changes.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 research/perception/run.sh qwen_drive_world_model.train_history_latent \
+  --output outputs/world_model/motion_history_latent_repro
+```
+
+## History-only WM 的 Perception 接入 / Perception adaptation of the history-only WM
+
+严格加载 Motion 预训练的 16D AE 和 Transformer。使用 native200、900 个原生 query 和冻结视觉 AE 生成 128D token。共享 128→128→16 MLP 独立处理每帧。GT ID 仅用于建立训练匹配和 GT ID 诊断。实际推理使用固定逐帧空间关联。现有 Top-1 规则始终选择一个候选，因此实际关联四帧 mask 均为有效。错配可能进入 WM。
+
+The 16D AE and Transformer are loaded strictly from the Motion pretraining checkpoint. Native200, 900 native queries and the frozen visual AE provide 128D tokens. A shared 128→128→16 MLP processes frames independently. GT IDs provide training matches and the diagnostic association. Inference uses fixed adjacent-frame spatial association. The existing top-one policy always returns a candidate, so all four mask entries are valid and association errors can reach the WM.
+
+Perception 历史和未来框都用当前自车坐标。监督直接按 Motion AE 的绝对 XY 编码，预测解码不叠加视觉中心或按对象朝向旋转。用真实历史框编码的 latent Smooth L1 和冻结解码器上的未来框损失训练 Adapter。只在评估中单独生成 GT 历史 CV。使用原 576 个训练窗口、24 个开发窗口，保留原 8 个独立测试场景。联合微调的门槛是在配对和全场景均超过复制视觉框与复制 Adapter 当前 latent 的两个 Persistence 对照。
+
+Historical and future Perception boxes share the current ego frame. Supervision uses the Motion AE's absolute XY convention. Forecast readout does not add the visual current center or rotate by actor heading. The adapter uses latent Smooth L1 against encoded true histories and future box loss through the frozen decoder. GT-history CV is computed separately for evaluation. The original 576 training windows and 24 development windows are reused, with eight independent test scenes reserved. Joint tuning requires the spatial path to beat both visual-box and adapted-latent Persistence on matched and full-population IoU.
+
+```bash
+base=outputs/world_model/staged_latent
+module=qwen_drive_world_model.visual_latent.history_adaptation
+CUDA_VISIBLE_DEVICES=0 research/perception/run.sh "$module" --output "$base/history_adaptation_repro"
+CUDA_VISIBLE_DEVICES=0 research/perception/run.sh "$module" --output "$base/history_adaptation_calibrated_repro" --normalize-input --windows-per-step 8
+```
+
+The frozen adapter runs completed 2,400 steps each. The initial run peaks at step 1,600 with .081 matched and .080 full IoU. The single follow-up standardized each visual input channel on the training split and used eight windows per update. It peaks at step 2,400 with .234 matched and .159 full IoU. Both changes were made together. Neither run clears the joint-tuning gate.
+
+两次冻结适配均运行 2,400 步。首轮在第 1,600 步达到 .081 配对和 .080 全场景 IoU。唯一一次复跑同时用了训练集视觉通道标准化及每步八个窗口，在第 2,400 步达到 .234 配对和 .159 全场景 IoU。两项改动一起验证，无法分离各自收益。两轮均未通过联合微调门槛。
+
+| Method on 24 development scenes | Matched 1 s | 2 s | 3 s | 5 s | Matched mean | Full mean |
+|---|---:|---:|---:|---:|---:|---:|
+| GT history to history-only WM | .740 | .644 | .603 | .557 | .636 | .427 |
+| GT ID association to calibrated adapter | .297 | .267 | .246 | .218 | .257 | .106 |
+| Spatial association to calibrated adapter | .262 | .249 | .226 | .200 | .234 | .159 |
+| Visual box persistence | .412 | .390 | .381 | .387 | .392 | .194 |
+| Adapted latent persistence | .279 | .272 | .270 | .265 | .272 | .169 |
+| Legacy Motion adapter, spatial association | .397 | .386 | .379 | .364 | .381 | .191 |
+| GT-history CV | .899 | .775 | .720 | .664 | .765 | .500 |
+
+Matched comparisons use the same 201 current visual matches and do not threshold predictions by confidence. Full-population comparisons retain thresholding and include all cached future annotated boxes with positive LiDAR point counts. The GT ID route forecasts only currently matchable objects, which limits its full coverage. The calibrated spatial run's current center error after decoding the adapted token is 1.58 m, compared with 0.84 m for the frozen visual head. Its dynamic ADE/FDE is 11.59/19.55 m and static ADE/FDE is 2.33/3.05 m. The association gap is larger in dynamic ADE than in mean IoU.
+
+配对对照使用相同的 201 个当前视觉匹配对象，不按置信度筛选。全场景对照按置信度筛选，并覆盖缓存中具有正 LiDAR 点数的未来标注框。GT ID 路线只预测当前可配对的对象，全场景结果受输出覆盖限制。校准后实际关联路径把当前 token 通过 Adapter 和 AE 读出时，中心误差为 1.58 m，冻结视觉头为 0.84 m。实际关联动态 ADE/FDE 为 11.59/19.55 m，静态为 2.33/3.05 m。关联误差在动态 ADE 上比在平均 IoU 上更明显。
