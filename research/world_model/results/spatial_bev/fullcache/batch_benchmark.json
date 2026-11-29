@@ -1,0 +1,20 @@
+[
+  {
+    "batch_size": 4,
+    "seconds_per_step": 0.28856124511609477,
+    "windows_per_second": 13.86187531312706,
+    "peak_gib": 5.734399795532227
+  },
+  {
+    "batch_size": 8,
+    "seconds_per_step": 0.5940216224019726,
+    "windows_per_second": 13.467523231985021,
+    "peak_gib": 11.397329330444336
+  },
+  {
+    "batch_size": 16,
+    "seconds_per_step": 1.171663836420824,
+    "windows_per_second": 13.655794010743293,
+    "peak_gib": 22.743581771850586
+  }
+]

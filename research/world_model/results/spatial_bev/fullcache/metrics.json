@@ -1,0 +1,8 @@
+{
+  "best_epoch": 0,
+  "best_development_iou": 0.15601087151742515,
+  "epoch": 10,
+  "optimizer_steps": 1600,
+  "seconds": 483.04959730105475,
+  "peak_gib": 5.740718364715576
+}
