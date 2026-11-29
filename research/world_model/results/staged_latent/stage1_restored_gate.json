@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "candidate": 0.3447955390334573,
+  "baseline": 0.3447955390334573,
+  "next_stage_allowed": 2,
+  "meaning": "Native perception extraction restored, not proof that128D tokens preserve it"
+}

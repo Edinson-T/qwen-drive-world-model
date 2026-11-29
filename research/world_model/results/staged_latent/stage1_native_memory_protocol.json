@@ -1,0 +1,145 @@
+{
+  "stage": 1,
+  "source": "Existing B_seed43/best.pt; unchanged AE/WM architecture",
+  "steps": 6000,
+  "native_memory": true,
+  "data": {
+    "train": 640,
+    "development": 4,
+    "holdout": 8
+  },
+  "trainable": "Existing ObjectTokenEncoder, geometry/class/presence heads only; QD image/BEV encoder frozen cache",
+  "perception": "Native200 current grid, no warp/downsample before decoder; global40 + native200 local sampling in B",
+  "loss": "Current frame only: geometry + classCE +.2presence; multiheight negative visibility; no future images/latent/prediction loss",
+  "confidence": "Current class probability only; presence calibrated separately, not multiplied into current detection confidence",
+  "gate": {
+    "development_iou_at_least": 0.3447955390334573,
+    "threshold_selection": "Both models choose from .15/.3/.5 on same development current IoU",
+    "holdout": "Reported only; never used to pick checkpoints"
+  },
+  "initial_development": {
+    "0.15": {
+      "iou": 0.21331058020477817,
+      "precision": 0.2,
+      "recall": 0.56,
+      "counts": [
+        375,
+        1014,
+        369
+      ],
+      "objects": [
+        14,
+        56,
+        11
+      ],
+      "center_error_m": 1.3324421814509801,
+      "unfiltered_coverage2m": 0.7459239130434783,
+      "redundant_near_gt_hits": 0.2895833333333333,
+      "per_window_counts": {
+        "10231929575853664160_1160_000_1180_000-a00": [
+          123,
+          291,
+          118
+        ],
+        "10235335145367115211_5420_000_5440_000-a00": [
+          98,
+          360,
+          132
+        ],
+        "10241508783381919015_2889_360_2909_360-a00": [
+          3,
+          76,
+          38
+        ],
+        "10275144660749673822_5755_561_5775_561-a00": [
+          151,
+          287,
+          81
+        ]
+      },
+      "threshold": 0.15
+    },
+    "0.3": {
+      "iou": 0.2413554633471646,
+      "precision": 0.24,
+      "recall": 0.48,
+      "counts": [
+        349,
+        702,
+        395
+      ],
+      "objects": [
+        12,
+        38,
+        13
+      ],
+      "center_error_m": 1.2561630209287007,
+      "unfiltered_coverage2m": 0.7459239130434783,
+      "redundant_near_gt_hits": 0.2895833333333333,
+      "per_window_counts": {
+        "10231929575853664160_1160_000_1180_000-a00": [
+          119,
+          191,
+          122
+        ],
+        "10235335145367115211_5420_000_5440_000-a00": [
+          98,
+          259,
+          132
+        ],
+        "10241508783381919015_2889_360_2909_360-a00": [
+          0,
+          44,
+          41
+        ],
+        "10275144660749673822_5755_561_5775_561-a00": [
+          132,
+          208,
+          100
+        ]
+      },
+      "threshold": 0.3
+    },
+    "0.5": {
+      "iou": 0.2076095947063689,
+      "precision": 0.26666666666666666,
+      "recall": 0.32,
+      "counts": [
+        251,
+        465,
+        493
+      ],
+      "objects": [
+        8,
+        22,
+        17
+      ],
+      "center_error_m": 1.4233376160264015,
+      "unfiltered_coverage2m": 0.7459239130434783,
+      "redundant_near_gt_hits": 0.2895833333333333,
+      "per_window_counts": {
+        "10231929575853664160_1160_000_1180_000-a00": [
+          92,
+          125,
+          149
+        ],
+        "10235335145367115211_5420_000_5440_000-a00": [
+          87,
+          160,
+          143
+        ],
+        "10241508783381919015_2889_360_2909_360-a00": [
+          0,
+          44,
+          41
+        ],
+        "10275144660749673822_5755_561_5775_561-a00": [
+          72,
+          136,
+          160
+        ]
+      },
+      "threshold": 0.5
+    }
+  }
+}

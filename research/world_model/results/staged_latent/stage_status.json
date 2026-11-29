@@ -1,0 +1,9 @@
+{
+  "stage1": "passed: native200 restoration, identity not learned gain",
+  "stage2": "geometry passed; temporal correspondence failed",
+  "stage3": "not started",
+  "stage4": "not started",
+  "wm_training_updates": 0,
+  "accepted_geometry_checkpoint": "outputs/world_model/staged_latent/stage2_geometry/accepted.pt",
+  "future_model_promoted": false
+}

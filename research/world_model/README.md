@@ -1,5 +1,13 @@
 # 对象 latent 世界模型 / Object-latent World Model
 
+阶段验收最新状态见 [STAGED_REPAIR.md](STAGED_REPAIR.md)：Stage1恢复通过，Stage2几何通过但时间对应未通过，Stage3/4未启动。
+
+Latest gated status: [STAGED_REPAIR.md](STAGED_REPAIR.md). Stage1 restored; Stage2 geometry passes but correspondence fails; no Stage3/4 training.
+
+新增视觉 latent 诊断及 B/C 对照见 [VISUAL_LATENT.md](VISUAL_LATENT.md)。旧基线全部保留。
+
+See [VISUAL_LATENT.md](VISUAL_LATENT.md) for visual-latent diagnostics and B/C experiments. Existing baselines are retained.
+
 当前仅保留一条接入主线：**QD 共享 BEV 特征 → 对象查询 adapter → Motion 预训练对象表示 → Transformer WM → 未来 latent 与框**。不先筛选检测框，不运行手工历史关联，不用未来图像作为输入。
 
 The active integration route is **shared QD BEV features → object-query adapter → Motion-pretrained object representation → Transformer WM → future latents and boxes**. No detector score filtering or manual tracking precedes the WM, and no future image is an input.

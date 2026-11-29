@@ -1,0 +1,17 @@
+{
+  "windows": 652,
+  "max_timestamp_error_seconds": [
+    0.010550999999999977,
+    0.007477999999999985,
+    0.003846000000000016,
+    0.0,
+    0.008106999999999975,
+    0.014620000000000077,
+    0.01905000000000001,
+    0.02615199999999973
+  ],
+  "all_eight_roles_distinct": true,
+  "future_roles": "Only target/actual-image teacher audit, never history input",
+  "no_cross_split_scenes": true,
+  "visibility": "Three-height negative support, unknown current labels ignored; frustum support is not dense occlusion truth"
+}

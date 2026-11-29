@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "criterion": "Development current IoU >= native200 baseline under identical metric/threshold candidates",
+  "candidate": 0.28495102404274264,
+  "baseline": 0.3447955390334573,
+  "next_stage_allowed": null
+}

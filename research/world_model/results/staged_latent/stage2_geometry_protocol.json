@@ -1,0 +1,13 @@
+{
+  "stage": 2,
+  "phase": "Frozen native visual extractor and frozen B feature AE; only geometry/class/presence readout trained",
+  "frames": {
+    "train": 1495,
+    "development": 32,
+    "holdout": 64
+  },
+  "warm_steps": 4000,
+  "joint_steps": 4000,
+  "gate": "Development geometry IoU over all32 real historical/current/future images >= same native baseline; AND original4 current anchors >= Stage1 native baseline",
+  "no_wm": "No WM is constructed, called or optimized. Native cache is detached; no shared BEV encoder fine-tuning claimed."
+}

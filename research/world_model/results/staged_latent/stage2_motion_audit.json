@@ -1,0 +1,110 @@
+{
+  "results": {
+    "same_slot": {
+      "dynamic": {
+        "count": 25,
+        "identity_correct": 11,
+        "identity_accuracy": 0.44,
+        "teacher_delta_rms": 1.1938670086860657,
+        "predicted_delta_rms": 1.5747671103477479,
+        "center_error_m": 11.112534790039062
+      },
+      "static": {
+        "count": 85,
+        "identity_correct": 61,
+        "identity_accuracy": 0.7176470588235294,
+        "teacher_delta_rms": 1.1388817247222451,
+        "predicted_delta_rms": 1.0402917045004227,
+        "center_error_m": 1.8125251075800728
+      },
+      "intermediate": {
+        "count": 6,
+        "identity_correct": 3,
+        "identity_accuracy": 0.5,
+        "teacher_delta_rms": 1.3100404640038807,
+        "predicted_delta_rms": 1.298947274684906,
+        "center_error_m": 1.938910077015559
+      }
+    },
+    "stage2_association": {
+      "dynamic": {
+        "count": 25,
+        "identity_correct": 16,
+        "identity_accuracy": 0.64,
+        "teacher_delta_rms": 1.1938670086860657,
+        "predicted_delta_rms": 0.8781773066520691,
+        "center_error_m": 2.604484097957611
+      },
+      "static": {
+        "count": 85,
+        "identity_correct": 43,
+        "identity_accuracy": 0.5058823529411764,
+        "teacher_delta_rms": 1.1388817247222451,
+        "predicted_delta_rms": 0.831579162794001,
+        "center_error_m": 2.3198148155913634
+      },
+      "intermediate": {
+        "count": 6,
+        "identity_correct": 3,
+        "identity_accuracy": 0.5,
+        "teacher_delta_rms": 1.3100404640038807,
+        "predicted_delta_rms": 0.9112552305062612,
+        "center_error_m": 2.151962717374166
+      }
+    },
+    "stage2_association_identity": {
+      "dynamic": {
+        "count": 25,
+        "identity_correct": 15,
+        "identity_accuracy": 0.6,
+        "teacher_delta_rms": 1.1938670086860657,
+        "predicted_delta_rms": 0.86549560546875,
+        "center_error_m": 2.6748739182949066
+      },
+      "static": {
+        "count": 85,
+        "identity_correct": 36,
+        "identity_accuracy": 0.4235294117647059,
+        "teacher_delta_rms": 1.1388817247222451,
+        "predicted_delta_rms": 0.7876154931152568,
+        "center_error_m": 2.149070540596457
+      },
+      "intermediate": {
+        "count": 6,
+        "identity_correct": 4,
+        "identity_accuracy": 0.6666666666666666,
+        "teacher_delta_rms": 1.3100404640038807,
+        "predicted_delta_rms": 0.8926668266455332,
+        "center_error_m": 2.001281420389811
+      }
+    },
+    "stage2_association_joint": {
+      "dynamic": {
+        "count": 25,
+        "identity_correct": 15,
+        "identity_accuracy": 0.6,
+        "teacher_delta_rms": 1.1938670086860657,
+        "predicted_delta_rms": 0.9071336722373963,
+        "center_error_m": 2.9163396203517915
+      },
+      "static": {
+        "count": 85,
+        "identity_correct": 37,
+        "identity_accuracy": 0.43529411764705883,
+        "teacher_delta_rms": 1.1388817247222451,
+        "predicted_delta_rms": 0.8608670704505023,
+        "center_error_m": 2.3755815001971583
+      },
+      "intermediate": {
+        "count": 6,
+        "identity_correct": 3,
+        "identity_accuracy": 0.5,
+        "teacher_delta_rms": 1.3100404640038807,
+        "predicted_delta_rms": 0.9277158180872599,
+        "center_error_m": 2.3708229859670005
+      }
+    }
+  },
+  "group_rule": "GT center displacement / measured timestamp delta; dynamic>1m/s, static<.25m/s. Diagnostic GT pairing only; no GT velocity fed to models.",
+  "scope": "Past reconstruction only; predicted token means object-attention historical extraction, NOT WM future prediction. Each candidate uses its own geometry readout; fixed GT-pairing population remains shared."
+}

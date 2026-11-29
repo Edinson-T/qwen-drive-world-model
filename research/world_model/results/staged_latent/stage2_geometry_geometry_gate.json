@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "phase": "frozen",
+  "candidate": 0.3271821578172761,
+  "baseline": 0.2954217935927281,
+  "current": 0.3719332679097154,
+  "current_baseline": 0.3447955390334573,
+  "next_stage_allowed": "Stage2 teacher correspondence/time-information audit; Stage3 still forbidden until audit"
+}

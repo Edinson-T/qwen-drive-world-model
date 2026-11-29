@@ -1,0 +1,20 @@
+{
+  "stage2_association": {
+    "total": 116,
+    "argmax_correct": 74,
+    "reference_average_correct": 47,
+    "decoded_correct": 62,
+    "correct_object_attention_mass": 0.2549319714709217,
+    "reference_error_m": 2.320882983505726,
+    "decoded_error_m": 2.3724848028143932
+  },
+  "stage2_association_identity": {
+    "total": 116,
+    "argmax_correct": 74,
+    "reference_average_correct": 45,
+    "decoded_correct": 55,
+    "correct_object_attention_mass": 0.2647634767084222,
+    "reference_error_m": 2.3703205301586925,
+    "decoded_error_m": 2.254745291995591
+  }
+}

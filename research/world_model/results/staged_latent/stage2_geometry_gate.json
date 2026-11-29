@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "geometry_passed": true,
+  "temporal_identity_passed": false,
+  "reason": "Accepted instantaneous geometry, but best learned correspondence0.5345 and same-slot baseline0.6466 are below the predeclared0.80 gate. Dynamic same-slot correctness6/21. Stage3/4 forbidden."
+}

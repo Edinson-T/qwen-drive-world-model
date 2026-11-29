@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "geometry_passed": true,
+  "aligned_geometry": 0.32416765755053506,
+  "identity": 0.47413793103448276,
+  "development": {
+    "identity_within2m": 0.47413793103448276,
+    "object_time_pairs": 116,
+    "center_error_m": 2.491878068459959,
+    "dynamic_latent_delta": 0.9135231063479469,
+    "static_latent_delta": 0.8608670704505023,
+    "dynamic_pairs": 21,
+    "static_pairs": 85,
+    "rule": "Current-slot histories read by learned object attention; no identity input. Identity = correct nearest GT ID AND center error<2m; paired GT masks only for supervision/evaluation.",
+    "current_iou": 0.35117599351175993
+  },
+  "next_stage_allowed": null
+}

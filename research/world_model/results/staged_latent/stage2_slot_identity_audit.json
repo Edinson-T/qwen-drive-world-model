@@ -1,0 +1,15 @@
+{
+  "pairs": 116,
+  "hungarian_exact_query_index_equality": 0.25,
+  "actual_same_slot_identity_within2m": 0.646551724137931,
+  "center_error_m": 3.823374692736001,
+  "dynamic": {
+    "correct": 6,
+    "pairs": 21
+  },
+  "static": {
+    "correct": 61,
+    "pairs": 85
+  },
+  "interpretation": "Exact Hungarian index equality is not identity accuracy: duplicate native queries can cover the same object. Actual same-slot errors use GT identity and center<2m without reassigning predictions."
+}

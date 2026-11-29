@@ -1,0 +1,20 @@
+{
+  "stage": 2,
+  "initial": {
+    "identity_within2m": 0.6379310344827587,
+    "object_time_pairs": 116,
+    "center_error_m": 2.0182812748284173,
+    "dynamic_latent_delta": 0.8909779105867658,
+    "static_latent_delta": 0.7841371701044195,
+    "dynamic_pairs": 21,
+    "static_pairs": 85,
+    "rule": "Current-slot histories read by learned object attention; no identity input. Identity = correct nearest GT ID AND center error<2m; paired GT masks only for supervision/evaluation."
+  },
+  "steps": 3000,
+  "train_windows": 640,
+  "development_windows": 4,
+  "gate": "Development correct-ID + center<2m rate >=.80 on at least10 object-time pairs; aligned teacher geometry >= native geometry probe baseline; no future WM training",
+  "trainable": "Existing B128D local multihead object attention and FFN; native QD, feature AE, GeometryHead frozen",
+  "identity_supervision": true,
+  "supervision": "Past-only token reconstruction and auxiliary past geometry; GT IDs paired only in loss. No manual box tracking as model input."
+}

@@ -1,0 +1,5 @@
+{
+  "current_native_plus_probe_ms": 3.5287707578390837,
+  "peak_allocated_gib": 0.08793497085571289,
+  "scope": "Warm current-frame native200 decoder with its auxiliary native readout plus cached128-token probe; image/BEV encoder and disk I/O excluded. Not WM latency. Projection is cached in this measurement."
+}

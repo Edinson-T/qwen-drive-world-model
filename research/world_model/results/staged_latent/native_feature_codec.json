@@ -1,0 +1,7 @@
+{
+  "architecture": "Same rank128 linear visual feature AE, refit on train-only native query features; no box reconstruction",
+  "vectors": 448500,
+  "variance_retained": 0.9581396755869305,
+  "spatial_contract": "Object token has126 leading visual PCs +2 normalized native attention-position tags. These are internal query positions, not decoded output boxes. Kept position tags are needed by native DETR too; no speed/CV.",
+  "reconstruction": "AE itself remains128D; object-token position tags replace its last two, lowest-variance visual components. No new AE/WM architecture."
+}
