@@ -70,3 +70,46 @@ class TransformerLatentPredictor(nn.Module):
         future = self.decoder(queries, memory, tgt_mask=self.causal_mask,
                               memory_key_padding_mask=~mask)
         return priors + self.latent_head(future), self.presence_head(future).squeeze(-1)
+
+
+class HistoryLatentPredictor(nn.Module):
+    """Forecast future object latents from observed latents and their validity mask."""
+    def __init__(self, config=None):
+        super().__init__()
+        self.config = config or TransformerConfig()
+        cfg = self.config
+        self.latent_projection = nn.Linear(cfg.latent_dim, cfg.width)
+        self.time_projection = nn.Linear(1, cfg.width)
+        self.history_role = nn.Parameter(torch.randn(cfg.width) * .02)
+        self.future_role = nn.Parameter(torch.randn(cfg.width) * .02)
+        self.encoder = nn.TransformerEncoder(
+            nn.TransformerEncoderLayer(cfg.width, cfg.heads, cfg.width * 4, cfg.dropout,
+                                       batch_first=True, norm_first=True), cfg.layers,
+            norm=nn.LayerNorm(cfg.width), enable_nested_tensor=False)
+        self.decoder = nn.TransformerDecoder(
+            nn.TransformerDecoderLayer(cfg.width, cfg.heads, cfg.width * 4, cfg.dropout,
+                                       batch_first=True, norm_first=True), cfg.layers,
+            norm=nn.LayerNorm(cfg.width))
+        self.latent_head = nn.Linear(cfg.width, cfg.latent_dim)
+        self.presence_head = nn.Linear(cfg.width, 1)
+        nn.init.zeros_(self.latent_head.weight)
+        nn.init.zeros_(self.latent_head.bias)
+        nn.init.zeros_(self.presence_head.weight)
+        nn.init.constant_(self.presence_head.bias, 4.6)
+        self.register_buffer('history_times', torch.tensor([-1.5, -1., -.5, 0.]).view(1, 4, 1))
+        self.register_buffer('future_times', torch.tensor(HORIZONS).view(1, 4, 1))
+        self.register_buffer('causal_mask', torch.triu(torch.ones(4, 4, dtype=torch.bool), diagonal=1))
+
+    def forward(self, history, mask):
+        if history.shape[1:] != (4, self.config.latent_dim) or mask.shape != history.shape[:2]:
+            raise ValueError('Expected four historical latent tokens and a matching validity mask')
+        mask = mask.bool()
+        if not mask[:, -1].all():
+            raise ValueError('Current observation must be valid')
+        observed = self.latent_projection(history.masked_fill(~mask[..., None], 0))
+        tokens = observed + self.history_role + self.time_projection(self.history_times / 5)
+        memory = self.encoder(tokens, src_key_padding_mask=~mask)
+        queries = self.future_role + self.time_projection(self.future_times / 5)
+        future = self.decoder(queries.expand(len(history), -1, -1), memory,
+                              tgt_mask=self.causal_mask, memory_key_padding_mask=~mask)
+        return history[:, -1:] + self.latent_head(future), self.presence_head(future).squeeze(-1)
