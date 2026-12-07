@@ -1,0 +1,258 @@
+{
+  "windows": 1200,
+  "drives": 36,
+  "safety_disagreement_windows": 239,
+  "baseline": {
+    "pdms": 0.9430905996597122,
+    "baseline": 0.9430905996597122,
+    "oracle": 0.959777348492961,
+    "oracle_gap": 0.016686748833248763,
+    "oracle_gap_recovery": 0.0,
+    "delta_vs_qd": {
+      "delta": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "switched": 0,
+    "switch_wins": 0,
+    "switch_losses": 0,
+    "submetrics": {
+      "no_at_fault_collisions": 0.9995833333333334,
+      "drivable_area_compliance": 0.9958333333333333,
+      "ego_progress": 0.8756674391833087,
+      "time_to_collision_within_bound": 0.9941666666666666,
+      "comfort": 1.0,
+      "driving_direction_compliance": 0.9729166666666667,
+      "score": 0.943090599659713
+    },
+    "wrong_switch_cost": -0.0,
+    "switch_ties": 0,
+    "safety_disagreement_pdms": 0.925098239338663
+  },
+  "oracle": {
+    "pdms": 0.959777348492961,
+    "baseline": 0.9430905996597122,
+    "oracle": 0.959777348492961,
+    "oracle_gap": 0.0,
+    "oracle_gap_recovery": 1.0,
+    "delta_vs_qd": {
+      "delta": 0.016686748833248763,
+      "ci_95": [
+        0.012780989035099152,
+        0.02173247997098638
+      ]
+    },
+    "switched": 766,
+    "switch_wins": 766,
+    "switch_losses": 0,
+    "submetrics": {
+      "no_at_fault_collisions": 1.0,
+      "drivable_area_compliance": 1.0,
+      "ego_progress": 0.9051323030497728,
+      "time_to_collision_within_bound": 0.9983333333333333,
+      "comfort": 1.0,
+      "driving_direction_compliance": 0.9695833333333334,
+      "score": 0.9597773484929604
+    },
+    "wrong_switch_cost": -0.0,
+    "switch_ties": 0,
+    "safety_disagreement_pdms": 0.9620919531217127
+  },
+  "models": {
+    "qd_current": {
+      "pairwise_accuracy": 0.8455091847964107,
+      "risk_auprc": {
+        "no_at_fault_collisions": 0.17254683912411362,
+        "drivable_area_compliance": 0.500260610956948,
+        "time_to_collision_within_bound": 0.159078992166555,
+        "severe_pdms": 0.36609644248739703
+      },
+      "valid_history_windows": 1200,
+      "resources": null,
+      "rule": {
+        "gain": 0.08,
+        "risk_limit": 0.1,
+        "delta": {
+          "delta": 0.0058713736943900585,
+          "ci_95": [
+            0.0042930571397677185,
+            0.007643822273868416
+          ]
+        },
+        "wrong_cost": 0.0010746587067842484,
+        "switches": 430
+      },
+      "argmax": {
+        "pdms": 0.9458157892151904,
+        "baseline": 0.9430905996597122,
+        "oracle": 0.959777348492961,
+        "oracle_gap": 0.013961559277770434,
+        "oracle_gap_recovery": 0.16331459067978052,
+        "delta_vs_qd": {
+          "delta": 0.002725189555478327,
+          "ci_95": [
+            -0.006829195199025373,
+            0.011188703202789141
+          ]
+        },
+        "switched": 1200,
+        "switch_wins": 747,
+        "switch_losses": 26,
+        "submetrics": {
+          "no_at_fault_collisions": 0.9979166666666667,
+          "drivable_area_compliance": 0.9933333333333333,
+          "ego_progress": 0.8967078941164572,
+          "time_to_collision_within_bound": 0.9841666666666666,
+          "comfort": 0.9991666666666666,
+          "driving_direction_compliance": 0.97125,
+          "score": 0.9458157892151899
+        },
+        "wrong_switch_cost": 0.01005197299859126,
+        "switch_ties": 427,
+        "gross_win_contribution": 0.012777162554069585,
+        "safety_disagreement_pdms": 0.8945654647482505
+      },
+      "risk_calibrated": {
+        "pdms": 0.9459484291335284,
+        "baseline": 0.9430905996597122,
+        "oracle": 0.959777348492961,
+        "oracle_gap": 0.01382891935943262,
+        "oracle_gap_recovery": 0.17126340801162215,
+        "delta_vs_qd": {
+          "delta": 0.0028578294738161427,
+          "ci_95": [
+            -0.002877860906543299,
+            0.007033940370986046
+          ]
+        },
+        "switched": 444,
+        "switch_wins": 373,
+        "switch_losses": 9,
+        "submetrics": {
+          "no_at_fault_collisions": 0.9995833333333334,
+          "drivable_area_compliance": 0.9941666666666666,
+          "ego_progress": 0.8881928965871333,
+          "time_to_collision_within_bound": 0.9908333333333333,
+          "comfort": 1.0,
+          "driving_direction_compliance": 0.9716666666666667,
+          "score": 0.9459484291335292
+        },
+        "wrong_switch_cost": 0.004067217175040532,
+        "switch_ties": 62,
+        "gross_win_contribution": 0.006925046648856676,
+        "safety_disagreement_pdms": 0.9130664968712944
+      }
+    },
+    "qd_historical": {
+      "pairwise_accuracy": 0.8646512316938966,
+      "risk_auprc": {
+        "no_at_fault_collisions": 0.16149854475952105,
+        "drivable_area_compliance": 0.5427085076503521,
+        "time_to_collision_within_bound": 0.13891760001065864,
+        "severe_pdms": 0.3779172120559625
+      },
+      "valid_history_windows": 1200,
+      "resources": null,
+      "rule": {
+        "gain": 0.05,
+        "risk_limit": 0.35,
+        "delta": {
+          "delta": 0.006767610087990761,
+          "ci_95": [
+            0.004222412665195998,
+            0.009035304755551877
+          ]
+        },
+        "wrong_cost": 0.0017385248793289065,
+        "switches": 629
+      },
+      "argmax": {
+        "pdms": 0.9465265144729739,
+        "baseline": 0.9430905996597122,
+        "oracle": 0.959777348492961,
+        "oracle_gap": 0.013250834019987013,
+        "oracle_gap_recovery": 0.20590678553365666,
+        "delta_vs_qd": {
+          "delta": 0.0034359148132617483,
+          "ci_95": [
+            -0.006801422058965921,
+            0.012042587919218117
+          ]
+        },
+        "switched": 1198,
+        "switch_wins": 747,
+        "switch_losses": 24,
+        "submetrics": {
+          "no_at_fault_collisions": 0.9979166666666667,
+          "drivable_area_compliance": 0.9933333333333333,
+          "ego_progress": 0.8967469680684701,
+          "time_to_collision_within_bound": 0.9858333333333333,
+          "comfort": 0.9991666666666666,
+          "driving_direction_compliance": 0.97,
+          "score": 0.9465265144729733
+        },
+        "wrong_switch_cost": 0.00935234035954817,
+        "switch_ties": 427,
+        "gross_win_contribution": 0.01278825517280992,
+        "safety_disagreement_pdms": 0.89798094984921
+      },
+      "risk_calibrated": {
+        "pdms": 0.9459916484589238,
+        "baseline": 0.9430905996597122,
+        "oracle": 0.959777348492961,
+        "oracle_gap": 0.013785700034037134,
+        "oracle_gap_recovery": 0.1738534467200233,
+        "delta_vs_qd": {
+          "delta": 0.002901048799211625,
+          "ci_95": [
+            -0.0057562352434755906,
+            0.010574430268135667
+          ]
+        },
+        "switched": 683,
+        "switch_wins": 539,
+        "switch_losses": 16,
+        "submetrics": {
+          "no_at_fault_collisions": 0.9983333333333333,
+          "drivable_area_compliance": 0.9933333333333333,
+          "ego_progress": 0.8912132896347494,
+          "time_to_collision_within_bound": 0.9891666666666666,
+          "comfort": 1.0,
+          "driving_direction_compliance": 0.97,
+          "score": 0.9459916484589237
+        },
+        "wrong_switch_cost": 0.007577957661132655,
+        "switch_ties": 128,
+        "gross_win_contribution": 0.01047900646034428,
+        "safety_disagreement_pdms": 0.9040370357177644
+      }
+    }
+  },
+  "comparisons": {
+    "qd_historical_minus_qd_current": {
+      "argmax": {
+        "delta": 0.000710725257783421,
+        "ci_95": [
+          -0.0030830240155620826,
+          0.0045262959587463155
+        ]
+      },
+      "risk_calibrated": {
+        "delta": 4.321932539548342e-05,
+        "ci_95": [
+          -0.005850068406330595,
+          0.004874990217786777
+        ]
+      },
+      "pairwise_accuracy": {
+        "delta": 0.01914204689748582,
+        "ci_95": [
+          0.013075662451359875,
+          0.025166190563283335
+        ]
+      }
+    }
+  }
+}

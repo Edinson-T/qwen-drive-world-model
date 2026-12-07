@@ -1,0 +1,476 @@
+{
+  "windows": 12146,
+  "drives": 44,
+  "safety_disagreement_windows": 3053,
+  "baseline": {
+    "pdms": 0.9053997046640694,
+    "baseline": 0.9053997046640694,
+    "oracle": 0.9387500062105373,
+    "oracle_gap": 0.0333503015464679,
+    "oracle_gap_recovery": 0.0,
+    "delta_vs_qd": {
+      "delta": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "switched": 0,
+    "switch_wins": 0,
+    "switch_losses": 0,
+    "submetrics": {
+      "no_at_fault_collisions": 0.985756627696361,
+      "drivable_area_compliance": 0.981310719578462,
+      "ego_progress": 0.8459908984206005,
+      "time_to_collision_within_bound": 0.9586695208299029,
+      "comfort": 1.0,
+      "driving_direction_compliance": 0.985591964432735,
+      "score": 0.9053997046640716
+    },
+    "wrong_switch_cost": -0.0,
+    "switch_ties": 0,
+    "safety_disagreement_pdms": 0.8455847769828978
+  },
+  "oracle": {
+    "pdms": 0.9387500062105373,
+    "baseline": 0.9053997046640694,
+    "oracle": 0.9387500062105373,
+    "oracle_gap": 0.0,
+    "oracle_gap_recovery": 1.0,
+    "delta_vs_qd": {
+      "delta": 0.0333503015464679,
+      "ci_95": [
+        0.02888247739899676,
+        0.03755530407603996
+      ]
+    },
+    "switched": 7955,
+    "switch_wins": 7955,
+    "switch_losses": 0,
+    "submetrics": {
+      "no_at_fault_collisions": 0.9915610077391734,
+      "drivable_area_compliance": 0.9959657500411658,
+      "ego_progress": 0.8870112120072173,
+      "time_to_collision_within_bound": 0.9750535155606784,
+      "comfort": 1.0,
+      "driving_direction_compliance": 0.9838218343487568,
+      "score": 0.9387500062105406
+    },
+    "wrong_switch_cost": -0.0,
+    "switch_ties": 0,
+    "safety_disagreement_pdms": 0.9458567346762616
+  },
+  "models": {
+    "gt_current": {
+      "pairwise_accuracy": 0.8418360194048652,
+      "risk_auprc": {
+        "no_at_fault_collisions": 0.08387393715418645,
+        "drivable_area_compliance": 0.4589557411696214,
+        "time_to_collision_within_bound": 0.1231419745269378,
+        "severe_pdms": 0.3366821004801925
+      },
+      "valid_history_windows": 12131,
+      "resources": {
+        "p50_ms": 1.033714273944497,
+        "p95_ms": 1.0571670019999146,
+        "peak_increment_bytes": 5917184,
+        "resident_inputs_bytes": 2101248,
+        "candidate_count": 16,
+        "device": "NVIDIA RTX PRO 4500 Blackwell"
+      },
+      "rule": {
+        "gain": 1.0,
+        "risk_limit": 0.0,
+        "delta": {
+          "delta": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong_cost": 0.0
+      },
+      "argmax": {
+        "pdms": 0.8965569786573039,
+        "baseline": 0.9053997046640694,
+        "oracle": 0.9387500062105373,
+        "oracle_gap": 0.0421930275532334,
+        "oracle_gap_recovery": -0.2651468081763725,
+        "delta_vs_qd": {
+          "delta": -0.008842726006765502,
+          "ci_95": [
+            -0.015370409012025438,
+            -0.0024783559956406236
+          ]
+        },
+        "switched": 12136,
+        "switch_wins": 7451,
+        "switch_losses": 487,
+        "submetrics": {
+          "no_at_fault_collisions": 0.9773999670673472,
+          "drivable_area_compliance": 0.9775234645150667,
+          "ego_progress": 0.854630860025832,
+          "time_to_collision_within_bound": 0.9370986332949119,
+          "comfort": 0.9996706734727482,
+          "driving_direction_compliance": 0.9825456940556562,
+          "score": 0.8965569786573031
+        },
+        "wrong_switch_cost": 0.023559405333627163,
+        "switch_ties": 4198,
+        "gross_win_contribution": 0.014716679326861663,
+        "safety_disagreement_pdms": 0.7827823816630621
+      },
+      "risk_calibrated": {
+        "pdms": 0.9053997046640694,
+        "baseline": 0.9053997046640694,
+        "oracle": 0.9387500062105373,
+        "oracle_gap": 0.0333503015464679,
+        "oracle_gap_recovery": 0.0,
+        "delta_vs_qd": {
+          "delta": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "switched": 0,
+        "switch_wins": 0,
+        "switch_losses": 0,
+        "submetrics": {
+          "no_at_fault_collisions": 0.985756627696361,
+          "drivable_area_compliance": 0.981310719578462,
+          "ego_progress": 0.8459908984206005,
+          "time_to_collision_within_bound": 0.9586695208299029,
+          "comfort": 1.0,
+          "driving_direction_compliance": 0.985591964432735,
+          "score": 0.9053997046640716
+        },
+        "wrong_switch_cost": -0.0,
+        "switch_ties": 0,
+        "gross_win_contribution": 0.0,
+        "safety_disagreement_pdms": 0.8455847769828978
+      }
+    },
+    "gt_historical": {
+      "pairwise_accuracy": 0.8370961357268475,
+      "risk_auprc": {
+        "no_at_fault_collisions": 0.09014272049850709,
+        "drivable_area_compliance": 0.48347358444184957,
+        "time_to_collision_within_bound": 0.12399564944290273,
+        "severe_pdms": 0.3470139672037501
+      },
+      "valid_history_windows": 12131,
+      "resources": {
+        "p50_ms": 1.5276647172868252,
+        "p95_ms": 1.5855502104386687,
+        "peak_increment_bytes": 13194752,
+        "resident_inputs_bytes": 8405043,
+        "candidate_count": 16,
+        "device": "NVIDIA RTX PRO 4500 Blackwell"
+      },
+      "rule": {
+        "gain": 0.03,
+        "risk_limit": 0.1,
+        "delta": {
+          "delta": 0.006789659149944782,
+          "ci_95": [
+            0.00487226569863394,
+            0.008701448345234411
+          ]
+        },
+        "wrong_cost": 0.0013089871499687433,
+        "switches": 1109
+      },
+      "argmax": {
+        "pdms": 0.893111067603359,
+        "baseline": 0.9053997046640694,
+        "oracle": 0.9387500062105373,
+        "oracle_gap": 0.045638938607178214,
+        "oracle_gap_recovery": -0.36847154271118726,
+        "delta_vs_qd": {
+          "delta": -0.01228863706071032,
+          "ci_95": [
+            -0.019030373591809365,
+            -0.005811528812974124
+          ]
+        },
+        "switched": 12145,
+        "switch_wins": 7437,
+        "switch_losses": 572,
+        "submetrics": {
+          "no_at_fault_collisions": 0.9750123497447719,
+          "drivable_area_compliance": 0.977194137987815,
+          "ego_progress": 0.85372112138044,
+          "time_to_collision_within_bound": 0.9310060925407542,
+          "comfort": 0.9996706734727482,
+          "driving_direction_compliance": 0.9832043471101597,
+          "score": 0.8931110676033618
+        },
+        "wrong_switch_cost": 0.027442011905312803,
+        "switch_ties": 4136,
+        "gross_win_contribution": 0.015153374844602482,
+        "safety_disagreement_pdms": 0.7661925623178201
+      },
+      "risk_calibrated": {
+        "pdms": 0.9011857665974657,
+        "baseline": 0.9053997046640694,
+        "oracle": 0.9387500062105373,
+        "oracle_gap": 0.03756423961307158,
+        "oracle_gap_recovery": -0.12635382204062792,
+        "delta_vs_qd": {
+          "delta": -0.004213938066603683,
+          "ci_95": [
+            -0.008867353003954404,
+            0.0002877682807380563
+          ]
+        },
+        "switched": 11279,
+        "switch_wins": 7029,
+        "switch_losses": 393,
+        "submetrics": {
+          "no_at_fault_collisions": 0.977811625226412,
+          "drivable_area_compliance": 0.9821340358965914,
+          "ego_progress": 0.8582943932112078,
+          "time_to_collision_within_bound": 0.938415939403919,
+          "comfort": 0.9996706734727482,
+          "driving_direction_compliance": 0.9832455129260662,
+          "score": 0.9011857665974663
+        },
+        "wrong_switch_cost": 0.017636756458165304,
+        "switch_ties": 3857,
+        "gross_win_contribution": 0.013422818391561621,
+        "safety_disagreement_pdms": 0.8018459912332524
+      }
+    },
+    "qd_current": {
+      "pairwise_accuracy": 0.8384687227466997,
+      "risk_auprc": {
+        "no_at_fault_collisions": 0.0814500255861452,
+        "drivable_area_compliance": 0.4593736054734754,
+        "time_to_collision_within_bound": 0.15469024991797406,
+        "severe_pdms": 0.3459876632747756
+      },
+      "valid_history_windows": 12131,
+      "resources": {
+        "p50_ms": 0.9323901031166315,
+        "p95_ms": 0.9533011587336659,
+        "peak_increment_bytes": 5909504,
+        "resident_inputs_bytes": 2097152,
+        "candidate_count": 16,
+        "device": "NVIDIA RTX PRO 4500 Blackwell"
+      },
+      "rule": {
+        "gain": 0.08,
+        "risk_limit": 0.1,
+        "delta": {
+          "delta": 0.0058713736943900585,
+          "ci_95": [
+            0.0042930571397677185,
+            0.007643822273868416
+          ]
+        },
+        "wrong_cost": 0.0010746587067842484,
+        "switches": 430
+      },
+      "argmax": {
+        "pdms": 0.9010344908519841,
+        "baseline": 0.9053997046640694,
+        "oracle": 0.9387500062105373,
+        "oracle_gap": 0.03771551535855333,
+        "oracle_gap_recovery": -0.13088978538929408,
+        "delta_vs_qd": {
+          "delta": -0.0043652138120854255,
+          "ci_95": [
+            -0.00961439445641639,
+            0.0006731226136285411
+          ]
+        },
+        "switched": 12124,
+        "switch_wins": 7474,
+        "switch_losses": 483,
+        "submetrics": {
+          "no_at_fault_collisions": 0.9781821175695702,
+          "drivable_area_compliance": 0.9804874032603326,
+          "ego_progress": 0.8598136521529125,
+          "time_to_collision_within_bound": 0.9388275975629837,
+          "comfort": 0.9997530051045612,
+          "driving_direction_compliance": 0.9836983369010374,
+          "score": 0.9010344908519851
+        },
+        "wrong_switch_cost": 0.021579665155560247,
+        "switch_ties": 4167,
+        "gross_win_contribution": 0.01721445134347482,
+        "safety_disagreement_pdms": 0.797690588041664
+      },
+      "risk_calibrated": {
+        "pdms": 0.9065064856629729,
+        "baseline": 0.9053997046640694,
+        "oracle": 0.9387500062105373,
+        "oracle_gap": 0.03224352054756447,
+        "oracle_gap_recovery": 0.033186536480377025,
+        "delta_vs_qd": {
+          "delta": 0.0011067809989034312,
+          "ci_95": [
+            -0.0023855671120716956,
+            0.004521491893682697
+          ]
+        },
+        "switched": 5211,
+        "switch_wins": 4114,
+        "switch_losses": 198,
+        "submetrics": {
+          "no_at_fault_collisions": 0.9830808496624404,
+          "drivable_area_compliance": 0.9816400461057139,
+          "ego_progress": 0.8566992064092723,
+          "time_to_collision_within_bound": 0.9511773423349251,
+          "comfort": 1.0,
+          "driving_direction_compliance": 0.9850156430100444,
+          "score": 0.9065064856629738
+        },
+        "wrong_switch_cost": 0.008982025328127216,
+        "switch_ties": 899,
+        "gross_win_contribution": 0.010088806327030648,
+        "safety_disagreement_pdms": 0.8308885499104081
+      }
+    },
+    "qd_historical": {
+      "pairwise_accuracy": 0.8535233685130702,
+      "risk_auprc": {
+        "no_at_fault_collisions": 0.10084126373054425,
+        "drivable_area_compliance": 0.4136746775946256,
+        "time_to_collision_within_bound": 0.15533478802154468,
+        "severe_pdms": 0.3248809458109408
+      },
+      "valid_history_windows": 12131,
+      "resources": {
+        "p50_ms": 1.3784714974462986,
+        "p95_ms": 1.399551215581596,
+        "peak_increment_bytes": 13712896,
+        "resident_inputs_bytes": 8388659,
+        "candidate_count": 16,
+        "device": "NVIDIA RTX PRO 4500 Blackwell"
+      },
+      "rule": {
+        "gain": 0.05,
+        "risk_limit": 0.35,
+        "delta": {
+          "delta": 0.006767610087990761,
+          "ci_95": [
+            0.004222412665195998,
+            0.009035304755551877
+          ]
+        },
+        "wrong_cost": 0.0017385248793289065,
+        "switches": 629
+      },
+      "argmax": {
+        "pdms": 0.8976947405366649,
+        "baseline": 0.9053997046640694,
+        "oracle": 0.9387500062105373,
+        "oracle_gap": 0.04105526567387236,
+        "oracle_gap_recovery": -0.23103131816271347,
+        "delta_vs_qd": {
+          "delta": -0.00770496412740446,
+          "ci_95": [
+            -0.012841363859539674,
+            -0.0027715732062902876
+          ]
+        },
+        "switched": 12137,
+        "switch_wins": 7440,
+        "switch_losses": 530,
+        "submetrics": {
+          "no_at_fault_collisions": 0.9769883089082826,
+          "drivable_area_compliance": 0.9786761073604479,
+          "ego_progress": 0.8571617911281634,
+          "time_to_collision_within_bound": 0.9361106537131566,
+          "comfort": 0.9996706734727482,
+          "driving_direction_compliance": 0.9833690103737857,
+          "score": 0.8976947405366666
+        },
+        "wrong_switch_cost": 0.02444560330679517,
+        "switch_ties": 4167,
+        "gross_win_contribution": 0.016740639179390705,
+        "safety_disagreement_pdms": 0.7842301234755253
+      },
+      "risk_calibrated": {
+        "pdms": 0.9013488958953007,
+        "baseline": 0.9053997046640694,
+        "oracle": 0.9387500062105373,
+        "oracle_gap": 0.0374011103152367,
+        "oracle_gap_recovery": -0.12146243304950932,
+        "delta_vs_qd": {
+          "delta": -0.004050808768768804,
+          "ci_95": [
+            -0.007787828005509934,
+            -0.00030888540094662807
+          ]
+        },
+        "switched": 7743,
+        "switch_wins": 5699,
+        "switch_losses": 338,
+        "submetrics": {
+          "no_at_fault_collisions": 0.9804874032603326,
+          "drivable_area_compliance": 0.9786761073604479,
+          "ego_progress": 0.8560263350942121,
+          "time_to_collision_within_bound": 0.9447554750535155,
+          "comfort": 1.0,
+          "driving_direction_compliance": 0.9840688292441956,
+          "score": 0.9013488958953005
+        },
+        "wrong_switch_cost": 0.016626402055494788,
+        "switch_ties": 1706,
+        "gross_win_contribution": 0.012575593286725986,
+        "safety_disagreement_pdms": 0.8045300335649119
+      }
+    }
+  },
+  "comparisons": {
+    "gt_historical_minus_gt_current": {
+      "argmax": {
+        "delta": -0.0034459110539448155,
+        "ci_95": [
+          -0.005802685973539594,
+          -0.001087464891358245
+        ]
+      },
+      "risk_calibrated": {
+        "delta": -0.004213938066603683,
+        "ci_95": [
+          -0.008867353003954404,
+          0.0002877682807380563
+        ]
+      },
+      "pairwise_accuracy": {
+        "delta": -0.004739883678017785,
+        "ci_95": [
+          -0.006684338288205691,
+          -0.0024628639692324756
+        ]
+      }
+    },
+    "qd_historical_minus_qd_current": {
+      "argmax": {
+        "delta": -0.003339750315319035,
+        "ci_95": [
+          -0.00492925866958086,
+          -0.001758654584604329
+        ]
+      },
+      "risk_calibrated": {
+        "delta": -0.0051575897676722346,
+        "ci_95": [
+          -0.00698542548391228,
+          -0.003323227869995712
+        ]
+      },
+      "pairwise_accuracy": {
+        "delta": 0.015054645766370535,
+        "ci_95": [
+          0.011704871691918946,
+          0.01858112737146697
+        ]
+      }
+    }
+  }
+}
