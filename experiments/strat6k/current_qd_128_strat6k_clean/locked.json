@@ -1,0 +1,42 @@
+{
+  "folds": 1,
+  "base_seed": 42,
+  "model_cfg": {
+    "hidden": 128,
+    "layers": 2,
+    "dropout": 0.15,
+    "bev_bounds": [
+      -14.336,
+      51.2,
+      -32.768,
+      32.768
+    ],
+    "bev_dropout": 0.0,
+    "bev_noise": 0.0,
+    "aux_channels": 0
+  },
+  "calibration": {
+    "w_risk": 0.0,
+    "margin": 0.02,
+    "risk_cap": 0.05,
+    "beta_std": 0.0,
+    "delta": {
+      "delta": 0.008143587037920952,
+      "ci_95": [
+        0.0055589094164037465,
+        0.010853507102574954
+      ]
+    },
+    "wrong_cost": 0.0012205238454043865,
+    "gross_win": 0.009364110417664051,
+    "switches": 301,
+    "safety_disagreement_delta": 0.006479667499661446
+  },
+  "oof_risk_auprc": {
+    "no_at_fault_collisions": 0.553640655580074,
+    "drivable_area_compliance": 0.8919741630761886,
+    "time_to_collision_within_bound": 0.5614838408760376,
+    "severe_pdms": 0.8439780267723391
+  },
+  "histories": []
+}

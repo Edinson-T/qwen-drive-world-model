@@ -1,0 +1,23 @@
+{
+  "windows": 6000,
+  "physical_drives": 162,
+  "total_navtrain_drives": 162,
+  "segments": 1166,
+  "min_separation_sec": 4.0,
+  "min_windows_per_drive": 4,
+  "max_windows_per_drive": 41,
+  "buckets": {
+    "dense": 2289,
+    "turn": 2288,
+    "fast": 622,
+    "slow": 801
+  },
+  "maneuvers": {
+    "straight": 3943,
+    "right": 749,
+    "left": 1308
+  },
+  "unique_images_needed": 102000,
+  "images_already_local": 10411,
+  "images_to_stream": 91589
+}
