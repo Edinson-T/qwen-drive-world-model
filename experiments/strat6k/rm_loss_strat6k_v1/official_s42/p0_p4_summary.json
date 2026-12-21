@@ -1,0 +1,417 @@
+{
+  "source": "User-provided terminal output, transcribed at displayed precision. No rerun.",
+  "model": "Current BEV Official RM",
+  "seed": 42,
+  "best_epoch": 15,
+  "run": "outputs/rm_loss_strat6k_v1/official_s42",
+  "split": "stratified_6k navtrain validation",
+  "fit_frames": 4748,
+  "fit_drives": 129,
+  "val_frames": 1252,
+  "val_drives": 33,
+  "candidates": 16,
+  "qd_pdms": 93.7821,
+  "pool_oracle": 97.5876,
+  "rescuable": 9,
+  "units": "PDMS points on 0-100 scale. NC and DAC deltas in percentage points relative to QD.",
+  "ci": "Paired drive-cluster bootstrap, 10000 draws, seed 42, 95%, exploratory, unadjusted",
+  "scope": "Selected metrics only. Shared validation split across diagnostics. All runs use one checkpoint.",
+  "P0": {
+    "non_reference_permutation_mae": {
+      "NC": 4.8815434e-7,
+      "DAC": 3.9167804e-7
+    },
+    "qd_reference_effect": {
+      "NC_all": {
+        "n": 1252,
+        "drives": 33,
+        "ref": 0.99644,
+        "nonref": 0.99048,
+        "diff": 0.00596,
+        "ci95": [
+          0.00541,
+          0.00654
+        ]
+      },
+      "NC_fail": {
+        "n": 1,
+        "drives": 1,
+        "ref": 0.9679,
+        "nonref": 0.88716,
+        "diff": 0.08074,
+        "ci95": null
+      },
+      "DAC_all": {
+        "n": 1252,
+        "drives": 33,
+        "ref": 0.99046,
+        "nonref": 0.98106,
+        "diff": 0.00941,
+        "ci95": [
+          0.007,
+          0.01211
+        ]
+      },
+      "DAC_fail": {
+        "n": 8,
+        "drives": 6,
+        "ref": 0.9017,
+        "nonref": 0.86804,
+        "diff": 0.03366,
+        "ci95": [
+          0.01449,
+          0.05254
+        ]
+      }
+    }
+  },
+  "P0_1": {
+    "Original": {
+      "pdms": 94.873,
+      "delta_vs_comp_argmax": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "new_unsafe": 8,
+      "rescued": 4
+    },
+    "NC": {
+      "pdms": 94.9869,
+      "delta_vs_comp_argmax": 0.1139,
+      "ci95": [
+        -0.1745,
+        0.4111
+      ],
+      "new_unsafe": 8,
+      "rescued": 5
+    },
+    "DAC": {
+      "pdms": 94.8997,
+      "delta_vs_comp_argmax": 0.0267,
+      "ci95": [
+        -0.3744,
+        0.332
+      ],
+      "new_unsafe": 10,
+      "rescued": 5
+    },
+    "NC_DAC": {
+      "pdms": 94.8163,
+      "delta_vs_comp_argmax": -0.0567,
+      "ci95": [
+        -0.534,
+        0.3628
+      ],
+      "new_unsafe": 12,
+      "rescued": 6
+    }
+  },
+  "P1_P2": {
+    "policy": "A-F use margin 0.01. Blend = 50% component gain + 50% delta. Soft weight 0.25, hard cap 0.10.",
+    "results": {
+      "Comp_argmax": {
+        "pdms": 94.873,
+        "vs_qd": 1.0909,
+        "ci95_vs_qd": [
+          0.4279,
+          1.7007
+        ],
+        "nc_pp": -0.3195,
+        "dac_pp": 0,
+        "switches": 1058,
+        "new_unsafe": 8,
+        "rescued": 4,
+        "drop_gt_10": 33
+      },
+      "Blend_argmax": {
+        "pdms": 94.6187,
+        "vs_qd": 0.8367,
+        "ci95_vs_qd": [
+          0.2719,
+          1.4015
+        ],
+        "nc_pp": -0.4393,
+        "dac_pp": -0.2396,
+        "switches": 1129,
+        "new_unsafe": 13,
+        "rescued": 4,
+        "drop_gt_10": 47
+      },
+      "A_Comp": {
+        "pdms": 94.9646,
+        "vs_qd": 1.1825,
+        "ci95_vs_qd": [
+          0.6523,
+          1.7189
+        ],
+        "nc_pp": -0.3195,
+        "dac_pp": 0.0799,
+        "switches": 796,
+        "new_unsafe": 7,
+        "rescued": 4,
+        "drop_gt_10": 26
+      },
+      "B_Blend": {
+        "pdms": 94.9149,
+        "vs_qd": 1.1329,
+        "ci95_vs_qd": [
+          0.6216,
+          1.6452
+        ],
+        "nc_pp": -0.3994,
+        "dac_pp": -0.0799,
+        "switches": 863,
+        "new_unsafe": 10,
+        "rescued": 4,
+        "drop_gt_10": 38
+      },
+      "C_Comp_Soft_Hard": {
+        "pdms": 94.7236,
+        "vs_qd": 0.9415,
+        "ci95_vs_qd": [
+          0.6049,
+          1.2855
+        ],
+        "nc_pp": -0.0799,
+        "dac_pp": 0,
+        "switches": 396,
+        "new_unsafe": 2,
+        "rescued": 1,
+        "drop_gt_10": 4
+      },
+      "D_Blend_Soft_Hard": {
+        "pdms": 94.725,
+        "vs_qd": 0.9429,
+        "ci95_vs_qd": [
+          0.6063,
+          1.2876
+        ],
+        "nc_pp": -0.0799,
+        "dac_pp": 0,
+        "switches": 370,
+        "new_unsafe": 2,
+        "rescued": 1,
+        "drop_gt_10": 5
+      },
+      "E_Comp_Soft": {
+        "pdms": 94.709,
+        "vs_qd": 0.9269,
+        "ci95_vs_qd": [
+          0.5328,
+          1.2921
+        ],
+        "nc_pp": -0.2396,
+        "dac_pp": 0,
+        "switches": 468,
+        "new_unsafe": 5,
+        "rescued": 2,
+        "drop_gt_10": 9
+      },
+      "F_Comp_Hard": {
+        "pdms": 94.883,
+        "vs_qd": 1.1009,
+        "ci95_vs_qd": [
+          0.7277,
+          1.4844
+        ],
+        "nc_pp": -0.0799,
+        "dac_pp": 0.0799,
+        "switches": 500,
+        "new_unsafe": 2,
+        "rescued": 2,
+        "drop_gt_10": 5
+      }
+    },
+    "paired": {
+      "B-A": {
+        "delta": -0.0497,
+        "ci95": [
+          -0.3576,
+          0.2318
+        ]
+      },
+      "D-C": {
+        "delta": 0.0014,
+        "ci95": [
+          -0.0447,
+          0.0437
+        ]
+      },
+      "C-A": {
+        "delta": -0.241,
+        "ci95": [
+          -0.7332,
+          0.2328
+        ]
+      },
+      "D-B": {
+        "delta": -0.19,
+        "ci95": [
+          -0.6802,
+          0.2996
+        ]
+      },
+      "E-A": {
+        "delta": -0.2556,
+        "ci95": [
+          -0.6438,
+          0.1318
+        ]
+      },
+      "F-A": {
+        "delta": -0.0816,
+        "ci95": [
+          -0.5307,
+          0.3542
+        ]
+      },
+      "C-E": {
+        "delta": 0.0146,
+        "ci95": [
+          -0.285,
+          0.3375
+        ]
+      },
+      "C-F": {
+        "delta": -0.1594,
+        "ci95": [
+          -0.2926,
+          -0.0578
+        ]
+      },
+      "E-F": {
+        "delta": -0.174,
+        "ci95": [
+          -0.503,
+          0.141
+        ]
+      }
+    }
+  },
+  "P3": {
+    "oracle": {
+      "risk": 95.4912,
+      "margin": 96.4105,
+      "both": 95.2466
+    },
+    "gap": 2.7046,
+    "order_averaged": {
+      "risk": {
+        "loss": 1.6302,
+        "ci95": [
+          1.256,
+          2.0477
+        ],
+        "share_pct": 60.3
+      },
+      "margin": {
+        "loss": 0.7109,
+        "ci95": [
+          0.5052,
+          0.9627
+        ],
+        "share_pct": 26.3
+      },
+      "ranking": {
+        "loss": 0.3636,
+        "ci95": [
+          0.1237,
+          0.6634
+        ],
+        "share_pct": 13.4
+      }
+    }
+  },
+  "single_vs_repeat5": {
+    "argmax": {
+      "single": 94.873,
+      "repeat5": 94.8384,
+      "delta": -0.0346,
+      "ci95": [
+        -0.2963,
+        0.1764
+      ],
+      "changed": 58,
+      "improved": 33,
+      "worsened": 8
+    },
+    "F_Hard": {
+      "single": 94.883,
+      "repeat5": 94.881,
+      "delta": -0.002,
+      "ci95": [
+        -0.2377,
+        0.2294
+      ],
+      "changed": 31,
+      "improved": 14,
+      "worsened": 12
+    }
+  },
+  "P4": {
+    "non_reference_candidates": 18780,
+    "heads": {
+      "NC": {
+        "weight": 12,
+        "actual_pct": 4.5208,
+        "predicted_pct": 16.7449,
+        "corrected_pct": 5.7753,
+        "brier": 0.076397,
+        "corrected_brier": 0.027878,
+        "ece": 0.122241,
+        "corrected_ece": 0.014553,
+        "unique_block_good": 0,
+        "unique_block_bad": 0
+      },
+      "DAC": {
+        "weight": 7.9192,
+        "actual_pct": 10.5538,
+        "predicted_pct": 18.2205,
+        "corrected_pct": 11.3148,
+        "brier": 0.051457,
+        "corrected_brier": 0.030387,
+        "ece": 0.076667,
+        "corrected_ece": 0.010505,
+        "unique_block_good": 2,
+        "unique_block_bad": 8
+      },
+      "TTC": {
+        "weight": 10.8365,
+        "actual_pct": 10.0426,
+        "predicted_pct": 32.4016,
+        "corrected_pct": 12.393,
+        "brier": 0.148274,
+        "corrected_brier": 0.058804,
+        "ece": 0.22359,
+        "corrected_ece": 0.028433,
+        "unique_block_good": 38,
+        "unique_block_bad": 52
+      },
+      "Severe": {
+        "weight": 2.7742,
+        "actual_pct": 27.2684,
+        "predicted_pct": 40.5692,
+        "corrected_pct": 31.3393,
+        "brier": 0.115103,
+        "corrected_brier": 0.087634,
+        "ece": 0.133008,
+        "corrected_ece": 0.040709,
+        "unique_block_good": 31,
+        "unique_block_bad": 487
+      }
+    },
+    "retention": {
+      "raw": {
+        "retained_pct": 20.61,
+        "good_gt_5_of_517": 149,
+        "bad_lt_minus10_of_5121": 29
+      },
+      "corrected": {
+        "retained_pct": 48.78,
+        "good_gt_5_of_517": 326,
+        "bad_lt_minus10_of_5121": 251
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "blocks": [3, 11, 19, 27],
+  "bev_h": 200,
+  "bev_w": 200,
+  "bev_channels": 256,
+  "attention_heads": 8,
+  "rank": 8,
+  "alpha": 16.0,
+  "dropout": 0.05,
+  "gradient_checkpointing": true
+}

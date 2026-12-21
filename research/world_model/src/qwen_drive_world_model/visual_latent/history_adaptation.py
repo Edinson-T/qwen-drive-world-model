@@ -97,7 +97,7 @@ def independent_cv(sample):
 
 
 @torch.no_grad()
-def evaluate(adapter, wm, ae, samples, threshold):
+def evaluate(adapter, wm, ae, samples, threshold, *, collect=None):
     adapter.eval()
     wm.eval()
     evaluator = Evaluation()
@@ -107,7 +107,7 @@ def evaluate(adapter, wm, ae, samples, threshold):
         gt, boxes, scores, category = s['gt'], s['boxes'], s['score'], s['classes']
         idx_gt = torch.arange(len(gt), device=gt.device)
         idx_paired = torch.arange(len(query), device=gt.device)
-        mask = torch.ones(s['actual'].shape[:2], device=gt.device, dtype=torch.bool)
+        mask = s['actual_mask'] if 'actual_mask' in s else torch.ones_like(s['actual'][..., 0], dtype=torch.bool)
         actual = adapter(s['actual'], mask)
         paired = adapter(s['paired'], s['mask'])
         actual_boxes, actual_pres = forecast(wm, ae, actual, mask)
@@ -122,13 +122,15 @@ def evaluate(adapter, wm, ae, samples, threshold):
             'gt_history': prediction(oracle, s['category'], oracle_keep, idx_gt, idx_gt, gt),
             'gt_id': prediction(paired_boxes, category[query],
                                 scores[query, None]*paired_pres.sigmoid() >= threshold,
-                                actor, idx_paired, boxes[query]),
+                                actor, idx_paired, decode_boxes(ae.decoder(paired[:, -1]))),
             'spatial': prediction(actual_boxes, category, scores[:, None]*actual_pres.sigmoid() >= threshold,
-                                  actor, query, boxes),
+                                  actor, query, ae_current),
             'visual_persistence': prediction(visual_persistence, category, vis_keep, actor, query, boxes),
             'latent_persistence': prediction(latent_persistence, category, vis_keep, actor, query, ae_current),
             'gt_history_cv': prediction(s['cv'], s['category'], torch.ones_like(oracle_keep), idx_gt, idx_gt, gt),
         }
+        if collect is not None:
+            collect(s, runs, actual, paired, actual_pres, paired_pres)
         for name, pred in runs.items():
             evaluator.update(name, s, pred, actor)
         if len(actor):

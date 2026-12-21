@@ -1,0 +1,42 @@
+{
+  "status": "failure_diagnosis_before_P2P_fix",
+  "explanation": "Encoder layer 5 was nonzero (~0.75 std); values below describe corrupted tensor AFTER direct cross-GPU copy. This is not a degenerate perception checkpoint.",
+  "records": [
+    {
+      "token": "003b62820d0e9345eb025de35b046999-30",
+      "split": "training",
+      "latent": {
+        "shape": [
+          1,
+          40000,
+          256
+        ],
+        "dtype": "torch.bfloat16",
+        "min": 0.0,
+        "max": 0.0,
+        "std": 0.0,
+        "mean_abs": 0.0,
+        "finite": true
+      },
+      "feature_ms": 1703.9218991994858
+    },
+    {
+      "token": "0075c28f1f1a68c4c1c8dcf37958046b-149",
+      "split": "val",
+      "latent": {
+        "shape": [
+          1,
+          40000,
+          256
+        ],
+        "dtype": "torch.bfloat16",
+        "min": 0.0,
+        "max": 0.0,
+        "std": 0.0,
+        "mean_abs": 0.0,
+        "finite": true
+      },
+      "feature_ms": 759.9894036538899
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "seconds": 0.8057023761793971,
+  "scope": "CPU tiny architecture, mocked VLM and runtime frustum geometry; not real-checkpoint GPU validation"
+}

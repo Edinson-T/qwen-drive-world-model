@@ -1,0 +1,17 @@
+{
+  "dataset": "Waymo Open Dataset E2E",
+  "split": "val",
+  "scene": "11d68b183960928432c0ab7af24ac86d",
+  "frame": "58",
+  "camera_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "status": "parsed real raw record; no GPU feature extraction performed"
+}

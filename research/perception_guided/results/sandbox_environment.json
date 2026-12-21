@@ -1,0 +1,17 @@
+{
+  "torch": "2.8.0+cu128",
+  "cuda_available": false,
+  "cuda_device_count": 0,
+  "device_nodes": [
+    "/dev/nvidia-caps"
+  ],
+  "nvidia_smi": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+  "status": "blocked_before_real_data_preflight",
+  "real_checkpoint_training_started": false,
+  "RFS": null,
+  "ADE": null,
+  "FDE": null,
+  "DDv2_Diversity": null,
+  "Inference_Latency": null,
+  "Peak_GPU_Memory": null
+}

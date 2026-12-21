@@ -72,8 +72,8 @@ def prepare(row, anchor, index, time, values, headings, prompt, sensors, counter
     heading = np.arctan2(np.sin(heading),np.cos(heading))
     xy = relative_vectors(values[chosen,:2]-values[index,:2],-origin_yaw)
     pose = np.column_stack((xy,heading))
-    velocity = relative_vectors(values[chosen,6:8],heading)
-    acceleration = relative_vectors(values[chosen,8:10],heading)
+    velocity = values[chosen,6:8],heading
+    acceleration = values[chosen,8:10],heading
     # Use the devkit's documented extractor defaults on each temporal segment separately.
     history_acc = savgol_filter(acceleration[:16],8,2,axis=0).round(8)
     future_acc = savgol_filter(acceleration[16:],8,2,axis=0).round(8)

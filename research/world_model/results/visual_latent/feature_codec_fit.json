@@ -1,0 +1,9 @@
+{
+  "train_vectors": 802887,
+  "dimension": 128,
+  "B": "Rank-128 PCA linear feature autoencoder, optimal squared reconstruction among linear rank-128 AEs; frozen after train-only covariance fit",
+  "C": "Fixed orthonormal random projection, no trained encoder/decoder; train-only channel scale calibration",
+  "variance_retained_B": 0.9013594432181793,
+  "train_feature_reconstruction_mse_B": 0.032547463182714266,
+  "fairness": "Same 128D, same predictive update budget and architecture; codec fitting is a single streaming covariance pass, not a WM-training sweep. B tests a linear AE, not all nonlinear AEs."
+}

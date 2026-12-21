@@ -1,0 +1,15 @@
+{
+  "shape": [
+    1,
+    40000,
+    256
+  ],
+  "dtype": "torch.bfloat16",
+  "source_mean_abs": 0.7978730797767639,
+  "direct_mean_abs": 0.0,
+  "staged_mean_abs": 0.7978730797767639,
+  "direct_exact": false,
+  "staged_exact": true,
+  "peer_access_advertised": true,
+  "workaround": "CPU-staged exact transfer; system P2P settings unchanged"
+}

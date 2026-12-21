@@ -1,0 +1,418 @@
+{
+  "source": "User-provided terminal output, transcribed at displayed precision. No rerun.",
+  "model": "Current BEV Official RM",
+  "seed": 42,
+  "best_epoch": 15,
+  "run": "outputs/rm_loss_strat6k_v1/official_s42",
+  "split": "stratified_6k navtrain validation",
+  "fit_frames": 4748,
+  "fit_drives": 129,
+  "val_frames": 1252,
+  "val_drives": 33,
+  "candidates": 16,
+  "qd_pdms": 93.7821,
+  "pool_oracle": 97.5876,
+  "rescuable": 9,
+  "units": "PDMS points on 0-100 scale. NC and DAC deltas in percentage points relative to QD.",
+  "ci": "Paired drive-cluster bootstrap, 10000 draws, seed 42, 95%, exploratory, unadjusted",
+  "policy": {
+    "score": "Component PDMS",
+    "margin": 0.01,
+    "risk_cap": 0.1,
+    "max_nc_dac_drop_pp": 0.2,
+    "correction": "p/(w*(1-p)+p)",
+    "weights_rounded": {
+      "NC": 12,
+      "DAC": 7.9192,
+      "TTC": 10.8365,
+      "Severe": 2.7742
+    }
+  },
+  "results": {
+    "Original": {
+      "pdms": 94.883,
+      "vs_qd": 1.1009,
+      "vs_original": 0,
+      "ci95_vs_original": [
+        0,
+        0
+      ],
+      "filtered_oracle": 95.2466,
+      "nc_pp": -0.0799,
+      "dac_pp": 0.0799,
+      "safety_ok": true,
+      "candidates_per_frame": 1.86,
+      "switches": 500,
+      "gross_gain": 1.3489,
+      "gross_cost": -0.248,
+      "new_unsafe": 2,
+      "rescued": 2,
+      "drop_gt_10": 5,
+      "changed": 0,
+      "improved": 0,
+      "worsened": 0
+    },
+    "Correct_NC": {
+      "pdms": 94.883,
+      "vs_qd": 1.1009,
+      "vs_original": 0,
+      "ci95_vs_original": [
+        0,
+        0
+      ],
+      "filtered_oracle": 95.2466,
+      "nc_pp": -0.0799,
+      "dac_pp": 0.0799,
+      "safety_ok": true,
+      "candidates_per_frame": 1.86,
+      "switches": 500,
+      "gross_gain": 1.3489,
+      "gross_cost": -0.248,
+      "new_unsafe": 2,
+      "rescued": 2,
+      "drop_gt_10": 5,
+      "changed": 0,
+      "improved": 0,
+      "worsened": 0
+    },
+    "Correct_DAC": {
+      "pdms": 94.8502,
+      "vs_qd": 1.0681,
+      "vs_original": -0.0328,
+      "ci95_vs_original": [
+        -0.2203,
+        0.0812
+      ],
+      "filtered_oracle": 95.286,
+      "nc_pp": -0.0799,
+      "dac_pp": 0,
+      "safety_ok": true,
+      "candidates_per_frame": 1.919,
+      "switches": 527,
+      "gross_gain": 1.3852,
+      "gross_cost": -0.3171,
+      "new_unsafe": 3,
+      "rescued": 2,
+      "drop_gt_10": 6,
+      "changed": 34,
+      "improved": 21,
+      "worsened": 8
+    },
+    "Correct_TTC": {
+      "pdms": 94.9497,
+      "vs_qd": 1.1676,
+      "vs_original": 0.0667,
+      "ci95_vs_original": [
+        -0.2321,
+        0.3633
+      ],
+      "filtered_oracle": 95.5849,
+      "nc_pp": -0.1597,
+      "dac_pp": 0.1597,
+      "safety_ok": true,
+      "candidates_per_frame": 2.236,
+      "switches": 646,
+      "gross_gain": 1.7475,
+      "gross_cost": -0.5799,
+      "new_unsafe": 3,
+      "rescued": 3,
+      "drop_gt_10": 14,
+      "changed": 229,
+      "improved": 161,
+      "worsened": 23
+    },
+    "Correct_Severe": {
+      "pdms": 94.9005,
+      "vs_qd": 1.1184,
+      "vs_original": 0.0175,
+      "ci95_vs_original": [
+        -0.0494,
+        0.0657
+      ],
+      "filtered_oracle": 95.3107,
+      "nc_pp": -0.0799,
+      "dac_pp": 0.0799,
+      "safety_ok": true,
+      "candidates_per_frame": 1.891,
+      "switches": 505,
+      "gross_gain": 1.4024,
+      "gross_cost": -0.284,
+      "new_unsafe": 2,
+      "rescued": 2,
+      "drop_gt_10": 6,
+      "changed": 23,
+      "improved": 19,
+      "worsened": 2
+    },
+    "Correct_All": {
+      "pdms": 95.064,
+      "vs_qd": 1.2819,
+      "vs_original": 0.181,
+      "ci95_vs_original": [
+        -0.2475,
+        0.6298
+      ],
+      "filtered_oracle": 96.3126,
+      "nc_pp": -0.3195,
+      "dac_pp": 0.1597,
+      "safety_ok": false,
+      "candidates_per_frame": 2.678,
+      "switches": 785,
+      "gross_gain": 2.2469,
+      "gross_cost": -0.965,
+      "new_unsafe": 6,
+      "rescued": 4,
+      "drop_gt_10": 23,
+      "changed": 415,
+      "improved": 317,
+      "worsened": 32
+    }
+  },
+  "rescuable_frames": {
+    "columns": [
+      "Original",
+      "Correct_NC",
+      "Correct_DAC",
+      "Correct_TTC",
+      "Correct_Severe",
+      "Correct_All"
+    ],
+    "cell": "[candidate_id, PDMS]",
+    "rows": {
+      "308": [
+        [
+          14,
+          58.3
+        ],
+        [
+          14,
+          58.3
+        ],
+        [
+          14,
+          58.3
+        ],
+        [
+          14,
+          58.3
+        ],
+        [
+          14,
+          58.3
+        ],
+        [
+          14,
+          58.3
+        ]
+      ],
+      "3012": [
+        [
+          0,
+          17.4
+        ],
+        [
+          0,
+          17.4
+        ],
+        [
+          0,
+          17.4
+        ],
+        [
+          0,
+          17.4
+        ],
+        [
+          0,
+          17.4
+        ],
+        [
+          0,
+          17.4
+        ]
+      ],
+      "3483": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          95.1
+        ]
+      ],
+      "3827": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "3845": [
+        [
+          10,
+          90.9
+        ],
+        [
+          10,
+          90.9
+        ],
+        [
+          10,
+          90.9
+        ],
+        [
+          10,
+          90.9
+        ],
+        [
+          10,
+          90.9
+        ],
+        [
+          10,
+          90.9
+        ]
+      ],
+      "4012": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          5,
+          100
+        ]
+      ],
+      "4197": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "5320": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "5323": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "windows": {
+    "train": 640,
+    "development": 4,
+    "holdout": 8
+  },
+  "scenes": {
+    "train": 64,
+    "development": 4,
+    "holdout": 8
+  },
+  "unique_camera_timestamps": {
+    "train": 1495,
+    "development": 32,
+    "holdout": 64
+  },
+  "views_per_timestamp": 5,
+  "bev_shape": [
+    256,
+    200,
+    200
+  ],
+  "evaluation_anchor_identity": "All 12 development/holdout anchors and future label frames identical to A",
+  "split": "Scene-disjoint, original assignment retained",
+  "sampling": "10 real-time sliding windows per training scene; more temporal coverage, not 10x independent scenes"
+}

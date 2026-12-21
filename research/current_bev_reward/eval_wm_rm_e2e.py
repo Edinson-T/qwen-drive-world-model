@@ -14,7 +14,6 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 
 import argparse
-from bev_world_model import PureLatentBEVWorldModel
 from bev_world_model_axial import Axial128BEVWorldModel
 from model_v2 import TrajectoryBEVRewardV2
 from oracle_reward import compare
@@ -233,6 +232,7 @@ def main():
     if args.wm_type == "axial":
         wm = Axial128BEVWorldModel(dim=128, depth=4, heads=4, grad_ckpt=False).cuda().eval()
     else:
+        from bev_world_model import PureLatentBEVWorldModel
         wm = PureLatentBEVWorldModel().cuda().eval()
     wm.load_state_dict(torch.load(out_dir / "wm_fold0.pt", map_location="cpu", weights_only=True))
     for p in wm.parameters():

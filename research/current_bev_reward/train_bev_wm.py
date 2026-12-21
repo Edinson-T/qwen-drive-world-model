@@ -14,7 +14,6 @@ import torch.nn.functional as F
 from pyquaternion import Quaternion
 from torch.utils.data import DataLoader, Dataset
 
-from bev_world_model import PureLatentBEVWorldModel
 
 BEV_BOUNDS = (-14.336, 51.2, -32.768, 32.768)
 HIST_OFFSETS = (-3, -2, -1, 0)       # -1.5, -1.0, -0.5, 0.0s at 2 Hz
@@ -277,6 +276,7 @@ def main():
     te_ld = DataLoader(WMDataset(te_cache, te_pack, te_ids), batch_size=args.batch, shuffle=False, num_workers=4, pin_memory=True)
 
     torch.manual_seed(42)
+    from bev_world_model import PureLatentBEVWorldModel
     model = PureLatentBEVWorldModel().cuda()
     n_params = sum(p.numel() for p in model.parameters()) / 1e6
     print(f"PureLatentBEVWorldModel params: {n_params:.2f}M", flush=True)

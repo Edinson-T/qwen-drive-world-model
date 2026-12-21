@@ -1,0 +1,303 @@
+{
+  "results": {
+    "A": {
+      "current": {
+        "time": 0,
+        "iou": 0.25258086717136957,
+        "counts": [
+          734,
+          1662,
+          510
+        ],
+        "precision": 0.35106382978723405,
+        "recall": 0.8048780487804879,
+        "object_counts": [
+          33,
+          61,
+          8
+        ]
+      },
+      "future": {
+        "1": {
+          "time": 1,
+          "iou": 0.15456570155902005,
+          "counts": [
+            694,
+            1890,
+            1906
+          ],
+          "precision": 0.29545454545454547,
+          "recall": 0.30952380952380953,
+          "object_counts": [
+            26,
+            62,
+            58
+          ]
+        },
+        "2": {
+          "time": 2,
+          "iou": 0.13386183465458665,
+          "counts": [
+            591,
+            1898,
+            1926
+          ],
+          "precision": 0.25882352941176473,
+          "recall": 0.29333333333333333,
+          "object_counts": [
+            22,
+            63,
+            53
+          ]
+        },
+        "3": {
+          "time": 3,
+          "iou": 0.14052287581699346,
+          "counts": [
+            602,
+            1665,
+            2017
+          ],
+          "precision": 0.2375,
+          "recall": 0.25675675675675674,
+          "object_counts": [
+            19,
+            61,
+            55
+          ]
+        },
+        "5": {
+          "time": 5,
+          "iou": 0.13518005540166206,
+          "counts": [
+            488,
+            1137,
+            1985
+          ],
+          "precision": 0.24561403508771928,
+          "recall": 0.19444444444444445,
+          "object_counts": [
+            14,
+            43,
+            58
+          ]
+        }
+      },
+      "mean_future_iou": 0.14103261685806556,
+      "matched_future_iou": {
+        "1": 0.32532751091703055,
+        "2": 0.24785100286532952,
+        "3": 0.2825278810408922,
+        "5": 0.25824175824175827
+      },
+      "matched_current_actors": 33,
+      "history_center_error_m": 1.6963324807584286,
+      "definition": "Footprint union IoU at .6m on 60x30m ROI. Class-aware center matching <2m; object P/R on centers in the same ROI. Matched subset fixed from current predictions, not future-oracle matching."
+    },
+    "B": {
+      "current": {
+        "time": 0,
+        "iou": 0.20893812070282658,
+        "counts": [
+          547,
+          1374,
+          697
+        ],
+        "precision": 0.16666666666666666,
+        "recall": 0.3170731707317073,
+        "object_counts": [
+          13,
+          65,
+          28
+        ]
+      },
+      "future": {
+        "1": {
+          "time": 1,
+          "iou": 0.14930129933807307,
+          "counts": [
+            609,
+            1479,
+            1991
+          ],
+          "precision": 0.16279069767441862,
+          "recall": 0.16666666666666666,
+          "object_counts": [
+            14,
+            72,
+            70
+          ]
+        },
+        "2": {
+          "time": 2,
+          "iou": 0.12595238095238095,
+          "counts": [
+            529,
+            1683,
+            1988
+          ],
+          "precision": 0.12359550561797752,
+          "recall": 0.14666666666666667,
+          "object_counts": [
+            11,
+            78,
+            64
+          ]
+        },
+        "3": {
+          "time": 3,
+          "iou": 0.11779391738538357,
+          "counts": [
+            519,
+            1787,
+            2100
+          ],
+          "precision": 0.11827956989247312,
+          "recall": 0.14864864864864866,
+          "object_counts": [
+            11,
+            82,
+            63
+          ]
+        },
+        "5": {
+          "time": 5,
+          "iou": 0.11686182669789227,
+          "counts": [
+            499,
+            1797,
+            1974
+          ],
+          "precision": 0.10638297872340426,
+          "recall": 0.1388888888888889,
+          "object_counts": [
+            10,
+            84,
+            62
+          ]
+        }
+      },
+      "mean_future_iou": 0.12747735609343247,
+      "matched_future_iou": {
+        "1": 0.2601880877742947,
+        "2": 0.1797583081570997,
+        "3": 0.18787878787878787,
+        "5": 0.22146507666098808
+      },
+      "matched_current_actors": 13,
+      "history_center_error_m": 2.4365823893592906,
+      "definition": "Footprint union IoU at .6m on 60x30m ROI. Class-aware center matching <2m; object P/R on centers in the same ROI. Matched subset fixed from current predictions, not future-oracle matching.",
+      "predicted_channel_std_mean": 0.6158676147460938,
+      "teacher_channel_std_mean": 1.1234411001205444,
+      "predicted_effective_rank": 43.74301528930664,
+      "predicted_temporal_std_mean": 0.013202776317484677,
+      "teacher_temporal_std_mean": 0.5025656372308731,
+      "temporal_identity_consistency": 0.7911392405063291,
+      "latency_ms_median": 3.3872039057314396,
+      "peak_cuda_gib": 0.586571216583252
+    },
+    "C": {
+      "current": {
+        "time": 0,
+        "iou": 0.14960629921259844,
+        "counts": [
+          418,
+          1550,
+          826
+        ],
+        "precision": 0.13114754098360656,
+        "recall": 0.1951219512195122,
+        "object_counts": [
+          8,
+          53,
+          33
+        ]
+      },
+      "future": {
+        "1": {
+          "time": 1,
+          "iou": 0.11056797020484171,
+          "counts": [
+            475,
+            1696,
+            2125
+          ],
+          "precision": 0.21739130434782608,
+          "recall": 0.17857142857142858,
+          "object_counts": [
+            15,
+            54,
+            69
+          ]
+        },
+        "2": {
+          "time": 2,
+          "iou": 0.10473524609283881,
+          "counts": [
+            449,
+            1770,
+            2068
+          ],
+          "precision": 0.16666666666666666,
+          "recall": 0.16,
+          "object_counts": [
+            12,
+            60,
+            63
+          ]
+        },
+        "3": {
+          "time": 3,
+          "iou": 0.10737797956867197,
+          "counts": [
+            473,
+            1786,
+            2146
+          ],
+          "precision": 0.1232876712328767,
+          "recall": 0.12162162162162163,
+          "object_counts": [
+            9,
+            64,
+            65
+          ]
+        },
+        "5": {
+          "time": 5,
+          "iou": 0.07535179300953246,
+          "counts": [
+            332,
+            1933,
+            2141
+          ],
+          "precision": 0.11842105263157894,
+          "recall": 0.125,
+          "object_counts": [
+            9,
+            67,
+            63
+          ]
+        }
+      },
+      "mean_future_iou": 0.09950824721897122,
+      "matched_future_iou": {
+        "1": 0.3185378590078329,
+        "2": 0.25485436893203883,
+        "3": 0.20594965675057209,
+        "5": 0.2293144208037825
+      },
+      "matched_current_actors": 8,
+      "history_center_error_m": 1.8357397355139256,
+      "definition": "Footprint union IoU at .6m on 60x30m ROI. Class-aware center matching <2m; object P/R on centers in the same ROI. Matched subset fixed from current predictions, not future-oracle matching.",
+      "predicted_channel_std_mean": 0.6010231971740723,
+      "teacher_channel_std_mean": 0.9998906254768372,
+      "predicted_effective_rank": 29.865345001220703,
+      "predicted_temporal_std_mean": 0.00828129966976121,
+      "teacher_temporal_std_mean": 0.4287067800760269,
+      "temporal_identity_consistency": 0.8176100628930818,
+      "latency_ms_median": 3.4317211247980595,
+      "peak_cuda_gib": 0.586571216583252
+    }
+  },
+  "scope": "A existing 64-window pretrained baseline; B/C matched 640 training windows, same predictor budget. This does not isolate architecture from A data/budget. P/R class-aware centers<2m inside ROI; box footprints, not volumetric occupancy."
+}

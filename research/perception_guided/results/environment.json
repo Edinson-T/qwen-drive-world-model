@@ -1,0 +1,19 @@
+{
+  "torch": "2.8.0+cu128",
+  "cuda_available": true,
+  "cuda_device_count": 2,
+  "devices": [
+    "NVIDIA RTX PRO 4500 Blackwell",
+    "NVIDIA RTX PRO 4500 Blackwell"
+  ],
+  "status": "pilot_training_running",
+  "cause_of_initial_unavailability": "sandbox device access",
+  "training_process": "outputs/perception_guided/run4/pipeline_status.json",
+  "RFS": null,
+  "ADE": null,
+  "FDE": null,
+  "DDv2_Diversity": null,
+  "pipeline_pid": 3621982,
+  "baseline_RFS": 8.392776876538818,
+  "baseline_metrics": "outputs/perception_guided/run4/baseline_early/baseline.json"
+}

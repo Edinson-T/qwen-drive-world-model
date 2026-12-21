@@ -1,0 +1,33 @@
+{
+  "training": {
+    "path": ".waymo_readonly/qwen_drive_prepared/train/scenes.jsonl",
+    "samples": 37643,
+    "scenes": 2037,
+    "complete_futures": 37643,
+    "rater_labelled": 0,
+    "first_token": "003b62820d0e9345eb025de35b046999-30",
+    "current_image_indices": [
+      3,
+      7,
+      11
+    ]
+  },
+  "val": {
+    "path": "outputs/waymo_val/scenes.jsonl",
+    "samples": 478,
+    "scenes": 477,
+    "complete_futures": 478,
+    "rater_labelled": 478,
+    "first_token": "0075c28f1f1a68c4c1c8dcf37958046b-149",
+    "current_image_indices": [
+      3,
+      7,
+      11
+    ]
+  },
+  "scene_overlap": [],
+  "raw_training_shards": 263,
+  "indexed_training_shards": 263,
+  "unindexed_raw_training_shards": 0,
+  "indexed_training_scenes": 2037
+}

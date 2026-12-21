@@ -1,0 +1,46 @@
+{
+  "stage": "preflight",
+  "passed": true,
+  "protocol": {
+    "implementation_sha256": "bb7d85cc62bef34b4c679afcc6a9d426e596c0cb6eb213db055e187fd880b330",
+    "config": {
+      "enabled": true,
+      "blocks": [
+        3,
+        11,
+        19,
+        27
+      ],
+      "bev_h": 200,
+      "bev_w": 200,
+      "bev_channels": 256,
+      "attention_heads": 8,
+      "rank": 8,
+      "alpha": 16.0,
+      "dropout": 0.05,
+      "gradient_checkpointing": true
+    },
+    "train_manifest_sha256": "b452e51df8b888000c1964cb34cc0d9595086fc599d0eac85e64478cf1c0fba8",
+    "val_manifest_sha256": "201d06c792c4bad3a7feea792d50648a33d40c12a01caef8bfecf8f6535970a4",
+    "planner_sha256": "74478eb7ec5dea0d8144372ed7b60e6f508da7d9eb1522e567b391cad6dbaf29",
+    "model_config_sha256": "91e765ca4a46e63b364b7e79f16bdb2b5d0e271684c566c03ae87d259c2d9ff8",
+    "seed": 42,
+    "candidates": 16,
+    "solver_steps": 10,
+    "learning_rate": 1e-05,
+    "gradient_accumulation": 8
+  },
+  "baseline_planner_latency_ms": 684.7459119744599,
+  "proposed_planner_latency_ms": 1989.0326438471675,
+  "feature_gpu_peak_memory_bytes": 15021701120,
+  "latency_note": "single correctness-pass timings, not warmed benchmark; compare command performs warmup",
+  "zero_gate_max_abs_error": 0.0,
+  "overfit_initial_loss": 0.0015033205272629857,
+  "overfit_final_loss": 0.00010637257946655154,
+  "missing_nonzero_gradients": [],
+  "steps": 200,
+  "seconds": 21.000705901999027,
+  "steps_per_second": 9.523489066072376,
+  "peak_gpu_memory_bytes": 3583091712,
+  "trainable_parameters": 21263364
+}

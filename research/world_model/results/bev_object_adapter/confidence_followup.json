@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "results": {
+    "active_seed44": {
+      "development_best": 0.19000157796973702,
+      "heldout_mean_iou": 0.14103261685806556,
+      "selected_step": 2800,
+      "threshold": 0.5
+    },
+    "confidence_control_seed44": {
+      "development_best": 0.16788619253613968,
+      "heldout_mean_iou": 0.1338538112548343,
+      "selected_step": 800,
+      "threshold": 0.15
+    },
+    "confidence_objects_seed44": {
+      "development_best": 0.17130730769370178,
+      "heldout_mean_iou": 0.13460273265619127,
+      "selected_step": 1700,
+      "threshold": 0.15
+    }
+  },
+  "decision": "Retain active_seed44: both continuation runs have worse development scores. No model promotion.",
+  "changed_variable": "CE normalization: weighted query mean vs matched-object-count sum",
+  "limitation": "One seed, four development scenes. Coverage diagnostic is class-agnostic and current-frame only."
+}

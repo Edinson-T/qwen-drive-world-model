@@ -1,0 +1,18 @@
+{
+  "window": "1071392229495085036_1844_790_1864_790-a00",
+  "median_ms": 1941.6302950121462,
+  "samples_ms": [
+    1950.483061838895,
+    1939.5734760910273,
+    1941.9169509783387,
+    1941.6302950121462,
+    1941.05208478868
+  ],
+  "peak_allocated_mib": 15568.38037109375,
+  "shape": [
+    900,
+    4,
+    16
+  ],
+  "scope": "Four preprocessed historical frames, five cameras per frame. Includes QD encoder, alignment, native queries, spatial association, Adapter, WM, and readout. Excludes image preprocessing and disk I/O."
+}

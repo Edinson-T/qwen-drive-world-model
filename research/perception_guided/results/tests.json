@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "tests": 8,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 1.096272876020521,
+  "scope": "CPU module checks plus real two-GPU transfer regression"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "split": "training",
+    "token": "003b62820d0e9345eb025de35b046999-30",
+    "cache_max_abs_error": 0.0,
+    "anchor_exact": true,
+    "mode": "original native BF16, no autocast"
+  },
+  {
+    "split": "val",
+    "token": "0075c28f1f1a68c4c1c8dcf37958046b-149",
+    "cache_max_abs_error": 0.0,
+    "anchor_exact": true,
+    "mode": "original native BF16, no autocast"
+  }
+]

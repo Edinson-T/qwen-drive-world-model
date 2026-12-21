@@ -110,3 +110,27 @@ research/perception/run.sh qwen_drive_world_model.bev_object_adapter.report
 推理用 `inference.BEVObjectWorldModel`，输入四帧共享特征和历史位姿变换；已对齐特征可显式指定 aligned。`QwenDrivePerception.infer(..., latent_only=True, latent_size=(100,100), latent_channels=None)` 跳过输出解码，原默认感知接口不变。新模型尚未替换 QD 默认推理链路。
 
 Inference uses `inference.BEVObjectWorldModel` with four shared feature maps and historical pose transforms, or explicitly aligned features. The latent-only QD API skips output decoding; default perception remains available. This model has not replaced QD's default inference path.
+
+## 后续置信度对照（已完成）/ Confidence follow-up (completed)
+
+开发集当前对象的类别无关一对一中心匹配显示：900 个查询全部保留时，2 米召回率为 51/55=92.7%；按当前类别置信度 0.5 筛选后为 22/55=40.0%。这是当前对象的诊断，不是未来 IoU，也没有使用保留集调参。全部查询的精度只有 1.4%，因此不能直接全部当作有效障碍物。
+
+On development scenes, class-agnostic one-to-one current-center matching gives 51/55=92.7% recall within 2 m with all queries, versus 22/55=40.0% at current class confidence 0.5. This is a current-object diagnosis, not future IoU, and does not tune on holdout. All-query precision is only 1.4%, so keeping everything is not a deployment solution.
+
+从同一 active_seed44 检查点启动两组续训；同一随机种子、数据、batch、2000 次更新和学习率（adapter 3e−5、WM 3e−6），仅改变分类 CE 的归一化：原方案按有效查询权重平均，对照方案加权求和后除以匹配对象数。AE/QD 保持冻结，WM 从续训开始可训练。此更改增加分类相对几何损失的强度，不意味着已经证明置信度是唯一瓶颈。
+
+Two continuation runs start from the same active_seed44 checkpoint, with identical seed, data, batch, 2000 updates and learning rates (adapter 3e−5, WM 3e−6). The only difference is CE normalization: weighted mean over valid queries versus weighted sum divided by matched-object count. AE/QD stay frozen and WM is trainable from the start. This increases classification strength relative to geometry; it does not prove confidence is the sole bottleneck.
+
+Runs: `confidence_control_seed44`, `confidence_objects_seed44`. Both continuation runs completed 2000 updates. Neither improves development scores, so active_seed44 remains selected.
+
+| Continuation | Development best | Held-out mean IoU |
+| --- | ---: | ---: |
+| Original normalization | 0.1679 | 0.1339 |
+| Object-count normalization | 0.1713 | 0.1346 |
+| Previous selected model | 0.1900 | 0.1410 |
+
+两组均未超过原模型，保留 active_seed44，不提升新模型为默认。此单种子试验不支持单靠加强分类 Loss 解决问题，也不能由此推断数据规模无关。
+
+Neither run beats the original model. Retain active_seed44; do not promote the new checkpoints. This one-seed result does not support fixing the pipeline merely by strengthening CE, and does not rule out data scale as a factor.
+
+Compact results: `research/world_model/results/bev_object_adapter/confidence_followup.json`.

@@ -1,0 +1,9 @@
+{
+  "token": "0075c28f1f1a68c4c1c8dcf37958046b-149",
+  "candidates": 16,
+  "solver_steps": 10,
+  "seed": 42,
+  "original_mode": "native BF16 without autocast",
+  "proposed_mode": "BF16 autocast with zero gates and zero LoRA B",
+  "max_abs_error": 0.0
+}

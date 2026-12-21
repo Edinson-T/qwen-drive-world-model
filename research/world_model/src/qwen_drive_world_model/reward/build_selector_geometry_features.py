@@ -21,15 +21,18 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     cache = np.load(args.candidates)
+    trajectories, anchor_ids, initial_speed = (
+        cache[key] for key in ("trajectories", "anchor_ids", "initial_speed")
+    )
     rows = []
     for scene_index in range(len(cache["tokens"])):
         scene_rows = []
-        for candidate_index in range(cache["trajectories"].shape[1]):
+        for candidate_index in range(trajectories.shape[1]):
             scene_rows.append(
                 _trajectory_features(
-                    cache["trajectories"][scene_index, candidate_index],
-                    int(cache["anchor_ids"][scene_index, candidate_index]),
-                    float(cache["initial_speed"][scene_index]),
+                    trajectories[scene_index, candidate_index],
+                    int(anchor_ids[scene_index, candidate_index]),
+                    float(initial_speed[scene_index]),
                 )
             )
         rows.append(scene_rows)

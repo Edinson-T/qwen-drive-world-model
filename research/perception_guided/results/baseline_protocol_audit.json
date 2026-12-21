@@ -1,0 +1,22 @@
+{
+  "current": {
+    "mode": "direct_planning",
+    "RFS": 8.392776876538818,
+    "ADE3s": 0.5757924885225204,
+    "ADE5s": 1.254222127856387,
+    "FDE5s": 3.1795381004696797,
+    "grid": "normalized index"
+  },
+  "previous": {
+    "samples": 478,
+    "with_reasoning": 478,
+    "RFS_normalized_index": 8.43013235351964,
+    "RFS_official_timestamps": 8.443185853843667
+  },
+  "official_report": {
+    "RFS": 8.45,
+    "ADE3s": 0.62,
+    "ADE5s": 1.27
+  },
+  "interpretation": "Same original RL weights are being benchmarked locally. Old run has reasoning; current run is direct. Grid-only impact verified by rescoring identical old predictions. Remaining differences are not fully causally isolated."
+}

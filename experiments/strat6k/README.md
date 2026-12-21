@@ -40,7 +40,24 @@ NAVSIM v1.1，12,146 帧。表中 PDMS 和增益为百分制，JSON 中相应数
 
 [训练记录](rm_loss_strat6k_v1/official_s42/done.json) · [实验代码](../../research/current_bev_reward/strat6k_loss_ablation.py)
 
-仅有 official loss、seed 42 的训练记录。共 18 轮，按验证 BCE 选中第 15 轮。缺少这一轮实验的 PDMS 报告及匹配的 BCE 对照，不能据此替换正式 RM。Only one training arm is archived. No matched loss comparison is available.
+Official loss，seed 42，共 18 轮，按验证 BCE 选中第 15 轮。仍缺匹配的 BCE 训练对照。Only one training arm is archived.
+
+### 验证集诊断 / Validation diagnostics
+
+[P0–P4 关键指标及单帧与重复帧对照](rm_loss_strat6k_v1/official_s42/p0_p4_summary.json) · [P5 六组指标及九帧选轨明细](rm_loss_strat6k_v1/official_s42/p5_risk_deweighting.json)
+
+两份 JSON 由终端输出转录，保留显示精度。共用同一权重、1,252 帧和 33 个验证 drive。区间未经多重比较校正。Transcribed from terminal output. These are exploratory policy comparisons on one checkpoint.
+
+| P5 | PDMS | Δ vs F [95% CI] | NC Δ pp | DAC Δ pp | New unsafe | Rescued | Drop > 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| F Hard | 94.8830 | — | −0.0799 | +0.0799 | 2 | 2/9 | 5 |
+| NC | 94.8830 | 0 | −0.0799 | +0.0799 | 2 | 2/9 | 5 |
+| DAC | 94.8502 | −0.0328 [−0.2203, +0.0812] | −0.0799 | 0 | 3 | 2/9 | 6 |
+| TTC | 94.9497 | +0.0667 [−0.2321, +0.3633] | −0.1597 | +0.1597 | 3 | 3/9 | 14 |
+| Severe | 94.9005 | +0.0175 [−0.0494, +0.0657] | −0.0799 | +0.0799 | 2 | 2/9 | 6 |
+| All | 95.0640 | +0.1810 [−0.2475, +0.6298] | −0.3195 | +0.1597 | 6 | 4/9 | 23 |
+
+开发对照保留 F Hard（Component，margin 0.01，risk cap 0.10）。固定阈值下反加权会放宽过滤。全量反加权超出 NC 允许降幅 0.2 pp，各变体未显示显著增益。Keep F Hard as the development reference.
 
 ## 文件来源 / Provenance
 

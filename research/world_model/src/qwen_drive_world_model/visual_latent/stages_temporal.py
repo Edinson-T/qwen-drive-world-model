@@ -78,8 +78,12 @@ def bank(row,h,codec,device):
     return torch.cat((code[:,:126],reference[:,:2]*2-1),-1)[None]
 
 
-def load_probe(device):
-    state=torch.load(require_geometry(),map_location=device,weights_only=True);codec=FeatureCodec(state['codec']).to(device);probe=GeometryProbe().to(device).eval();probe.load_state_dict(state['probe'])
+def load_probe(device, checkpoint=None):
+    original = require_geometry()
+    state = torch.load(checkpoint or original, map_location=device, weights_only=True)
+    codec = FeatureCodec(state['codec']).to(device)
+    probe = GeometryProbe(directed_heading=state.get('heading_encoding') == 'single_angle').to(device).eval()
+    probe.load_state_dict(state['probe'], strict=True)
     return state,codec,probe
 
 

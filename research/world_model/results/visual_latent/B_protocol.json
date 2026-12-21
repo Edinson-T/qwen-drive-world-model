@@ -1,0 +1,21 @@
+{
+  "args": {
+    "root": "outputs/world_model/visual_latent",
+    "mode": "B",
+    "steps": 3000,
+    "seed": 43,
+    "device": "cuda:0",
+    "eval_every": 250,
+    "run_name": null
+  },
+  "windows": {
+    "train": 640,
+    "development": 4,
+    "holdout": 8
+  },
+  "architecture": "192 recurrent per-frame object slots; 40x40 context + full200x200 local cross-attention; 128D; temporal encoder2/causal decoder2, heads4, spatial scene attention; no geometry inputs or CV",
+  "teacher": "Frozen original QD, GT ROI sampling for labels only. Fixed B PCA feature AE or C random visual projection. No future features enter forward.",
+  "loss": "Future visual SmoothL1 plus quarter-weight history representation; auxiliary geometry + class CE + .2 presence BCE; valid GT masks; no per-vector LayerNorm loss",
+  "budget": "Same seed, data, 3000 updates, batch1, AdamW1e-4; single streaming train-only codec fit; no hyperparameter search",
+  "selection": "Development future mean IoU only, thresholds .15/.3/.5; held-out evaluated once after selection"
+}

@@ -76,22 +76,28 @@ def encode_dataset(ae, data):
     return ae.encoder(state).masked_fill(~data['mask'][..., None], 0), ae.encoder(targets)
 
 
-def training_loss(model, ae, data, encoded, ids):
-    past, target = encoded
-    latent, presence = model(past[ids], data['mask'][ids])
-    valid = data['valid'][ids]
-    truth = data['future'][ids]
-    representation = F.smooth_l1_loss(latent, target[ids], reduction='none').mean(-1)
-    # Decoder is auxiliary. Its outputs and their gradients never enter forward inputs.
-    boxes = decode_boxes(ae.decoder(latent))
+def geometry_error(boxes, truth):
     center = F.smooth_l1_loss(boxes[..., :2]/2, truth[..., :2]/2, reduction='none').mean(-1)
     size = F.smooth_l1_loss(boxes[..., 2:4].log(), truth[..., 2:4].clamp_min(.05).log(),
                            reduction='none').mean(-1)
     yaw = 1 - (2*(boxes[..., 4]-truth[..., 4])).cos()
+    return center + .25*size + .25*yaw
+
+
+def future_losses(ae, latent, presence, target, truth, valid):
+    representation = F.smooth_l1_loss(latent, target, reduction='none').mean(-1)
+    # Decoder is auxiliary. Its outputs and their gradients never enter forward inputs.
+    boxes = decode_boxes(ae.decoder(latent))
     per_horizon = lambda x: ((x*valid).sum(0)/valid.sum(0).clamp_min(1)).mean()
-    geometry = per_horizon(center + .25*size + .25*yaw)
+    geometry = per_horizon(geometry_error(boxes, truth))
     return dict(latent=per_horizon(representation), geometry=geometry,
                 presence=.1*F.binary_cross_entropy_with_logits(presence, valid.float()))
+
+
+def training_loss(model, ae, data, encoded, ids):
+    past, target = encoded
+    latent, presence = model(past[ids], data['mask'][ids])
+    return future_losses(ae, latent, presence, target[ids], data['future'][ids], data['valid'][ids])
 
 
 def occupancy(boxes, category, pose, keep):

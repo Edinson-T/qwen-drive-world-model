@@ -52,7 +52,10 @@ def loss_terms(model,out,rows,joint):
                 pt=logits[keep].softmax(-1).gather(1,target[:,None]).squeeze(1)
                 weights=torch.where(target==3,.2,1.)
                 cls=(ce*(1-pt).square()*weights).sum()/max(len(qi),1)
-            else:cls=F.cross_entropy(logits,labels,weight=logits.new_tensor([1,1,1,.2]),ignore_index=-100)
+            else:
+                cls=F.cross_entropy(logits,labels,weight=logits.new_tensor([1,1,1,.2]),ignore_index=-100,
+                    reduction='sum' if getattr(model,'classification_normalization','queries')=='objects' else 'mean')
+                if getattr(model,'classification_normalization','queries')=='objects':cls=cls/max(len(qi),1)
         else:cls=logits.sum()*0
         if not len(qi):losses.append(cls);continue
         target_current=gt[ti];valid=row['history_mask'][ti]
@@ -107,6 +110,8 @@ def evaluate(model,rows,thresholds=(.15,.3,.5),predictions=False):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('outputs/world_model/bev_object_adapter'))
+    p.add_argument('--resume',type=Path);p.add_argument('--classification-normalization',choices=['queries','objects'],default='queries')
+    p.add_argument('--adapter-lr',type=float,default=1e-4);p.add_argument('--wm-lr',type=float,default=1e-5)
     p.add_argument('--checkpoint',type=Path,default=Path('outputs/world_model/transformer_latent_multi_horizon/best.pt'))
     p.add_argument('--device',default='cuda:0');p.add_argument('--seed',type=int,default=43)
     p.add_argument('--warm-steps',type=int,default=1000);p.add_argument('--joint-steps',type=int,default=1500)
@@ -117,10 +122,14 @@ def main():
     if name in ('.','..') or Path(name).name!=name:raise ValueError('Invalid run name')
     output=args.root/'runs'/name;output.mkdir(parents=True,exist_ok=False)
     model=VisualObjectWM(args.checkpoint,proposal_init=args.proposal_init).to(args.device)
+    if args.resume:
+        saved_resume=torch.load(args.resume,map_location=args.device,weights_only=True)
+        model.load_state_dict(saved_resume['model'])
     model.class_loss=args.class_loss
+    model.classification_normalization=args.classification_normalization
     model.wm.requires_grad_(False)
-    optimizer=torch.optim.AdamW([dict(params=[v for n,v in model.named_parameters() if not n.startswith(('wm.','ae.','extractor.'))],lr=1e-4),
-        dict(params=model.wm.parameters(),lr=1e-5)],weight_decay=1e-4)
+    optimizer=torch.optim.AdamW([dict(params=[v for n,v in model.named_parameters() if not n.startswith(('wm.','ae.','extractor.'))],lr=args.adapter_lr),
+        dict(params=model.wm.parameters(),lr=args.wm_lr)],weight_decay=1e-4)
     atomic_json(output/'protocol.json',dict(args={k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         source='Shared QD BEV before output decoding, four historical feature maps',
         alignment_reference='Detached predicted current query geometry, shared by teacher and decoder',

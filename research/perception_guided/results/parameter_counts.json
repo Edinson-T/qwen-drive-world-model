@@ -1,0 +1,9 @@
+{
+  "total": 1061111815,
+  "trainable": 21263364,
+  "lora": 4194304,
+  "adapter": 267264,
+  "cross_attention_and_gates": 16801796,
+  "base_parameters_frozen": true,
+  "scope": "planning expert plus proposed adapters; excludes frozen VLM and perception head"
+}

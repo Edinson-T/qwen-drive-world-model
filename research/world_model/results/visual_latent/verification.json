@@ -1,0 +1,26 @@
+{
+  "B_seed43": {
+    "windows": 8,
+    "max_absolute_box_difference": 1.811981201171875e-05,
+    "passed": true,
+    "tolerance": "FP32 GPU atol/rtol=1e-4"
+  },
+  "C_seed43": {
+    "windows": 8,
+    "max_absolute_box_difference": 7.62939453125e-06,
+    "passed": true,
+    "tolerance": "FP32 GPU atol/rtol=1e-4"
+  },
+  "B_position_seed43": {
+    "windows": 8,
+    "max_absolute_box_difference": 7.62939453125e-06,
+    "passed": true,
+    "tolerance": "FP32 GPU atol/rtol=1e-4"
+  },
+  "C_position_seed43": {
+    "windows": 8,
+    "max_absolute_box_difference": 3.814697265625e-06,
+    "passed": true,
+    "tolerance": "FP32 GPU atol/rtol=1e-4"
+  }
+}

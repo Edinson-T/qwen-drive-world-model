@@ -1,0 +1,102 @@
+{
+  "status": "complete",
+  "decision": "Retain A; no visual architecture or spatial-teacher variant beats it on development. No deployment or RFS claims.",
+  "results": {
+    "A": {
+      "current_iou": 0.25258086717136957,
+      "future_iou": {
+        "1": 0.15456570155902005,
+        "2": 0.13386183465458665,
+        "3": 0.14052287581699346,
+        "5": 0.13518005540166206
+      },
+      "mean_future_iou": 0.14103261685806556,
+      "current_precision": 0.35106382978723405,
+      "current_recall": 0.8048780487804879,
+      "matched_current_actors": 33,
+      "matched_future_iou": {
+        "1": 0.32532751091703055,
+        "2": 0.24785100286532952,
+        "3": 0.2825278810408922,
+        "5": 0.25824175824175827
+      }
+    },
+    "B_seed43": {
+      "current_iou": 0.20893812070282658,
+      "future_iou": {
+        "1": 0.14930129933807307,
+        "2": 0.12595238095238095,
+        "3": 0.11779391738538357,
+        "5": 0.11686182669789227
+      },
+      "mean_future_iou": 0.12747735609343247,
+      "current_precision": 0.16666666666666666,
+      "current_recall": 0.3170731707317073,
+      "matched_current_actors": 13,
+      "matched_future_iou": {
+        "1": 0.2601880877742947,
+        "2": 0.1797583081570997,
+        "3": 0.18787878787878787,
+        "5": 0.22146507666098808
+      }
+    },
+    "C_seed43": {
+      "current_iou": 0.14960629921259844,
+      "future_iou": {
+        "1": 0.11056797020484171,
+        "2": 0.10473524609283881,
+        "3": 0.10737797956867197,
+        "5": 0.07535179300953246
+      },
+      "mean_future_iou": 0.09950824721897122,
+      "current_precision": 0.13114754098360656,
+      "current_recall": 0.1951219512195122,
+      "matched_current_actors": 8,
+      "matched_future_iou": {
+        "1": 0.3185378590078329,
+        "2": 0.25485436893203883,
+        "3": 0.20594965675057209,
+        "5": 0.2293144208037825
+      }
+    },
+    "B_position_seed43": {
+      "current_iou": 0.15977229601518025,
+      "future_iou": {
+        "1": 0.10830500242836329,
+        "2": 0.08782994627423499,
+        "3": 0.11033843300880854,
+        "5": 0.09017368546276469
+      },
+      "mean_future_iou": 0.09916176679354288,
+      "current_precision": 0.13157894736842105,
+      "current_recall": 0.24390243902439024,
+      "matched_current_actors": 10,
+      "matched_future_iou": {
+        "1": 0.21476510067114093,
+        "2": 0.13957307060755336,
+        "3": 0.11696869851729819,
+        "5": 0.08061749571183534
+      }
+    },
+    "C_position_seed43": {
+      "current_iou": 0.12207792207792208,
+      "future_iou": {
+        "1": 0.08802908335497274,
+        "2": 0.08275148694078097,
+        "3": 0.08241758241758242,
+        "5": 0.08694537060784817
+      },
+      "mean_future_iou": 0.08503588083029608,
+      "current_precision": 0.1346153846153846,
+      "current_recall": 0.17073170731707318,
+      "matched_current_actors": 7,
+      "matched_future_iou": {
+        "1": 0.16633266533066132,
+        "2": 0.12025316455696203,
+        "3": 0.1157684630738523,
+        "5": 0.1345707656612529
+      }
+    }
+  },
+  "scope": "B/C paired updates/data/config. A trained on 64 windows; B/C640. 8 repeatedly used research holdout scenes, one training seed. Matched subsets differ; intersection for spatial trial only one actor, unsuitable for broad inference."
+}

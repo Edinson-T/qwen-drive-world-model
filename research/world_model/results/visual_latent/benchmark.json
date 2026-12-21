@@ -1,0 +1,65 @@
+{
+  "results": {
+    "A": {
+      "latency_ms_median": 6.304171634837985,
+      "latency_ms_p95": 6.371588120236993,
+      "peak_allocated_gib": 0.0863642692565918,
+      "input_shape": [
+        1,
+        4,
+        256,
+        100,
+        100
+      ]
+    },
+    "B_seed43": {
+      "latency_ms_median": 3.12446360476315,
+      "latency_ms_p95": 3.1332851154729724,
+      "peak_allocated_gib": 0.24977397918701172,
+      "input_shape": [
+        1,
+        4,
+        256,
+        200,
+        200
+      ]
+    },
+    "C_seed43": {
+      "latency_ms_median": 3.1294170767068863,
+      "latency_ms_p95": 3.136784490197897,
+      "peak_allocated_gib": 0.24977397918701172,
+      "input_shape": [
+        1,
+        4,
+        256,
+        200,
+        200
+      ]
+    },
+    "B_position_seed43": {
+      "latency_ms_median": 3.1275879591703415,
+      "latency_ms_p95": 3.1343735055997968,
+      "peak_allocated_gib": 0.24977397918701172,
+      "input_shape": [
+        1,
+        4,
+        256,
+        200,
+        200
+      ]
+    },
+    "C_position_seed43": {
+      "latency_ms_median": 3.1303928699344397,
+      "latency_ms_p95": 3.155763912945986,
+      "peak_allocated_gib": 0.24977397918701172,
+      "input_shape": [
+        1,
+        4,
+        256,
+        200,
+        200
+      ]
+    }
+  },
+  "scope": "One identical held-out window; 10 warmups +30 timed forwards, batch1, no concurrent training; includes input/model/forward allocated memory, excludes image encoder and file loading. A100-grid vs B/C200-grid as trained."
+}

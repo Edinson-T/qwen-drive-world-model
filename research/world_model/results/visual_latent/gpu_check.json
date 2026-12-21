@@ -1,0 +1,24 @@
+{
+  "loss": 2.182201623916626,
+  "terms": {
+    "latent": 0.6084485054016113,
+    "geometry": 0.4999317526817322,
+    "classification": 0.9994324445724487,
+    "presence": 0.37194371223449707
+  },
+  "gradients": {
+    "encoder.local_attention.in_proj_weight": 0.8175435066223145,
+    "wm.output.weight": 0.5255212187767029,
+    "box_head.2.weight": 13.731627464294434,
+    "presence.weight": 0.38767385482788086
+  },
+  "shape": [
+    1,
+    192,
+    4,
+    128
+  ],
+  "forward_backward_ms": 287.23958414047956,
+  "peak_cuda_gib": 0.33464574813842773,
+  "input": "Only four historical BEV maps; teacher/GT exclusively loss inputs"
+}

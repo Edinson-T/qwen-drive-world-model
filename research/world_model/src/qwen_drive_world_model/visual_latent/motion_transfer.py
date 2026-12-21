@@ -109,6 +109,25 @@ def associate(banks):
     return torch.stack(history, 1)
 
 
+def associate_masked(banks):
+    """Skip rejected matches and continue from the last accepted frame."""
+    token = banks[3]
+    indices = [torch.arange(len(token), device=token.device)] * 4
+    valid = [torch.ones(len(token), dtype=torch.bool, device=token.device)] * 4
+    history = [token] * 4
+    last = torch.full_like(indices[3], 3)
+    for frame in (2, 1, 0):
+        pool = banks[frame]
+        cosine = F.normalize(token[:, :126]) @ F.normalize(pool[:, :126]).T
+        meters = torch.cdist(token[:, -2:], pool[:, -2:]) * 51.2
+        quality, chosen = (cosine - (meters / (5 * (last - frame)[:, None])).square()).max(-1)
+        accept = quality > 0
+        indices[frame], valid[frame], history[frame] = chosen, accept, pool[chosen]
+        token = torch.where(accept[:, None], history[frame], token)
+        last = torch.where(accept, frame, last)
+    return torch.stack(history, 1), torch.stack(valid, 1), torch.stack(indices, 1)
+
+
 @torch.no_grad()
 def infer_associated(adapter, wm, ae, tokens, mask, reference):
     """Predict from associated visual tokens and the current geometry readout."""
@@ -132,7 +151,7 @@ def future_labels(target):
 
 
 @torch.no_grad()
-def prepare(rows, codec, probe, ae, device, validation=False, *, history_only=False):
+def prepare(rows, codec, probe, ae, device, validation=False, *, history_only=False, masked_association=False):
     samples = []
     for row in rows:
         targets = row['targets']
@@ -149,12 +168,13 @@ def prepare(rows, codec, probe, ae, device, validation=False, *, history_only=Fa
         raw_history, available = zip(*(lookup(ids, target, device) for target in targets[:4]))
         history = torch.stack(raw_history, 1)
         gt_mask = torch.stack(available, 1)
-        paired_history, paired_mask = [], []
+        paired_history, paired_mask, probe_boxes, probe_classes = [], [], [], []
         common_ids = [ids[j] for j in actor.tolist()]
         for h, tokens in enumerate(banks):
             target = targets[h]
             if h == 3:
                 selected = query
+                h_boxes, h_logits = boxes, logits
             else:
                 h_boxes, h_logits, _ = probe(tokens)
                 q, g = matching(h_boxes.cpu().numpy(), h_logits[:, :3].argmax(-1).cpu().numpy(),
@@ -164,6 +184,9 @@ def prepare(rows, codec, probe, ae, device, validation=False, *, history_only=Fa
                                         device=device, dtype=torch.long)
             paired_history.append(tokens[selected.clamp_min(0)])
             paired_mask.append(selected >= 0)
+            if masked_association:
+                probe_boxes.append(h_boxes)
+                probe_classes.append(h_logits[:, :3].argmax(-1))
         paired = torch.stack(paired_history, 1)
         mask = torch.stack(paired_mask, 1)
         full = [future_labels(target) for target in targets[4:]]
@@ -177,8 +200,14 @@ def prepare(rows, codec, probe, ae, device, validation=False, *, history_only=Fa
         sample = dict(window=row['window'], row=row, paired=paired, mask=mask, reference=boxes[query],
                       conditions=conditions, future=future, valid=valid, actor=actor, query=query, gt=gt,
                       history=history, gt_mask=gt_mask, category=category)
+        if masked_association:
+            actual, actual_mask, actual_indices = associate_masked(banks)
+            sample.update(actual=actual, actual_mask=actual_mask, actual_indices=actual_indices,
+                          probe_boxes=torch.stack(probe_boxes, 1), probe_classes=torch.stack(probe_classes, 1))
         if validation:
-            sample.update(actual=associate(banks), boxes=boxes, classes=classes, score=score, full=full)
+            sample.update(boxes=boxes, classes=classes, score=score, full=full)
+            if not masked_association:
+                sample['actual'] = associate(banks)
             if not history_only:
                 sample['oracle'] = teacher_inputs(ae, history, gt_mask, category, gt)
                 _, bases, _, _ = history_features(history, gt_mask, category)

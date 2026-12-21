@@ -1,0 +1,370 @@
+{
+  "results": {
+    "development": {
+      "current": {
+        "time": 0,
+        "iou": 0.21592279855247287,
+        "counts": [
+          358,
+          914,
+          386
+        ],
+        "precision": 0.37777777777777777,
+        "recall": 0.68,
+        "object_counts": [
+          17,
+          28,
+          8
+        ]
+      },
+      "future": {
+        "1": {
+          "time": 1,
+          "iou": 0.18133129303749043,
+          "counts": [
+            474,
+            827,
+            1313
+          ],
+          "precision": 0.38095238095238093,
+          "recall": 0.2909090909090909,
+          "object_counts": [
+            16,
+            26,
+            39
+          ]
+        },
+        "2": {
+          "time": 2,
+          "iou": 0.19164430816404754,
+          "counts": [
+            500,
+            956,
+            1153
+          ],
+          "precision": 0.34,
+          "recall": 0.29310344827586204,
+          "object_counts": [
+            17,
+            33,
+            41
+          ]
+        },
+        "3": {
+          "time": 3,
+          "iou": 0.20342910101946246,
+          "counts": [
+            439,
+            752,
+            967
+          ],
+          "precision": 0.32558139534883723,
+          "recall": 0.25,
+          "object_counts": [
+            14,
+            29,
+            42
+          ]
+        },
+        "5": {
+          "time": 5,
+          "iou": 0.1836016096579477,
+          "counts": [
+            365,
+            460,
+            1163
+          ],
+          "precision": 0.45161290322580644,
+          "recall": 0.22580645161290322,
+          "object_counts": [
+            14,
+            17,
+            48
+          ]
+        }
+      },
+      "mean_future_iou": 0.19000157796973702,
+      "matched_future_iou": {
+        "1": 0.37454100367197063,
+        "2": 0.32885085574572126,
+        "3": 0.3068340306834031,
+        "5": 0.27375886524822696
+      },
+      "matched_current_actors": 17,
+      "history_center_error_m": 1.7656878533170504,
+      "definition": "Footprint union IoU at .6m on 60x30m ROI. Class-aware center matching <2m; object P/R on centers in the same ROI. Matched subset fixed from current predictions, not future-oracle matching."
+    },
+    "holdout": {
+      "current": {
+        "time": 0,
+        "iou": 0.25258086717136957,
+        "counts": [
+          734,
+          1662,
+          510
+        ],
+        "precision": 0.35106382978723405,
+        "recall": 0.8048780487804879,
+        "object_counts": [
+          33,
+          61,
+          8
+        ]
+      },
+      "future": {
+        "1": {
+          "time": 1,
+          "iou": 0.15456570155902005,
+          "counts": [
+            694,
+            1890,
+            1906
+          ],
+          "precision": 0.29545454545454547,
+          "recall": 0.30952380952380953,
+          "object_counts": [
+            26,
+            62,
+            58
+          ]
+        },
+        "2": {
+          "time": 2,
+          "iou": 0.13386183465458665,
+          "counts": [
+            591,
+            1898,
+            1926
+          ],
+          "precision": 0.25882352941176473,
+          "recall": 0.29333333333333333,
+          "object_counts": [
+            22,
+            63,
+            53
+          ]
+        },
+        "3": {
+          "time": 3,
+          "iou": 0.14052287581699346,
+          "counts": [
+            602,
+            1665,
+            2017
+          ],
+          "precision": 0.2375,
+          "recall": 0.25675675675675674,
+          "object_counts": [
+            19,
+            61,
+            55
+          ]
+        },
+        "5": {
+          "time": 5,
+          "iou": 0.13518005540166206,
+          "counts": [
+            488,
+            1137,
+            1985
+          ],
+          "precision": 0.24561403508771928,
+          "recall": 0.19444444444444445,
+          "object_counts": [
+            14,
+            43,
+            58
+          ]
+        }
+      },
+      "mean_future_iou": 0.14103261685806556,
+      "matched_future_iou": {
+        "1": 0.32532751091703055,
+        "2": 0.24785100286532952,
+        "3": 0.2825278810408922,
+        "5": 0.25824175824175827
+      },
+      "matched_current_actors": 33,
+      "history_center_error_m": 1.6963324807584286,
+      "definition": "Footprint union IoU at .6m on 60x30m ROI. Class-aware center matching <2m; object P/R on centers in the same ROI. Matched subset fixed from current predictions, not future-oracle matching."
+    }
+  },
+  "scenes": [
+    {
+      "scene": "10231929575853664160_1160_000_1180_000",
+      "native_recall2m": 0.95652174949646,
+      "adapted_recall2m": 1.0,
+      "duplicate_near_gt_fraction": 0.7124999761581421,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.8169517517089844,
+      "current_latent_decoder_center_disagreement": 0.9667297601699829,
+      "presence_min": 0.09817629307508469,
+      "presence_max": 0.9881705045700073
+    },
+    {
+      "scene": "10235335145367115211_5420_000_5440_000",
+      "native_recall2m": 0.8333333134651184,
+      "adapted_recall2m": 0.8888888955116272,
+      "duplicate_near_gt_fraction": 0.719298243522644,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.945301055908203,
+      "current_latent_decoder_center_disagreement": 0.8704795837402344,
+      "presence_min": 0.1100187674164772,
+      "presence_max": 0.9903579354286194
+    },
+    {
+      "scene": "10241508783381919015_2889_360_2909_360",
+      "native_recall2m": 0.875,
+      "adapted_recall2m": 0.875,
+      "duplicate_near_gt_fraction": 0.8157894611358643,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.8108081817626953,
+      "current_latent_decoder_center_disagreement": 0.8182047605514526,
+      "presence_min": 0.10799050331115723,
+      "presence_max": 0.9870077967643738
+    },
+    {
+      "scene": "10275144660749673822_5755_561_5775_561",
+      "native_recall2m": 1.0,
+      "adapted_recall2m": 0.8333333730697632,
+      "duplicate_near_gt_fraction": 0.6666666865348816,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.7629013061523438,
+      "current_latent_decoder_center_disagreement": 1.0542216300964355,
+      "presence_min": 0.09965378046035767,
+      "presence_max": 0.9894507527351379
+    },
+    {
+      "scene": "10203656353524179475_7625_000_7645_000",
+      "native_recall2m": 1.0,
+      "adapted_recall2m": 0.5,
+      "duplicate_near_gt_fraction": 0.8888888955116272,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.769256591796875,
+      "current_latent_decoder_center_disagreement": 1.0843130350112915,
+      "presence_min": 0.12240483611822128,
+      "presence_max": 0.9906918406486511
+    },
+    {
+      "scene": "1024360143612057520_3580_000_3600_000",
+      "native_recall2m": 0.9473684430122375,
+      "adapted_recall2m": 0.9473684430122375,
+      "duplicate_near_gt_fraction": 0.5384615659713745,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.83837890625,
+      "current_latent_decoder_center_disagreement": 0.9019674062728882,
+      "presence_min": 0.10403180867433548,
+      "presence_max": 0.9905215501785278
+    },
+    {
+      "scene": "10247954040621004675_2180_000_2200_000",
+      "native_recall2m": 1.0,
+      "adapted_recall2m": 0.800000011920929,
+      "duplicate_near_gt_fraction": 0.7333333492279053,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.7168312072753906,
+      "current_latent_decoder_center_disagreement": 1.0128835439682007,
+      "presence_min": 0.10575859993696213,
+      "presence_max": 0.9895853400230408
+    },
+    {
+      "scene": "10289507859301986274_4200_000_4220_000",
+      "native_recall2m": 0.8666667342185974,
+      "adapted_recall2m": 0.9333333969116211,
+      "duplicate_near_gt_fraction": 0.7113401889801025,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.8252811431884766,
+      "current_latent_decoder_center_disagreement": 0.9098400473594666,
+      "presence_min": 0.09786209464073181,
+      "presence_max": 0.992796003818512
+    },
+    {
+      "scene": "10335539493577748957_1372_870_1392_870",
+      "native_recall2m": 1.0,
+      "adapted_recall2m": 1.0,
+      "duplicate_near_gt_fraction": 0.7142857313156128,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.6683692932128906,
+      "current_latent_decoder_center_disagreement": 1.1169428825378418,
+      "presence_min": 0.12587831914424896,
+      "presence_max": 0.9897857904434204
+    },
+    {
+      "scene": "10359308928573410754_720_000_740_000",
+      "native_recall2m": 1.0,
+      "adapted_recall2m": 1.0,
+      "duplicate_near_gt_fraction": 0.5517241358757019,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.8339385986328125,
+      "current_latent_decoder_center_disagreement": 0.7583898305892944,
+      "presence_min": 0.09534037113189697,
+      "presence_max": 0.9852046966552734
+    },
+    {
+      "scene": "10448102132863604198_472_000_492_000",
+      "native_recall2m": 1.0,
+      "adapted_recall2m": 1.0,
+      "duplicate_near_gt_fraction": 0.75,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.8782730102539062,
+      "current_latent_decoder_center_disagreement": 0.8871538043022156,
+      "presence_min": 0.09805452078580856,
+      "presence_max": 0.9902424216270447
+    },
+    {
+      "scene": "10689101165701914459_2072_300_2092_300",
+      "native_recall2m": 0.875,
+      "adapted_recall2m": 0.875,
+      "duplicate_near_gt_fraction": 0.5625,
+      "native_recall_outside_4m": 0.0,
+      "center_correction_max": 3.95166015625,
+      "current_latent_decoder_center_disagreement": 0.9317929744720459,
+      "presence_min": 0.09944526851177216,
+      "presence_max": 0.9913806319236755
+    }
+  ],
+  "raw_latent_smooth_l1": 0.13575822114944458,
+  "normalized_latent_smooth_l1": 0.3940436542034149,
+  "predicted_std": [
+    0.20636947453022003,
+    0.2928861677646637,
+    0.1508314162492752,
+    0.2400331050157547,
+    0.18173648416996002,
+    0.29653260111808777,
+    0.3054738938808441,
+    0.23487158119678497,
+    0.20483337342739105,
+    0.2110290825366974,
+    0.2881574034690857,
+    0.1954033076763153,
+    0.37766486406326294,
+    0.15085971355438232,
+    0.291502982378006,
+    0.17346476018428802
+  ],
+  "teacher_std": [
+    0.5273059606552124,
+    0.5483423471450806,
+    0.46065449714660645,
+    0.5561932325363159,
+    0.35675346851348877,
+    0.5086359977722168,
+    0.44901591539382935,
+    0.44837433099746704,
+    0.4757683277130127,
+    0.5255512595176697,
+    0.48670899868011475,
+    0.4824456572532654,
+    0.5793224573135376,
+    0.1546645313501358,
+    0.4312993288040161,
+    0.6377487182617188
+  ],
+  "predicted_norm": 1.8172436952590942,
+  "teacher_norm": 2.074312686920166,
+  "neutral_buffer_max_error": 5.960464477539063e-08,
+  "latency_ms_median": 6.348578725010157,
+  "peak_cuda_gib": 0.30158329010009766,
+  "timing_scope": "Cached BEV -> object queries + adapter + WM, batch1. QD image encoder and cache I/O excluded."
+}

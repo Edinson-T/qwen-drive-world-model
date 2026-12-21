@@ -1,0 +1,51 @@
+{
+  "200": {
+    "time": 0,
+    "iou": 0.3447955390334573,
+    "counts": [
+      371,
+      332,
+      373
+    ],
+    "precision": 0.3829787234042553,
+    "recall": 0.32727272727272727,
+    "object_counts": [
+      18,
+      29,
+      37
+    ]
+  },
+  "100": {
+    "time": 0,
+    "iou": 0.28967813540510545,
+    "counts": [
+      261,
+      157,
+      483
+    ],
+    "precision": 0.6363636363636364,
+    "recall": 0.2545454545454545,
+    "object_counts": [
+      14,
+      8,
+      41
+    ]
+  },
+  "20": {
+    "time": 0,
+    "iou": 0.0,
+    "counts": [
+      0,
+      0,
+      744
+    ],
+    "precision": 0.0,
+    "recall": 0.0,
+    "object_counts": [
+      0,
+      0,
+      55
+    ]
+  },
+  "scope": "Same four development images, same frozen native 900-query decoder and adapted last branches, threshold .3; 20-grid is a stress test of decoder detail, not the old adapter itself."
+}

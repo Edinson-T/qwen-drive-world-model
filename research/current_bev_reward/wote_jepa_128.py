@@ -116,11 +116,12 @@ class TrajectoryRewardHead128(nn.Module):
         self.bev_bounds = bev_bounds
 
         # 9 ego footprint points + 3 forward TTC probe rays (+3.0, +6.0, +9.5m along heading)
+        # Exact nuPlan Pacifica rear-axle geometry (+4.049m front, -1.127m rear, +-1.1485m width) + forward TTC probes
         offsets = [
-            (0.0, 0.0), (2.2, 0.0), (-2.2, 0.0),
-            (0.0, 1.0), (0.0, -1.0),
-            (2.2, 1.0), (2.2, -1.0), (-2.2, 1.0), (-2.2, -1.0),
-            (3.0, 0.0), (6.0, 0.0), (9.5, 0.0),
+            (1.461, 0.0), (4.049, 0.0), (-1.127, 0.0),
+            (1.461, 1.1485), (1.461, -1.1485),
+            (4.049, 1.1485), (4.049, -1.1485), (-1.127, 1.1485), (-1.127, -1.1485),
+            (5.5, 0.0), (8.0, 0.0), (11.5, 0.0),
         ]
         self.register_buffer("offsets", torch.tensor(offsets, dtype=torch.float32))
         self.time_emb = nn.Parameter(torch.randn(1, 1, 8, dim) * 0.02)

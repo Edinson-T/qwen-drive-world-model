@@ -1,0 +1,16 @@
+{
+  "window": "10868756386479184868_3000_000_3020_000-a00",
+  "results": {
+    "cached_associated_tokens": {
+      "median_ms": 1.3717468827962875,
+      "p95_ms": 1.3959215488284826,
+      "extra_peak_allocated_mib": 25.884765625
+    },
+    "native_bev_to_future": {
+      "median_ms": 16.714325174689293,
+      "p95_ms": 16.760084964334965,
+      "extra_peak_allocated_mib": 238.59033203125
+    }
+  },
+  "scope": "Batch one, 900 queries; synchronised. No image encoder or disk I/O in timed region. Native cache round-trip included."
+}

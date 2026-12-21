@@ -430,3 +430,97 @@ The frozen adapter runs completed 2,400 steps each. The initial run peaks at ste
 Matched comparisons use the same 201 current visual matches and do not threshold predictions by confidence. Full-population comparisons retain thresholding and include all cached future annotated boxes with positive LiDAR point counts. The GT ID route forecasts only currently matchable objects, which limits its full coverage. The calibrated spatial run's current center error after decoding the adapted token is 1.58 m, compared with 0.84 m for the frozen visual head. Its dynamic ADE/FDE is 11.59/19.55 m and static ADE/FDE is 2.33/3.05 m. The association gap is larger in dynamic ADE than in mean IoU.
 
 配对对照使用相同的 201 个当前视觉匹配对象，不按置信度筛选。全场景对照按置信度筛选，并覆盖缓存中具有正 LiDAR 点数的未来标注框。GT ID 路线只预测当前可配对的对象，全场景结果受输出覆盖限制。校准后实际关联路径把当前 token 通过 Adapter 和 AE 读出时，中心误差为 1.58 m，冻结视觉头为 0.84 m。实际关联动态 ADE/FDE 为 11.59/19.55 m，静态为 2.33/3.05 m。关联误差在动态 ADE 上比在平均 IoU 上更明显。
+
+## 继续冻结适配和联合微调 / Continued frozen adaptation and joint fine-tuning
+
+两组从 calibrated 第 2,400 步的 Adapter 和同一个 Motion 预训练 WM 开始，在同一批 Waymo Perception 576 个训练窗口上继续 2,400 步，每步 8 个窗口，种子 43。A 仅更新 Adapter，B 同时更新 WM。Adapter 学习率为 3e-4，B 的 WM 学习率为 3e-5，梯度范数裁剪为 1。正式对照两组均使用原有 0.1 Transformer dropout。首跑关闭 dropout 的冻结组保存在单独目录。冻结 QD、Visual AE、Geometry Head 和 Motion AE。24 个开发场景用于选取配对平均 IoU 最佳的 checkpoint，另外 8 个场景留作独立测试。
+
+Both runs start from the calibrated adapter at step 2,400 and the same Motion checkpoint. They train for 2,400 additional updates on the same 576 Waymo Perception windows, with eight windows per update and seed 43. A updates the adapter at 3e-4. B also updates the pretrained WM at 3e-5. Both use gradient clipping at norm 1 and the original Transformer dropout of 0.1. The first frozen run used evaluation mode and is stored separately. QD, the Visual AE, the Geometry Head and the Motion AE are frozen. Checkpoint selection uses actual-association mean matched IoU on 24 development scenes. Eight independent scenes remain reserved.
+
+从 native200 的缓存复用 900 个 query。实际时序关联沿用视觉余弦减平方距离惩罚，接受分数严格大于 0 的候选。拒绝时将该帧标为无效，并保留上一个接受的 query 用于更早帧搜索。历史 latent 和几何损失用 GT ID 配对，未来 latent、几何和 presence 用实际关联预测和真实未来框计算。未来各项沿用 Motion 的归一化，包括 0.1 的 presence 权重。几何损失通过冻结的解码器回传。训练和评估采用当前自车坐标编码，IoU 在对应未来自车区域由框栅格化计算。
+
+The cached native200 features supply 900 queries. Actual association scores each candidate by visual cosine minus the squared distance penalty. Scores strictly above zero are accepted. A rejected historical frame is masked and the last accepted query is reused to search earlier frames. GT ID association supplies the history latent and geometry targets. Actual association supplies the input for future latent, geometry and presence supervision against annotated futures. Future losses follow Motion pretraining, including the 0.1 presence weight. Geometry gradients pass through the frozen decoder. Box states use the current ego frame. Footprint IoU is evaluated in the corresponding future ego region.
+
+开发集的 GT 可用历史槽有 518 个，接受 510 个，其中 339 个与当前对象身份一致（66.5%）。训练集接受的 21,884 个 GT 可用槽中有 11,542 个身份一致（52.7%）。身份由离线同类最近框在 2 m 内计算，允许同一对象的重复 query，以当前可配对对象为范围。开发集全部 query 的历史帧接受率为 94.6%。
+
+Of 518 annotated history slots in development, 510 are accepted and 339 agree with the current actor identity (66.5%). In training, 11,542 of 21,884 accepted slots agree (52.7%). This offline diagnostic uses nearest same-class labels within 2 m among actors present at the anchor, allowing duplicate queries for the same actor. Across all development queries the history acceptance rate is 94.6%.
+
+```bash
+module=qwen_drive_world_model.visual_latent.history_adaptation_refine
+base=outputs/world_model/staged_latent/history_adaptation_refine_repro
+research/perception/run.sh "$module" --mode frozen --device cuda:0 --output "$base/frozen"
+research/perception/run.sh "$module" --mode joint --device cuda:1 --output "$base/joint"
+```
+
+A 最佳为第 2,400 步，B 最佳为第 2,200 步。两组第 0 步的预测 IoU 和采样序列一致。下表使用同一批 201 个当前匹配对象；全场景指标使用所有缓存中的未来标注框及固定置信度规则。
+
+A peaks at step 2,400 and B at 2,200. Both start with the same IoU and sample order. Matched scores use the same 201 anchor matches. Full-population scores include all cached future annotations and apply fixed confidence rules.
+
+| Method | Matched 1 s | 2 s | 3 s | 5 s | Mean | Full 1 s | 2 s | 3 s | 5 s | Mean |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Step 0, actual association | 0.263 | 0.251 | 0.230 | 0.199 | 0.236 | 0.164 | 0.169 | 0.163 | 0.144 | 0.160 |
+| Previous calibrated run | 0.262 | 0.249 | 0.226 | 0.200 | 0.234 | 0.166 | 0.165 | 0.161 | 0.143 | 0.159 |
+| A: Frozen WM, actual association | 0.332 | 0.305 | 0.290 | 0.274 | 0.300 | 0.190 | 0.194 | 0.188 | 0.168 | 0.185 |
+| B: Joint tuning, actual association | 0.365 | 0.349 | 0.336 | 0.321 | 0.343 | 0.192 | 0.203 | 0.201 | 0.188 | 0.196 |
+| A: GT ID association | 0.357 | 0.325 | 0.310 | 0.279 | 0.318 | 0.132 | 0.132 | 0.119 | 0.094 | 0.119 |
+| B: GT ID association | 0.369 | 0.360 | 0.337 | 0.328 | 0.349 | 0.134 | 0.144 | 0.124 | 0.115 | 0.129 |
+| A: Latent persistence | 0.321 | 0.319 | 0.314 | 0.316 | 0.318 | 0.176 | 0.188 | 0.189 | 0.185 | 0.184 |
+| B: Latent persistence | 0.339 | 0.332 | 0.320 | 0.321 | 0.328 | 0.180 | 0.195 | 0.195 | 0.188 | 0.189 |
+| QD box persistence | 0.412 | 0.390 | 0.381 | 0.387 | 0.392 | 0.186 | 0.197 | 0.201 | 0.190 | 0.194 |
+| GT history to frozen Motion WM | 0.740 | 0.644 | 0.603 | 0.557 | 0.636 | 0.446 | 0.447 | 0.435 | 0.379 | 0.427 |
+| GT history to jointly tuned WM | 0.350 | 0.298 | 0.252 | 0.236 | 0.284 | 0.229 | 0.216 | 0.197 | 0.173 | 0.204 |
+| Legacy Motion adapter | 0.397 | 0.386 | 0.379 | 0.364 | 0.381 | 0.182 | 0.193 | 0.199 | 0.190 | 0.191 |
+| GT history CV | 0.899 | 0.775 | 0.720 | 0.664 | 0.765 | 0.521 | 0.526 | 0.509 | 0.445 | 0.500 |
+
+| Actual association | Dynamic ADE/FDE (m) | Static ADE/FDE (m) | Current center error (m) | History center error (m) |
+|---|---:|---:|---:|---:|
+| A: Frozen WM | 7.99/14.11 | 2.23/3.08 | 1.28 | 1.83 |
+| B: Joint tuning | 8.44/14.92 | 1.77/2.23 | 1.19 | 1.75 |
+
+GT 框经 AE 重建的当前中心误差为 0.11 m，QD Geometry Head 为 0.84 m，B 的 Adapter 读出为 1.19 m。B 的 GT ID 与实际关联历史中心误差为 1.16 / 1.75 m。B 的未来中心误差从 1 秒的 1.85 m 增至 5 秒的 4.90 m，5 秒的配对 IoU 与同一 Adapter 的 Persistence 几乎持平。完整有向朝向误差高于 QD 读出（77.7° 对 49.0°），与采用模 π 的占用几何损失应分开解读。
+
+GT AE reconstruction has 0.11 m anchor center error. The QD Geometry Head has 0.84 m and B's adapter readout has 1.19 m. B's historical center error is 1.16 m with GT ID and 1.75 m with actual association. Its future center error grows from 1.85 m at one second to 4.90 m at five seconds, where matched IoU is almost tied with its latent persistence. Directed heading error is 77.7° after B's adapter and 49.0° from the QD head. Footprint supervision uses axial heading and measures a different quantity.
+
+B 在配对平均与全场景平均上均高于自己的 latent Persistence。相对 QD 当前框 Persistence，B 配对低 0.049，全场景高 0.002。联合训练后，真实历史输入的配对得分从 0.636 降至 0.284，显示该 checkpoint 在视觉输入上的收益伴随对干净 Motion latent 预测能力的退化。B 的 Adapter 梯度范数中位数为 0.190（历史 latent）、1.801（历史几何）、0.169（未来 latent）、3.959（未来几何）和 0.019（presence）。WM 的未来几何梯度中位数为 4.443，未来 latent 为 0.269。损失比例在本轮固定。B 的实际关联 presence 在 1/2/3/5 秒的精确率为 99.0/100/98.0/96.5%，但 804 个已配对未来位置仅有 14 个负样本，5 秒只识别出 8 个负样本中的 1 个。
+
+B beats its own latent persistence on both mean IoU metrics. Compared with QD box persistence, its matched score is 0.049 lower and its full score is 0.002 higher. On clean GT histories, joint tuning reduces matched IoU from 0.636 to 0.284. The camera-domain improvement comes with reduced forecast accuracy on clean Motion latents. Median gradients into the adapter are 0.190 (history latent), 1.801 (history geometry), 0.169 (future latent), 3.959 (future geometry) and 0.019 (presence). The WM receives median gradients of 4.443 from future geometry and 0.269 from future latent. The loss weights were fixed. B's actual-association presence precision is 99.0/100/98.0/96.5% at 1/2/3/5 s. Only 14 of 804 paired future slots are negative, and the five-second head rejects only one of eight negatives.
+
+
+## 冻结几何转换诊断 / Frozen geometry readout diagnostic
+
+复用 B 的 24 个开发场景及 201 个当前配对对象。交叉比较 B 的 Adapter 与已有 Geometry Head → 冻结 Motion AE Encoder，以及原始 Motion WM 与 B 第 2,200 步 WM。每种关联复用 B 原有的有效帧掩码、对象类别和全场景保留列表（QD 置信度 × B 在 Adapter 输入下的 presence）。用 footprint 计数逐项验证原 B 结果精确复现。坐标仍为当前自车系，按原评估在未来自车区域计算 IoU。独立测试集保留。
+
+The diagnostic reuses B's 24 development scenes and 201 matched anchor objects. The learned B adapter and the existing Geometry Head followed by the frozen Motion AE encoder are crossed with the original Motion WM and B's step-2,200 WM. Each association uses the same valid frames, categories and full-population keep list as B (QD confidence multiplied by B's presence on adapter inputs). Footprint counts reproduce B exactly. Encoding uses the current ego frame and IoU uses the logged future ego region. The independent test scenes remain reserved.
+
+| Association / input / WM | Matched 1 s | 2 s | 3 s | 5 s | Mean | Full 1 s | 2 s | 3 s | 5 s | Mean | Dynamic ADE/FDE (m) | Static ADE/FDE (m) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| gt_id/adapter/motion | 0.369 | 0.321 | 0.276 | 0.267 | 0.308 | 0.147 | 0.140 | 0.113 | 0.097 | 0.124 | 5.63/10.51 | 2.37/3.40 |
+| gt_id/adapter/joint | 0.369 | 0.360 | 0.337 | 0.328 | 0.349 | 0.134 | 0.144 | 0.124 | 0.115 | 0.129 | 7.00/12.14 | 2.06/2.73 |
+| gt_id/adapter/persistence | 0.339 | 0.332 | 0.320 | 0.321 | 0.328 | 0.121 | 0.130 | 0.121 | 0.119 | 0.123 | 14.66/25.27 | 1.21/1.22 |
+| gt_id/geometry/motion | 0.409 | 0.329 | 0.266 | 0.242 | 0.311 | 0.162 | 0.137 | 0.111 | 0.100 | 0.128 | 6.63/12.42 | 3.06/5.15 |
+| gt_id/geometry/joint | 0.215 | 0.163 | 0.117 | 0.103 | 0.149 | 0.093 | 0.077 | 0.046 | 0.035 | 0.063 | 11.94/21.75 | 10.24/18.63 |
+| gt_id/geometry/persistence | 0.404 | 0.389 | 0.384 | 0.386 | 0.391 | 0.143 | 0.152 | 0.148 | 0.142 | 0.146 | 14.86/25.48 | 0.83/0.83 |
+| gt_id/qd_box_persistence | 0.412 | 0.390 | 0.381 | 0.387 | 0.392 | 0.144 | 0.152 | 0.148 | 0.143 | 0.147 | 14.86/25.48 | 0.82/0.82 |
+| spatial/adapter/motion | 0.332 | 0.287 | 0.245 | 0.219 | 0.271 | 0.190 | 0.185 | 0.177 | 0.162 | 0.178 | 10.16/17.28 | 2.40/3.44 |
+| spatial/adapter/joint | 0.365 | 0.349 | 0.336 | 0.321 | 0.343 | 0.192 | 0.203 | 0.201 | 0.188 | 0.196 | 8.44/14.92 | 1.77/2.23 |
+| spatial/adapter/persistence | 0.339 | 0.332 | 0.320 | 0.321 | 0.328 | 0.179 | 0.195 | 0.195 | 0.189 | 0.190 | 14.66/25.27 | 1.21/1.22 |
+| spatial/geometry/motion | 0.357 | 0.273 | 0.225 | 0.209 | 0.266 | 0.186 | 0.177 | 0.152 | 0.141 | 0.164 | 12.22/21.05 | 3.04/5.01 |
+| spatial/geometry/joint | 0.193 | 0.126 | 0.104 | 0.099 | 0.131 | 0.121 | 0.123 | 0.098 | 0.083 | 0.106 | 13.97/24.46 | 9.72/17.59 |
+| spatial/geometry/persistence | 0.404 | 0.389 | 0.384 | 0.386 | 0.391 | 0.185 | 0.199 | 0.202 | 0.193 | 0.195 | 14.86/25.48 | 0.83/0.83 |
+| spatial/qd_box_persistence | 0.412 | 0.390 | 0.381 | 0.387 | 0.392 | 0.185 | 0.198 | 0.203 | 0.193 | 0.195 | 14.86/25.48 | 0.82/0.82 |
+
+| Readout | Current center (m) | GT ID history center (m) | Spatial history center (m) | Current heading MAE |
+|---|---:|---:|---:|---:|
+| GT boxes → Motion AE | 0.106 | 0.102 | 0.103 | 0.4° |
+| QD Geometry Head | 0.844 | 0.823 | 1.588 | 49.0° |
+| QD Geometry Head → Motion AE | 0.851 | 0.830 | 1.595 | 48.9° |
+| B Adapter → Motion AE Decoder | 1.192 | 1.163 | 1.753 | 77.7° |
+
+同掩码对照使用两种关联都可用的 679 个四帧位置。原始 WM 的配对 IoU 在实际关联几何、GT ID 关联几何和同掩码真实框输入时，分别为 0.285、0.314、0.632。B 在对应输入上为 0.129、0.149、0.286。修复身份匹配可以提升视觉预测，但正确身份下的视觉几何仍与真实框有显著差距。B 的 WM 对几何编码的输入表现也明显下降。几何转换路径改善了当前框，但实际关联未来 IoU 未超过 Adapter，暂不启动蒸馏。后续联合更新的对照应同时记录干净 GT 输入性能，并固定训练预算比较 Motion replay 和随机初始化基准。梯度平衡和 replay 未在本次低成本诊断中实施。
+
+The shared-mask control uses 679 slots available under both associations. Matched IoU for actual geometry, GT ID geometry and clean GT boxes is 0.285, 0.314 and 0.632 with the original WM, and 0.129, 0.149 and 0.286 with B. Fixing actor identity helps, but correctly associated visual geometry still falls far short of annotated geometry. B is also sensitive to switching its input to geometry-encoded latents. Geometry conversion improves anchor readout but fails to beat the adapter on future IoU with actual association, so distillation was deferred. A subsequent joint run should track clean-input performance, with budget-matched Motion replay and random-initialization controls. Gradient balancing and replay are outside this frozen diagnostic.
+
+```bash
+research/perception/run.sh qwen_drive_world_model.visual_latent.history_geometry_diagnosis \
+  --output outputs/world_model/staged_latent/history_geometry_diagnosis_repro
+```

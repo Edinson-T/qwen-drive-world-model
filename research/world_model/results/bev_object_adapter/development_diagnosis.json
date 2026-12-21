@@ -1,0 +1,124 @@
+{
+  "split": "development only; class-agnostic one-to-one center matching",
+  "totals": {
+    "all": {
+      "predictions": 3600,
+      "gt": 55,
+      "matches2m": 51,
+      "precision2m": 0.014166666666666666,
+      "recall2m": 0.9272727272727272,
+      "f1_2m": 0.027906976744186046
+    },
+    "score015": {
+      "predictions": 156,
+      "gt": 55,
+      "matches2m": 22,
+      "precision2m": 0.14102564102564102,
+      "recall2m": 0.4,
+      "f1_2m": 0.20853080568720375
+    },
+    "score050": {
+      "predictions": 87,
+      "gt": 55,
+      "matches2m": 22,
+      "precision2m": 0.25287356321839083,
+      "recall2m": 0.4,
+      "f1_2m": 0.3098591549295775
+    }
+  },
+  "scenes": [
+    {
+      "scene": "10231929575853664160_1160_000_1180_000",
+      "gt": 23,
+      "all": {
+        "predictions": 900,
+        "gt": 23,
+        "matches2m": 23
+      },
+      "score015": {
+        "predictions": 34,
+        "gt": 23,
+        "matches2m": 3
+      },
+      "score050": {
+        "predictions": 21,
+        "gt": 23,
+        "matches2m": 4
+      },
+      "paired_center_error_1s": 1.798535704612732,
+      "paired_center_error_2s": 2.9886128902435303,
+      "paired_center_error_3s": 4.073941230773926,
+      "paired_center_error_5s": 6.775678634643555
+    },
+    {
+      "scene": "10235335145367115211_5420_000_5440_000",
+      "gt": 18,
+      "all": {
+        "predictions": 900,
+        "gt": 18,
+        "matches2m": 16
+      },
+      "score015": {
+        "predictions": 46,
+        "gt": 18,
+        "matches2m": 10
+      },
+      "score050": {
+        "predictions": 29,
+        "gt": 18,
+        "matches2m": 9
+      },
+      "paired_center_error_1s": 1.1854439973831177,
+      "paired_center_error_2s": 1.797838568687439,
+      "paired_center_error_3s": 2.222710132598877,
+      "paired_center_error_5s": 3.3170039653778076
+    },
+    {
+      "scene": "10241508783381919015_2889_360_2909_360",
+      "gt": 8,
+      "all": {
+        "predictions": 900,
+        "gt": 8,
+        "matches2m": 7
+      },
+      "score015": {
+        "predictions": 44,
+        "gt": 8,
+        "matches2m": 5
+      },
+      "score050": {
+        "predictions": 20,
+        "gt": 8,
+        "matches2m": 5
+      },
+      "paired_center_error_1s": 0.9966025352478027,
+      "paired_center_error_2s": 1.184316635131836,
+      "paired_center_error_3s": 1.2764804363250732,
+      "paired_center_error_5s": 1.5190794467926025
+    },
+    {
+      "scene": "10275144660749673822_5755_561_5775_561",
+      "gt": 6,
+      "all": {
+        "predictions": 900,
+        "gt": 6,
+        "matches2m": 5
+      },
+      "score015": {
+        "predictions": 32,
+        "gt": 6,
+        "matches2m": 4
+      },
+      "score050": {
+        "predictions": 17,
+        "gt": 6,
+        "matches2m": 4
+      },
+      "paired_center_error_1s": 0.6597007513046265,
+      "paired_center_error_2s": 0.9201396107673645,
+      "paired_center_error_3s": 1.2839285135269165,
+      "paired_center_error_5s": 1.9265239238739014
+    }
+  ],
+  "note": "All-query matches are oracle diagnostics, not deployment scores. Current scores omit future-presence gates."
+}

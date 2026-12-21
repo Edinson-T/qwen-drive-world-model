@@ -48,7 +48,13 @@ __all__ = [
 def multi_scale_deformable_attn_cuda(
     value, value_spatial_shapes, value_level_start_index, sampling_locations, attention_weights, im2col_step
 ):
-    """Dispatch to our bf16 CUDA kernel, or to the torch fallback off-GPU."""
+    """Use the native kernel for inference and the differentiable reference for training."""
+    if value.is_cuda and torch.is_grad_enabled() and (
+        value.requires_grad or sampling_locations.requires_grad or attention_weights.requires_grad
+    ):
+        return multi_scale_deformable_attn_pytorch(
+            value.float(), value_spatial_shapes, sampling_locations.float(), attention_weights.float()
+        ).to(value.dtype)
     if not value.is_cuda:
         return multi_scale_deformable_attn_pytorch(value, value_spatial_shapes, sampling_locations, attention_weights)
     if value.dtype != torch.bfloat16:

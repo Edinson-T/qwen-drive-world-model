@@ -1,0 +1,41 @@
+{
+  "input_contract": [
+    "history_latent[N,4,16]",
+    "history_valid_mask[N,4]"
+  ],
+  "history_seconds": [
+    -1.5,
+    -1,
+    -0.5,
+    0
+  ],
+  "future_seconds": [
+    1.0,
+    2.0,
+    3.0,
+    5.0
+  ],
+  "coordinates": "All boxes in current ego axes, XY divided by 10 m; no actor-yaw rotation",
+  "source": "Motion GT ID-aligned oracle_history/oracle_mask, current actor range 120\u00d760 m",
+  "cached_fields_model_data": [
+    "oracle_history",
+    "oracle_mask"
+  ],
+  "comparisons": "Persistence and privileged GT-velocity CV only in evaluation; same current actors",
+  "training_windows": 6492,
+  "development_windows": 428,
+  "holdout_windows": 512,
+  "training_actors": 135685,
+  "scene_counts": [
+    1623,
+    107,
+    128
+  ],
+  "geometry_ae": "Same 6-64-16-64-6 MLP refit in ego axes",
+  "warm_start": "outputs/world_model/transformer_latent_multi_horizon/best.pt",
+  "warm_start_sha256": "8823b7eede6714cc29b2be1e18d0111a46b7687bbea58314c174fe664d1ea514",
+  "transferred_states": 66,
+  "steps": 3000,
+  "ae_steps": 2000,
+  "seed": 43
+}

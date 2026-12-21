@@ -51,13 +51,18 @@ def restored(args):
 
 
 class GeometryProbe(nn.Module):
-    """Existing B-size two-layer geometry/class readout, never a WM input."""
-    def __init__(self):
+    """Existing geometry readout with an explicit historical checkpoint convention."""
+    def __init__(self,directed_heading=False):
         super().__init__();self.box_head=nn.Sequential(nn.Linear(128,128),nn.GELU(),nn.Linear(128,6));self.category=nn.Sequential(nn.Linear(128,128),nn.GELU(),nn.Linear(128,4));self.presence=nn.Linear(128,1)
         nn.init.zeros_(self.box_head[-1].weight);nn.init.zeros_(self.box_head[-1].bias);self.category[-1].bias.data[3]=2.
+        self.directed_heading=directed_heading
+    def heading_vector(self,z):
+        raw=self.box_head(z)[...,4:6]
+        return raw+raw.new_tensor([0.,1.])
     def forward(self,z):
         raw=self.box_head(z);xy=z[...,-2:]*51.2+raw[...,:2]*10
-        size=raw.new_tensor([4.,2.])*raw[...,2:4].clamp(-3,2).exp();yaw=.5*torch.atan2(raw[...,4],1+raw[...,5])
+        size=raw.new_tensor([4.,2.])*raw[...,2:4].clamp(-3,2).exp();yaw=torch.atan2(raw[...,4],1+raw[...,5])
+        if not self.directed_heading:yaw=yaw*.5
         return torch.cat((xy,size,yaw[...,None]),-1),self.category(z),self.presence(z).squeeze(-1)
 
 
